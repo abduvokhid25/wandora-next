@@ -44,402 +44,1030 @@ body::-webkit-scrollbar {
 }
 
 #pc-wrap {
-	#top {
-		.navbar {
-			.navbar-main {
-				position: fixed;
-				padding: 22px 0px;
-				width: 100%;
-				height: 87px;
-				display: flex;
-				flex-direction: row;
-				box-sizing: border-box;
-				z-index: 99;
-				align-items: center;
-				border-top: 1px solid rgba(255, 255, 255, 0.07);
-				&.transparent {
-					background-color: #181a209e;
-				}
-				.container {
-					flex-direction: row;
-					align-items: center;
-					justify-content: space-between;
-					.logo-box {
-						img {
-							width: 150px;
-							cursor: pointer;
-						}
-					}
-					.router-box {
-						position: relative;
-						width: 617px;
-						display: flex;
-						flex-direction: row;
-						justify-content: space-between;
-						div {
-							position: relative;
-							color: #eeeeeeed;
-							font-family: $font;
-							font-size: 15px;
-							font-style: normal;
-							font-weight: 600;
-							line-height: normal;
-							cursor: pointer;
-							.community_menu {
-								position: absolute;
-								left: -177%;
-								top: 30px;
-								width: 434px;
-								height: 33px;
-								background: white;
-								transition: all ease 2s;
-								&:before {
-									content: '';
-									display: block;
-									position: absolute;
-									top: 0;
-									right: 50%;
-									width: 10px;
-									height: 10px;
-									background: white;
-									transform: translateY(-50%) rotate(45deg);
-									z-index: 0;
-								}
-							}
-						}
-					}
-					.user-box {
-						width: 270px;
-						display: flex;
-						flex-direction: row;
-						justify-content: flex-end;
-						.join-box {
-							width: 184px;
-							height: 47px;
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							border-radius: 60px;
-							border: 1px solid #ffffff;
-							cursor: pointer;
-							svg {
-								color: #ffffff;
-								margin-right: 10px;
-							}
-							span {
-								font-family: $font;
-								font-size: 14px;
-								font-style: normal;
-								font-weight: 600;
-								line-height: normal;
-								color: #ffffff;
-							}
-						}
-						.login-user {
-							img {
-								width: 42px;
-								height: 42px;
-								border-radius: 50%;
-								object-fit: cover;
-							}
-						}
-					}
-					.lan-box {
-						margin-left: 28px;
-						display: flex;
-						align-items: center;
-						.notification-icon {
-							color: white;
-						}
-						.btn-lang {
-							border-radius: 4px;
-							img {
-								width: 24px;
-								height: 17px;
-								border-radius: 2px;
-							}
-						}
-						.img-flag {
-							width: 24px;
-							height: 17px;
-							border-radius: 2px;
-							margin-right: 8px;
-						}
-					}
-				}
-			}
-		}
-	}
+	// ============================================================
+	// TOP — NAVBAR
+	// ============================================================
 
-	.header-main {
-		position: relative;
+	.navbar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 1000;
 		width: 100%;
-		height: 860px;
-		background-image: url('/img/banner/header1.svg');
-		background-size: cover;
-		.container {
-			position: relative;
-			margin-top: 20px;
-			flex-direction: column;
+
+		.navbar-main {
+			width: 100%;
+			padding: 0 48px;
+			height: 80px;
+			display: flex;
 			align-items: center;
-			.search-box {
-				position: relative;
-				margin-top: 56px;
-				padding: 16px 29px;
-				width: 1094px;
-				height: 96px;
+			background: rgba(255, 255, 255, 0.15); // ← oq shaffof fon
+			backdrop-filter: blur(12px); // ← blur effekti
+			transition: background 0.3s ease, backdrop-filter 0.3s ease;
+
+			&.transparent {
+				background: rgba(0, 0, 0, 0.6);
+				backdrop-filter: blur(10px);
+			}
+
+			.container {
+				width: 100%;
 				display: flex;
-				flex-direction: row;
+				flex-direction: row; // ← bu bo'lishi kerak
+				align-items: center;
 				justify-content: space-between;
-				background: rgba(255, 255, 255, 0.28);
-				border-radius: 12px;
-				.select-box {
-					width: 712px;
-					display: flex;
-					flex-direction: row;
-					justify-content: space-between;
-					.box {
-						padding: 24px 22px;
-						width: 213px;
-						height: 56px;
-						display: flex;
-						flex-direction: row;
-						align-items: center;
-						justify-content: space-between;
-						border-radius: 12px;
-						background: rgba(255, 255, 255, 0.575);
-						box-sizing: border-box;
-						cursor: pointer;
-						&.on {
-							background: #ffffff;
-							border: 1px solid #000;
-							color: #181a20;
-						}
-						span {
-							color: #181a20;
-							font-family: $font;
-							font-size: 14px;
-							font-style: normal;
-							font-weight: 400;
-							line-height: 26px;
-						}
-					}
-				}
-				.search-box-other {
-					display: flex;
-					flex-direction: row;
-					align-items: center;
-					.advanced-filter {
-						display: flex;
-						flex-direction: row;
-						align-items: center;
-						img {
-							margin-right: 10px;
-							width: 25px;
-							height: 22px;
-							cursor: pointer;
-						}
-						span {
-							color: #fff;
-							font-family: $font;
-							font-size: 20px;
-							font-style: normal;
-							font-weight: 600;
-							line-height: normal;
-							cursor: pointer;
-						}
-					}
-					.search-btn {
-						margin-left: 12px;
-						width: 62px;
-						height: 62px;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						border-radius: 55px;
-						background: #f17742;
-						cursor: pointer;
-						svg {
-							width: 20px;
-							height: 20px;
-							color: #ffffff;
-						}
-					}
-				}
-				.filter-location {
-					position: absolute;
-					padding: 40px 60px;
-					width: 1094px;
-					min-height: 120px;
-					height: auto;
-					top: 96px;
-					right: 0px;
-					display: flex;
-					flex-direction: row;
-					flex-wrap: wrap;
-					gap: 40px;
-					visibility: hidden;
-					border-radius: 12px;
-					background: #ffffff;
-					box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-					box-sizing: border-box;
-					z-index: 2;
-					&.on {
-						visibility: visible;
-						transition: 0.2s ease-out;
-						background: #fffdfd;
-					}
-					div {
-						width: 295px;
-						display: flex;
-						flex-direction: row;
-						align-items: center;
-						img {
-							width: 122px;
-							height: 85px;
-							border-radius: 15px;
-							cursor: pointer;
-						}
-						span {
-							margin-left: 22px;
-							color: #181a20;
-							font-family: $font;
-							font-size: 20px;
-							font-style: normal;
-							font-weight: 400;
-							line-height: 26px;
-							cursor: pointer;
-							text-transform: capitalize;
-						}
-						label {
-							line-height: 13px;
-						}
-					}
-				}
-				.filter-type {
-					position: absolute;
-					padding: 50px;
-					width: 1094px;
-					min-height: 120px;
-					height: auto;
-					top: 96px;
-					right: 0px;
-					display: flex;
-					flex-direction: row;
-					justify-content: space-between;
-					visibility: hidden;
-					border-radius: 12px;
-					background: #fff;
-					box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-					box-sizing: border-box;
-					z-index: 1;
-					&.on {
-						visibility: visible;
-						transition: 0.2s ease-out;
-						background: #fffdfd;
-					}
-					div {
-						position: relative;
-						width: 272px;
-						height: 168px;
-						border-radius: 15px;
-						cursor: pointer;
-						background-size: cover;
-						span {
-							position: absolute;
-							top: 13px;
-							right: 12px;
-							padding: 1px 5px 5px 5px;
-							border-radius: 2px 2px 0px 0px;
-							font-family: $font;
-							font-size: 20px;
-							font-style: normal;
-							font-weight: 700;
-							line-height: 26px;
-							background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
-							// -webkit-background-clip: text;
-							// -webkit-text-fill-color: transparent;
-							text-transform: capitalize;
-						}
-					}
-				}
-				.filter-rooms {
-					position: absolute;
-					padding: 10px 92px;
-					width: 1094px;
-					min-height: 120px;
-					height: auto;
-					top: 96px;
-					right: 0px;
-					display: flex;
-					flex-direction: row;
-					justify-content: space-between;
-					align-items: center;
-					visibility: hidden;
-					border-radius: 12px;
-					background: #fff;
-					box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-					box-sizing: border-box;
-					z-index: 1;
-					&.on {
-						visibility: visible;
-						transition: 0.2s ease-out;
-						background: #fffdfd;
-					}
-					span {
-						display: flex;
-						align-items: center;
-						padding: 10px 30px;
-						border: 1px solid #fffdfd;
-						color: #181a20;
-						font-family: $font;
-						font-size: 20px;
-						font-style: normal;
-						font-weight: 400;
-						line-height: 26px;
-						cursor: pointer;
-						&:hover {
-							border-radius: 5px;
-							border: 1px solid #b9b9b9;
-							box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-						}
-					}
-				}
+				gap: 24px;
 			}
 		}
 	}
 
-	.header-basic {
-		position: relative;
-		width: 100%;
-		height: 557px;
+	// ─── Logo ─────────────────────────────────────
+	.logo-box {
+		flex-shrink: 0;
+
+		a {
+			text-decoration: none;
+		}
+
+		.ventura-logo {
+			font-size: 18px;
+			font-weight: 700;
+			color: #fff;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			cursor: pointer;
+			transition: color 0.2s ease;
+
+			&:hover {
+				color: #ff6b35;
+			}
+		}
+	}
+
+	// ─── Router links ─────────────────────────────
+	.router-box {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		flex: 1;
+		justify-content: center;
+
+		a {
+			text-decoration: none;
+		}
+
+		div {
+			font-size: 20px;
+			font-weight: 500;
+			color: rgba(255, 255, 255, 0.75);
+			padding: 10px 16px;
+			border-radius: 4px;
+			cursor: pointer;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+			transition: color 0.2s ease, background 0.2s ease;
+			white-space: nowrap;
+
+			&:hover {
+				color: #fff;
+				background: rgba(255, 255, 255, 0.1);
+			}
+		}
+	}
+
+	// ─── User box ─────────────────────────────────
+	.user-box {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex-shrink: 0;
+	}
+
+	// Login qilgan user avatar
+	.login-user {
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		overflow: hidden;
+		cursor: pointer;
+		border: 2px solid rgba(255, 255, 255, 0.3);
+		transition: border-color 0.2s ease;
+
+		&:hover {
+			border-color: #ff6b35;
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	// Login/Register tugmasi
+	.join-box {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: rgba(255, 255, 255, 0.85);
+		cursor: pointer;
+		padding: 7px 16px;
+		border-radius: 40px;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		transition: all 0.2s ease;
+		white-space: nowrap;
+
+		svg {
+			font-size: 18px;
+		}
+
+		span {
+			font-size: 12px;
+			font-weight: 500;
+			letter-spacing: 0.3px;
+		}
+
+		&:hover {
+			background: rgba(255, 255, 255, 0.1);
+			border-color: rgba(255, 255, 255, 0.5);
+			color: #fff;
+		}
+	}
+
+	// ─── Language box ─────────────────────────────
+	.lan-box {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	// Notification icon
+	.notification-icon {
+		color: rgba(255, 255, 255, 0.75) !important;
+		font-size: 22px !important;
+		cursor: pointer;
+		transition: color 0.2s ease;
+
+		&:hover {
+			color: #fff !important;
+		}
+	}
+
+	// Language button
+	.btn-lang {
+		min-width: unset !important;
+		padding: 4px 8px !important;
+		background: transparent !important;
+		border: none !important;
+
+		&:hover {
+			background: rgba(255, 255, 255, 0.1) !important;
+			border-radius: 8px;
+		}
+
+		.flag {
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			overflow: hidden;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+
+	// Language flag in dropdown
+	.img-flag {
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		object-fit: cover;
+		margin-right: 8px;
+	}
+
+	// ─── Mobile ───────────────────────────────────
+	.top {
 		display: flex;
 		flex-direction: row;
-		justify-content: center;
-		background: black;
-		&.auth {
-			height: 300px;
+		align-items: center;
+		justify-content: space-around;
+		padding: 12px 16px;
+		background: rgba(0, 0, 0, 0.9);
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 1000;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+		a {
+			text-decoration: none;
+
+			div {
+				font-size: 11px;
+				color: rgba(255, 255, 255, 0.7);
+				text-align: center;
+				padding: 4px 8px;
+				transition: color 0.2s;
+
+				&:hover {
+					color: #ff6b35;
+				}
+			}
 		}
-		.container {
-			margin-top: 175px;
-			strong {
+	}
+
+	// ─── Responsive ───────────────────────────────
+	@media (max-width: 1024px) {
+		.navbar .navbar-main {
+			padding: 0 24px;
+		}
+
+		.router-box div {
+			padding: 6px 10px;
+			font-size: 11px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.navbar {
+			display: none;
+		}
+	}
+	.hero {
+		position: relative;
+		width: 100%;
+		height: 100vh;
+		min-height: 640px;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+
+		.heroBg {
+			position: absolute;
+			inset: 0;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			opacity: 0;
+			transition: opacity 0.85s ease-in-out;
+			z-index: 0;
+
+			&Active {
+				opacity: 1;
+				z-index: 2;
+			}
+		}
+
+		.overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				180deg,
+				rgba(0, 0, 0, 0.1) 0%,
+				rgba(0, 0, 0, 0.05) 30%,
+				rgba(0, 0, 0, 0.45) 65%,
+				rgba(0, 0, 0, 0.72) 100%
+			);
+			z-index: 3;
+		}
+
+		.inner {
+			position: relative;
+			z-index: 10;
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			padding: 0 48px;
+		}
+
+		.content {
+			flex: 1;
+			padding-bottom: 48px;
+			padding-top: 80px;
+			gap: 24px;
+			margin-bottom: 200px;
+			margin-left: 50px;
+			overflow: visible;
+		}
+
+		// ─── Left ─────────────────────────────────────
+		.left {
+			max-width: 500px;
+			display: flex;
+			flex-direction: column;
+			padding-bottom: 24px;
+
+			.region {
+				font-size: 13px;
+				color: rgba(255, 255, 255, 0.8);
+				letter-spacing: 1.5px;
+				text-transform: uppercase;
+				margin-left: 40px;
+				margin-bottom: 10px;
+			}
+
+			.title {
+				font-family: 'Playfair Display', serif;
+				font-size: 76px;
+				font-weight: 900;
 				color: #fff;
-				font-family: $font;
-				font-size: 48px;
-				font-style: normal;
+				line-height: 1;
+				margin: 0 0 20px;
+				text-transform: uppercase;
+				letter-spacing: -2px;
+				span {
+					display: block;
+				}
+			}
+
+			.desc {
+				font-size: 14px;
+				color: rgba(255, 255, 255, 0.72);
+				line-height: 1.85;
+				margin: 0 0 32px;
+				max-width: 420px;
+			}
+
+			.discoverBtn {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				background: rgba(255, 255, 255, 0.12);
+				border: 1px solid rgba(255, 255, 255, 0.35);
+				color: #fff;
+				font-size: 12px;
 				font-weight: 600;
-				line-height: normal;
-				letter-spacing: 0.96px;
-				text-transform: capitalize;
+				padding: 12px 28px;
+				border-radius: 40px;
+				cursor: pointer;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+				transition: all 0.25s ease;
+				width: fit-content;
+
+				svg {
+					transition: transform 0.25s ease;
+				}
+
+				&:hover {
+					background: rgba(255, 255, 255, 0.22);
+					border-color: rgba(255, 255, 255, 0.6);
+					svg {
+						transform: translateX(4px);
+					}
+				}
 			}
+		}
+
+		// ─── Animations ───────────────────────────────
+		.fadeIn {
+			animation: fadeInUp 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+		}
+		.fadeOut {
+			animation: fadeOutDown 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+		}
+
+		// ─── Cards Wrapper ────────────────────────────
+		.cardsWrapper {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 16px;
+			flex-shrink: 0;
+			// 3 ta card sig'ishi uchun: active(200) + next1(160) + next2(160) + gap(32) = 552px
+			width: 652px;
+			overflow: hidden;
+
+			.cards {
+				display: flex;
+				align-items: flex-end;
+				gap: 16px;
+				width: 100%;
+
+				// Next bosilganda — chapga siljiydi
+				&.slide-next {
+					animation: slideToLeft 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+				}
+
+				// Prev bosilganda — o'ngga siljiydi
+				&.slide-prev {
+					animation: slideToRight 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+				}
+			}
+
+			// ─── Base card ────────────────────────────
+			.card {
+				border-radius: 18px;
+				overflow: hidden;
+				position: relative;
+				background-size: cover;
+				background-position: center;
+				border: 1.5px solid rgba(255, 255, 255, 0.2);
+				transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+				flex-shrink: 0;
+				cursor: pointer;
+
+				.cardOverlay {
+					position: absolute;
+					inset: 0;
+					background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%);
+					transition: background 0.3s ease;
+				}
+
+				.cardInfo {
+					position: absolute;
+					bottom: 0;
+					left: 0;
+					right: 0;
+					padding: 12px 14px 16px;
+
+					.cardRegion {
+						font-size: 9px;
+						color: rgba(255, 255, 255, 0.6);
+						text-transform: uppercase;
+						letter-spacing: 0.5px;
+						margin: 0 0 4px;
+					}
+
+					.cardName {
+						font-size: 13px;
+						font-weight: 700;
+						color: #fff;
+						line-height: 1.2;
+						text-transform: uppercase;
+						margin: 0;
+						span {
+							display: block;
+						}
+					}
+				}
+			}
+
+			// Active card — katta, tik, chap tomonda
+			.card-active {
+				width: 220px;
+				height: 300px;
+				border-color: #ff6b35;
+				cursor: default;
+				// Active card background sahifaga uchishi uchun animatsiya
+				animation: cardExpand 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+			}
+
+			// Next1 — o'rtada, biroz kichik
+			.card-next1 {
+				width: 200px;
+				height: 245px;
+				opacity: 0.85;
+				border-color: rgba(255, 255, 255, 0.25);
+
+				&:hover {
+					opacity: 1;
+					border-color: rgba(255, 255, 255, 0.5);
+					transform: translateY(-6px);
+				}
+			}
+
+			// Next2 — o'ngda, eng kichik
+			.card-next2 {
+				width: 200px;
+				height: 225px;
+				opacity: 0.6;
+				border-color: rgba(255, 255, 255, 0.15);
+
+				&:hover {
+					opacity: 0.85;
+					border-color: rgba(255, 255, 255, 0.4);
+					transform: translateY(-4px);
+				}
+			}
+
+			// ─── Controls ─────────────────────────────
+			.cardControls {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding-left: 4px;
+
+				.controlBtn {
+					width: 36px;
+					height: 36px;
+					border-radius: 50%;
+					border: 1.5px solid rgba(255, 255, 255, 0.35);
+					background: rgba(255, 255, 255, 0.1);
+					backdrop-filter: blur(6px);
+					color: #fff;
+					cursor: pointer;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					transition: all 0.2s ease;
+
+					&:hover {
+						background: rgba(255, 255, 255, 0.22);
+						border-color: rgba(255, 255, 255, 0.6);
+					}
+				}
+
+				.cardCounter {
+					font-size: 13px;
+					color: rgba(255, 255, 255, 0.6);
+					font-weight: 500;
+					margin-left: 8px;
+					letter-spacing: 0.5px;
+				}
+			}
+		}
+
+		// ─── Filter wrapper ───────────────────────────
+		.filterWrapper {
+			position: absolute;
+			bottom: 40px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 20;
+			width: 90%;
+			max-width: 860px;
+			display: flex;
+			justify-content: center;
+		}
+
+		// ─── Responsive ───────────────────────────────
+		@media (max-width: 1024px) {
+			.inner {
+				padding: 0 24px;
+			}
+			.left .title {
+				font-size: 54px;
+			}
+			.cardsWrapper {
+				width: 440px;
+				.card-active {
+					width: 170px;
+					height: 220px;
+				}
+				.card-next1 {
+					width: 130px;
+					height: 175px;
+				}
+				.card-next2 {
+					width: 130px;
+					height: 145px;
+				}
+			}
+		}
+
+		@media (max-width: 768px) {
+			.content {
+				flex-direction: column;
+				justify-content: flex-end;
+				padding-bottom: 16px;
+			}
+			.left {
+				.title {
+					font-size: 40px;
+				}
+				.desc {
+					font-size: 13px;
+					max-width: 100%;
+				}
+			}
+			.cardsWrapper {
+				width: 100%;
+				overflow: visible;
+				.cards {
+					overflow-x: auto;
+				}
+				.card-active {
+					width: 140px;
+					height: 190px;
+				}
+				.card-next1 {
+					width: 110px;
+					height: 155px;
+				}
+				.card-next2 {
+					width: 110px;
+					height: 130px;
+				}
+			}
+			.inner {
+				padding: 0 16px;
+			}
+		}
+	}
+
+	// ─── Keyframes ────────────────────────────────────
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes fadeOutDown {
+		from {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		to {
+			opacity: 0;
+			transform: translateY(-20px);
+		}
+	}
+
+	// Next bosilganda — cards chapga siljiydi
+	@keyframes slideToLeft {
+		0% {
+			transform: translateX(176px);
+			opacity: 0.6;
+		}
+		100% {
+			transform: translateX(0);
+			opacity: 1;
+		}
+	}
+
+	// Prev bosilganda — cards o'ngga siljiydi
+	@keyframes slideToRight {
+		0% {
+			transform: translateX(-176px);
+			opacity: 0.6;
+		}
+		100% {
+			transform: translateX(0);
+			opacity: 1;
+		}
+	}
+
+	// Active card kengayib backgroundga aylanadi
+	@keyframes cardExpand {
+		0% {
+			transform: scale(1);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	// ─── Header Filter
+
+	.header-filter {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		background: rgba(255, 255, 255, 0.95);
+		backdrop-filter: blur(12px);
+		border-radius: 60px;
+		padding: 8px 8px 8px 24px;
+		gap: 0;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+		width: 100%;
+		max-width: 860px;
+		position: relative;
+	}
+
+	// Filter item wrapper
+	.filter-item {
+		position: relative;
+		flex: 1;
+	}
+
+	// Filter box (clickable)
+	.filter-box {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 16px;
+		border-radius: 40px;
+		cursor: pointer;
+		transition: background 0.2s ease;
+		min-width: 160px;
+
+		&:hover {
+			background: rgba(0, 0, 0, 0.05);
+		}
+
+		&.active {
+			background: rgba(0, 0, 0, 0.05);
+		}
+	}
+
+	.filter-icon {
+		font-size: 18px !important;
+		color: #ff6b35;
+		flex-shrink: 0;
+	}
+
+	.filter-text {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.filter-label {
+		font-size: 11px;
+		font-weight: 600;
+		color: #333;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+	}
+
+	.filter-value {
+		font-size: 13px;
+		color: #666;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.arrow {
+		font-size: 18px !important;
+		color: #999;
+		transition: transform 0.2s ease;
+		flex-shrink: 0;
+
+		&.rotate {
+			transform: rotate(180deg);
+		}
+	}
+
+	// Divider between items
+	.filter-divider {
+		width: 1px;
+		height: 32px;
+		background: rgba(0, 0, 0, 0.12);
+		flex-shrink: 0;
+	}
+
+	// Dropdowns
+	.filter-dropdown {
+		position: absolute;
+		bottom: calc(100% + 12px); // ← top → bottom
+		top: auto; // ← top ni bekor qil
+		left: 0;
+		background: #fff;
+		border-radius: 16px;
+		box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+		z-index: 100;
+		padding: 8px;
+		min-width: 220px;
+		animation: dropIn 0.2s ease;
+		@keyframes dropIn {
+			from {
+				opacity: 0;
+				transform: translateY(8px); // ← -8px → 8px (yuqoridan emas, pastdan)
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+	}
+
+	// Destination dropdown
+	.destination-dropdown {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+		min-width: 280px;
+
+		.dropdown-item {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 8px 10px;
+			border-radius: 10px;
+			cursor: pointer;
+			transition: background 0.15s;
+
+			img {
+				width: 32px;
+				height: 32px;
+				border-radius: 8px;
+				object-fit: cover;
+			}
+
 			span {
-				color: #fff;
-				font-family: $font;
-				font-size: 24px;
-				font-style: normal;
-				font-weight: 400;
-				line-height: 26px;
+				font-size: 13px;
+				color: #333;
+				font-weight: 500;
 			}
+
+			&:hover {
+				background: #f5f5f5;
+			}
+
+			&.selected {
+				background: #fff4f0;
+
+				span {
+					color: #ff6b35;
+				}
+			}
+		}
+	}
+
+	// Days dropdown
+	.days-dropdown {
+		min-width: 180px;
+
+		.dropdown-item {
+			padding: 10px 14px;
+			border-radius: 10px;
+			cursor: pointer;
+			transition: background 0.15s;
+
+			span {
+				font-size: 14px;
+				color: #333;
+			}
+
+			&:hover {
+				background: #f5f5f5;
+			}
+
+			&.selected {
+				background: #fff4f0;
+
+				span {
+					color: #ff6b35;
+					font-weight: 600;
+				}
+			}
+		}
+	}
+
+	// Price dropdown
+	.price-dropdown {
+		min-width: 280px;
+		padding: 20px;
+
+		.price-title {
+			font-size: 13px !important;
+			font-weight: 600 !important;
+			color: #333 !important;
+			margin-bottom: 20px !important;
+		}
+
+		.price-slider {
+			color: #ff6b35 !important;
+			margin: 0 8px;
+
+			.MuiSlider-thumb {
+				width: 18px;
+				height: 18px;
+				background: #fff;
+				border: 2px solid #ff6b35;
+				box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+			}
+
+			.MuiSlider-track {
+				height: 4px;
+			}
+
+			.MuiSlider-rail {
+				height: 4px;
+				background: #e0e0e0;
+			}
+		}
+
+		.price-labels {
+			display: flex;
+			justify-content: space-between;
+			margin-top: 12px;
+
+			span {
+				font-size: 13px;
+				color: #666;
+				font-weight: 500;
+			}
+		}
+	}
+
+	// Guests dropdown
+	.guests-dropdown {
+		min-width: 200px;
+		padding: 20px;
+
+		.guests-title {
+			font-size: 13px !important;
+			font-weight: 600 !important;
+			color: #333 !important;
+			margin-bottom: 16px !important;
+		}
+
+		.guests-counter {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+
+			.counter-btn {
+				width: 36px;
+				height: 36px;
+				border-radius: 50%;
+				border: 1.5px solid #e0e0e0;
+				background: #fff;
+				font-size: 20px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #333;
+				transition: all 0.15s;
+
+				&:hover:not(:disabled) {
+					border-color: #ff6b35;
+					color: #ff6b35;
+				}
+
+				&:disabled {
+					opacity: 0.4;
+					cursor: not-allowed;
+				}
+			}
+
+			.counter-value {
+				font-size: 22px;
+				font-weight: 600;
+				color: #333;
+				min-width: 32px;
+				text-align: center;
+			}
+		}
+	}
+
+	// Search button
+	.search-btn {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		background: #ff6b35;
+		color: #fff;
+		border-radius: 50px;
+		padding: 14px 28px;
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: background 0.2s, transform 0.15s;
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.3px;
+
+		svg {
+			font-size: 18px !important;
+		}
+
+		&:hover {
+			background: #e85d2a;
+			transform: scale(1.02);
+		}
+
+		&:active {
+			transform: scale(0.98);
+		}
+	}
+
+	// Responsive
+	@media (max-width: 768px) {
+		.header-filter {
+			flex-direction: column;
+			border-radius: 20px;
+			padding: 16px;
+			gap: 4px;
+		}
+
+		.filter-divider {
+			width: 100%;
+			height: 1px;
+		}
+
+		.filter-box {
+			min-width: unset;
+			width: 100%;
+		}
+
+		.search-btn {
+			width: 100%;
+			justify-content: center;
+			border-radius: 14px;
+			padding: 14px;
+			margin-top: 8px;
 		}
 	}
 

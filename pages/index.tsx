@@ -10,6 +10,7 @@ import TopProperties from '../libs/components/homepage/TopProperties';
 import { Stack } from '@mui/material';
 import Advertisement from '../libs/components/homepage/Advertisement';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import HeroSection from '../libs/components/homepage/HeroSection';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -23,6 +24,7 @@ const Home: NextPage = () => {
 	if (device === 'mobile') {
 		return (
 			<Stack className={'home-page'}>
+				<HeroSection /> 
 				<TrendProperties />
 				<PopularProperties />
 				<Advertisement />
@@ -33,6 +35,7 @@ const Home: NextPage = () => {
 	} else {
 		return (
 			<Stack className={'home-page'}>
+				<HeroSection /> 
 				<TrendProperties />
 				<PopularProperties />
 				<Advertisement />

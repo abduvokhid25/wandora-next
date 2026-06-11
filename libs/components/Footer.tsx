@@ -95,13 +95,6 @@ const Footer = () => {
 						</Box>
 					</Stack>
 					<Stack className={'right'}>
-						<Box component={'div'} className={'top'}>
-							<strong>keep yourself up to date</strong>
-							<div>
-								<input type="text" placeholder={'Your Email'} />
-								<span>Subscribe</span>
-							</div>
-						</Box>
 						<Box component={'div'} className={'bottom'}>
 							<div>
 								<strong>Popular Search</strong>

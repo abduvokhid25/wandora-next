@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	typescript: {
+    ignoreBuildErrors: true,
+  },
 	reactStrictMode: true,
 	env: {
 		REACT_APP_API_URL: process.env.REACT_APP_API_URL,

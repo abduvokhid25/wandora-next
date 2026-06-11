@@ -6,32 +6,33 @@ import Top from "../Top";
 const destinations = [
   {
     id: 1,
+    region: "MALDIVES · INDIAN OCEAN",
+    name: "MALDIVES\nISLANDS",
+    desc: "A tropical paradise where crystal clear waters, white sandy beaches, and overwater villas form an unforgettable escape. Experience unparalleled luxury and stunning underwater marine life.",
+    image: "/img/hero/hero1.jpg",
+  },
+  {
+    id: 2,
     region: "Japan Alps",
     name: "Nagano\nPrefecture",
     desc: "A breathtaking destination surrounded by majestic mountains, ancient temples, and world-class ski resorts.",
     image: "/img/hero/hero-2.jpg",
   },
   {
-    id: 2,
+    id: 3,
     region: "Sahara Desert · Morocco",
     name: "Marrakech\nMeronda",
     desc: "An enchanting blend of vibrant souks, stunning architecture, and the vast golden dunes of the Sahara.",
     image: "/img/hero/hero-4.jpg",
   },
   {
-    id: 3,
+    id: 4,
     region: "Sierra Nevada · USA",
     name: "Yosemite\nNational Park",
     desc: "Home to towering waterfalls, ancient giant sequoias, and some of the most breathtaking vistas in North America.",
     image: "/img/hero/hero-6.jpg",
   },
-  {
-    id: 4,
-    region: "Bali · Indonesia",
-    name: "Bali\nIsland",
-    desc: "A tropical paradise with lush rice terraces, sacred temples, pristine beaches and vibrant cultural traditions.",
-    image: "/img/hero/hero-5.jpg",
-  },
+  
   {
     id: 5,
     region: "Switzerland Alps",

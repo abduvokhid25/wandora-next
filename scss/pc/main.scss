@@ -62,13 +62,13 @@ body::-webkit-scrollbar {
 			height: 80px;
 			display: flex;
 			align-items: center;
-			background: rgba(255, 255, 255, 0.15); // ← oq shaffof fon
-			backdrop-filter: blur(12px); // ← blur effekti
-			transition: background 0.3s ease, backdrop-filter 0.3s ease;
+			background: #aba9a9;
+			backdrop-filter: none;
+			transition: background 0.3s ease;
 
 			&.transparent {
-				background: rgba(0, 0, 0, 0.6);
-				backdrop-filter: blur(10px);
+				background:  #aba9a9;
+				backdrop-filter: none;
 			}
 
 			.container {

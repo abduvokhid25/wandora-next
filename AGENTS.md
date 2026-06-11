@@ -1,35 +1,44 @@
 Go outside of this project and read petoria/docs/ai first!
 
-Petoria Frontend Modification Instructions
-This client project is being migrated from nestar-next to petoria-next
+## Ventura Frontend Modification Instructions
+- This client project is being migrated from nestar-next to petoria-next
 
-Rules
-Preserve current project architecture
+## Rules
+- Preserve current project architecture
 
-Keep GraphQL/Apollo integration
+- Keep GraphQL/Apollo integration
 
-Do not rewrite the entire app
+- Do not rewrite the entire app
 
-Improve UI incrementally
+- Improve UI incrementally
 
-Backend Context
-Before making any changes, read:
+## Backend Context
+- Before making any changes, read:
 
-docs/ai/BACKEND_MIGRATION.md
+- docs/ai/BACKEND_MIGRATION.md
 
-docs/ai/DECISIONS.md
+- docs/ai/DECISIONS.md
 
-docs/ai/FRONTEND_MIGRATION.md and etc inside of petoria/docs/ai
+- docs/ai/FRONTEND_MIGRATION.md and etc inside of petoria/docs/ai
 
-Workflow
-Analyze before editing.
+## Workflow
+- Analyze before editing.
 
-Backend is running on port http://localhost:3007/graphql now.
+ - Backend is running on port http://localhost:3007/graphql now.
 
-Make small incremental changes.
+- Make small incremental changes.
 
-Run typecheck after each phase.
+- Run typecheck after each phase.
 
-Do not remove working logic unless safely replaced.
+- Do not remove working logic unless safely replaced.
 
-Update petoria/docs/ai/COMPLETED_TASKS.md after major changes.
+- Update petoria/docs/ai/COMPLETED_TASKS.md after major changes.
+
+## Package manager 
+
+- use Yarn for all frontend commands.
+- dont use npm or pmpm commands.
+install dependencies with :
+``` bash
+yarn install
+```

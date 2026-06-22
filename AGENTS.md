@@ -1,7 +1,7 @@
-Go outside of this project and read petoria/docs/ai first!
+Go outside of this project and read ventura/docs/ai first!
 
 ## Ventura Frontend Modification Instructions
-- This client project is being migrated from nestar-next to petoria-next
+- This client project is being migrated from nestar-next to ventura-next
 
 ## Rules
 - Preserve current project architecture
@@ -19,7 +19,7 @@ Go outside of this project and read petoria/docs/ai first!
 
 - docs/ai/DECISIONS.md
 
-- docs/ai/FRONTEND_MIGRATION.md and etc inside of petoria/docs/ai
+- docs/ai/FRONTEND_MIGRATION.md and etc inside of ventura/docs/ai
 
 ## Workflow
 - Analyze before editing.

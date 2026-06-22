@@ -10,28 +10,30 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
 
-interface AgentCardProps {
-	agent: any;
+interface GuideCardProps {
+	guide?: any;
+	agent?: any;
 	likeMemberHandler: any;
 }
 
-const AgentCard = (props: AgentCardProps) => {
-	const { agent, likeMemberHandler } = props;
+const GuideCard = (props: GuideCardProps) => {
+	const { guide: guideProp, agent, likeMemberHandler } = props;
+	const guide = guideProp ?? agent;
 	const device = useDeviceDetect();
 	const user = useReactiveVar(userVar);
-	const imagePath: string = agent?.memberImage
-		? `${REACT_APP_API_URL}/${agent?.memberImage}`
+	const imagePath: string = guide?.memberImage
+		? `${REACT_APP_API_URL}/${guide?.memberImage}`
 		: '/img/profile/defaultUser.svg';
 
 	if (device === 'mobile') {
-		return <div>AGENT CARD</div>;
+		return <div>GUIDE CARD</div>;
 	} else {
 		return (
 			<Stack className="agent-general-card">
 				<Link
 					href={{
-						pathname: '/agent/detail',
-						query: { agentId: agent?._id },
+						pathname: '/guides/detail',
+						query: { agentId: guide?._id },
 					}}
 				>
 					<Box
@@ -44,7 +46,7 @@ const AgentCard = (props: AgentCardProps) => {
 							backgroundRepeat: 'no-repeat',
 						}}
 					>
-						<div>{agent?.memberProperties} properties</div>
+						<div>{guide?.memberTours} tours</div>
 					</Box>
 				</Link>
 
@@ -52,27 +54,27 @@ const AgentCard = (props: AgentCardProps) => {
 					<Box component={'div'} className={'agent-info'}>
 						<Link
 							href={{
-								pathname: '/agent/detail',
-								query: { agentId: agent?._id },
+								pathname: '/guides/detail',
+								query: { agentId: guide?._id },
 							}}
 						>
-							<strong>{agent?.memberFullName ?? agent?.memberNick}</strong>
+							<strong>{guide?.memberFullName ?? guide?.memberNick}</strong>
 						</Link>
-						<span>Agent</span>
+						<span>Guide</span>
 					</Box>
 					<Box component={'div'} className={'buttons'}>
 						<IconButton color={'default'}>
 							<RemoveRedEyeIcon />
 						</IconButton>
-						<Typography className="view-cnt">{agent?.memberViews}</Typography>
-						<IconButton color={'default'} onClick={() => likeMemberHandler(user, agent?._id)}>
-							{agent?.meLiked && agent?.meLiked[0]?.myFavorite ? (
+						<Typography className="view-cnt">{guide?.memberViews}</Typography>
+						<IconButton color={'default'} onClick={() => likeMemberHandler(user, guide?._id)}>
+							{guide?.meLiked && guide?.meLiked[0]?.myFavorite ? (
 								<FavoriteIcon color={'primary'} />
 							) : (
 								<FavoriteBorderIcon />
 							)}
 						</IconButton>
-						<Typography className="view-cnt">{agent?.memberLikes}</Typography>
+						<Typography className="view-cnt">{guide?.memberLikes}</Typography>
 					</Box>
 				</Stack>
 			</Stack>
@@ -80,4 +82,4 @@ const AgentCard = (props: AgentCardProps) => {
 	}
 };
 
-export default AgentCard;
+export default GuideCard;

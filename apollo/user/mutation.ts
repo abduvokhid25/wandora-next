@@ -19,7 +19,7 @@ export const SIGN_UP = gql`
 			memberDesc
 			memberWarnings
 			memberBlocks
-			memberProperties
+			memberTours
 			memberRank
 			memberArticles
 			memberPoints
@@ -48,7 +48,7 @@ export const LOGIN = gql`
 			memberDesc
 			memberWarnings
 			memberBlocks
-			memberProperties
+			memberTours
 			memberRank
 			memberPoints
 			memberLikes
@@ -74,7 +74,7 @@ export const UPDATE_MEMBER = gql`
 			memberImage
 			memberAddress
 			memberDesc
-			memberProperties
+			memberTours
 			memberRank
 			memberArticles
 			memberPoints
@@ -105,7 +105,7 @@ export const LIKE_TARGET_MEMBER = gql`
 			memberDesc
 			memberWarnings
 			memberBlocks
-			memberProperties
+			memberTours
 			memberRank
 			memberPoints
 			memberLikes
@@ -119,95 +119,78 @@ export const LIKE_TARGET_MEMBER = gql`
 `;
 
 /**************************
- *        PROPERTY        *
+ *          TOUR          *
  *************************/
 
-export const CREATE_PROPERTY = gql`
-	mutation CreateProperty($input: PropertyInput!) {
-		createProperty(input: $input) {
+const TOUR_MUTATION_FIELDS = `
+	_id
+	memberId: guidedId
+	tourType
+	tourStatus
+	tourDestination
+	tourTitle
+	tourPrice
+	tourDuration
+	tourMaxGuests
+	tourViews
+	tourLikes
+	tourComments
+	tourRank
+	tourImages
+	tourDesc
+	tourIncludes
+	guidedId
+	deletedAt
+	createdAt
+	updatedAt
+`;
+
+export const CREATE_TOUR = gql`
+	mutation CreateTour($input: TourInput!) {
+		createTour(input: $input) {
+			${TOUR_MUTATION_FIELDS}
+		}
+	}
+`;
+
+export const UPDATE_TOUR = gql`
+	mutation UpdateTour($input: TourUpdate!) {
+		updateTour(input: $input) {
+			${TOUR_MUTATION_FIELDS}
+		}
+	}
+`;
+
+export const LIKE_TARGET_TOUR = gql`
+	mutation LikeTargetTour($input: String!) {
+		likeTargetTour(tourId: $input) {
+			${TOUR_MUTATION_FIELDS}
+			meLiked {
+				memberId
+				likeRefId
+				myFavorite
+			}
+		}
+	}
+`;
+
+export const CREATE_BOOKING = gql`
+	mutation CreateBooking($input: CreateBookingInput!) {
+		createBooking(input: $input) {
 			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
+			tourId
 			memberId
-			soldAt
-			deletedAt
-			constructedAt
+			travelDate
+			guestCount
+			totalAmount
+			bookingStatus
+			paymentStatus
 			createdAt
 			updatedAt
 		}
 	}
 `;
 
-export const UPDATE_PROPERTY = gql`
-	mutation UpdateProperty($input: PropertyUpdate!) {
-		updateProperty(input: $input) {
-			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
-			memberId
-			soldAt
-			deletedAt
-			constructedAt
-			createdAt
-			updatedAt
-		}
-	}
-`;
-
-export const LIKE_TARGET_PROPERTY = gql`
-	mutation LikeTargetProperty($input: String!) {
-		likeTargetProperty(propertyId: $input) {
-			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
-			memberId
-			soldAt
-			deletedAt
-			constructedAt
-			createdAt
-			updatedAt
-		}
-	}
-`;
 
 /**************************
  *      BOARD-ARTICLE     *

@@ -20,7 +20,7 @@ export const GET_AGENTS = gql`
 				memberDesc
 				memberWarnings
 				memberBlocks
-				memberProperties
+				memberTours
 				memberRank
 				memberPoints
 				memberLikes
@@ -55,7 +55,7 @@ query GetMember($input: String!) {
         memberImage
         memberAddress
         memberDesc
-        memberProperties
+        memberTours
         memberArticles
         memberPoints
         memberLikes
@@ -79,89 +79,139 @@ query GetMember($input: String!) {
 `);
 
 /**************************
- *        PROPERTY        *
+ *          TOUR          *
  *************************/
 
-export const GET_PROPERTY = gql`
-	query GetProperty($input: String!) {
-		getProperty(propertyId: $input) {
-			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
-			memberId
-			soldAt
-			deletedAt
-			constructedAt
-			createdAt
-			updatedAt
-			memberData {
-				_id
-				memberType
-				memberStatus
-				memberAuthType
-				memberPhone
-				memberNick
-				memberFullName
-				memberImage
-				memberAddress
-				memberDesc
-				memberWarnings
-				memberBlocks
-				memberPoints
-				memberLikes
-				memberViews
-				deletedAt
-				createdAt
-				updatedAt
-				accessToken
+const TOUR_FIELDS = `
+	_id
+	memberId: guidedId
+	tourType
+	tourStatus
+	tourDestination
+	tourTitle
+	tourPrice
+	tourDuration
+	tourMaxGuests
+	tourViews
+	tourLikes
+	tourComments
+	tourRank
+	tourRating
+	tourImages
+	tourDesc
+	tourIncludes
+	guidedId
+	deletedAt
+	createdAt
+	updatedAt
+	memberData {
+		_id
+		memberType
+		memberStatus
+		memberAuthType
+		memberPhone
+		memberNick
+		memberFullName
+		memberImage
+		memberAddress
+		memberDesc
+		memberWarnings
+		memberBlocks
+		memberTours
+		memberRank
+		memberPoints
+		memberLikes
+		memberViews
+		deletedAt
+		createdAt
+		updatedAt
+	}
+	meLiked {
+		memberId
+		likeRefId
+		myFavorite
+	}
+`;
+
+export const GET_TOUR = gql`
+	query GetTour($input: String!) {
+		getTour(tourId: $input) {
+			${TOUR_FIELDS}
+		}
+	}
+`;
+
+export const GET_TOURS = gql`
+	query GetTours($input: ToursInquiry!) {
+		getTours(input: $input) {
+			list {
+				${TOUR_FIELDS}
 			}
-			meLiked {
-				memberId
-				likeRefId
-				myFavorite
+			metaCounter {
+				total
 			}
 		}
 	}
 `;
 
-export const GET_PROPERTIES = gql`
-	query GetProperties($input: PropertiesInquiry!) {
-		getProperties(input: $input) {
+export const GET_AGENT_TOURS = gql`
+	query GetAgentTours($input: AgentToursInquiry!) {
+		getAgentTours(input: $input) {
+			list {
+				${TOUR_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_FAVORITE_TOURS = gql`
+	query GetFavoriteTours($input: OrdinaryInquiry!) {
+		getFavorites: getFavoriteTours(input: $input) {
+			list {
+				${TOUR_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_VISITED_TOURS = gql`
+	query GetVisitedTours($input: OrdinaryInquiry!) {
+		getVisited: getVisitedTours(input: $input) {
+			list {
+				${TOUR_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_FAVORITES = GET_FAVORITE_TOURS;
+export const GET_VISITED = GET_VISITED_TOURS;
+
+/**************************
+ *         REVIEW         *
+ *************************/
+
+export const GET_REVIEWS = gql`
+	query GetReviews($input: ReviewsInquiry!) {
+		getReviews(input: $input) {
 			list {
 				_id
-				propertyType
-				propertyStatus
-				propertyLocation
-				propertyAddress
-				propertyTitle
-				propertyPrice
-				propertySquare
-				propertyBeds
-				propertyRooms
-				propertyViews
-				propertyLikes
-				propertyRank
-				propertyImages
-				propertyDesc
-				propertyBarter
-				propertyRent
+				reviewStatus
+				reviewGroup
+				reviewContent
+				reviewRating
+				reviewImages
 				memberId
-				soldAt
-				deletedAt
-				constructedAt
+				tourId
 				createdAt
 				updatedAt
 				memberData {
@@ -175,186 +225,20 @@ export const GET_PROPERTIES = gql`
 					memberImage
 					memberAddress
 					memberDesc
-					memberWarnings
-					memberBlocks
-					memberProperties
+					memberTours
 					memberRank
-					memberPoints
-					memberLikes
-					memberViews
-					deletedAt
-					createdAt
-					updatedAt
-				}
-				meLiked {
-					memberId
-					likeRefId
-					myFavorite
-				}
-			}
-			metaCounter {
-				total
-			}
-		}
-	}
-`;
-
-export const GET_AGENT_PROPERTIES = gql`
-	query GetAgentProperties($input: AgentPropertiesInquiry!) {
-		getAgentProperties(input: $input) {
-			list {
-				_id
-				propertyType
-				propertyStatus
-				propertyLocation
-				propertyAddress
-				propertyTitle
-				propertyPrice
-				propertySquare
-				propertyBeds
-				propertyRooms
-				propertyViews
-				propertyLikes
-				propertyImages
-				propertyDesc
-				propertyBarter
-				propertyRent
-				memberId
-				soldAt
-				deletedAt
-				constructedAt
-				createdAt
-				updatedAt
-			}
-			metaCounter {
-				total
-			}
-		}
-	}
-`;
-
-export const GET_FAVORITES = gql`
-	query GetFavorites($input: OrdinaryInquiry!) {
-		getFavorites(input: $input) {
-			list {
-				_id
-				propertyType
-				propertyStatus
-				propertyLocation
-				propertyAddress
-				propertyTitle
-				propertyPrice
-				propertySquare
-				propertyBeds
-				propertyRooms
-				propertyViews
-				propertyLikes
-				propertyComments
-				propertyRank
-				propertyImages
-				propertyDesc
-				propertyBarter
-				propertyRent
-				memberId
-				soldAt
-				deletedAt
-				constructedAt
-				createdAt
-				updatedAt
-				memberData {
-					_id
-					memberType
-					memberStatus
-					memberAuthType
-					memberPhone
-					memberNick
-					memberFullName
-					memberImage
-					memberAddress
-					memberDesc
-					memberProperties
 					memberArticles
 					memberPoints
 					memberLikes
+					memberFollowers
+					memberFollowings
 					memberViews
 					memberComments
-					memberFollowings
-					memberFollowers
-					memberRank
-					memberWarnings
-					memberBlocks
-					deletedAt
 					createdAt
 					updatedAt
-					accessToken
 				}
 			}
-			metaCounter {
-				total
-			}
-		}
-	}
-`;
-
-export const GET_VISITED = gql`
-	query GetVisited($input: OrdinaryInquiry!) {
-		getVisited(input: $input) {
-			list {
-				_id
-				propertyType
-				propertyStatus
-				propertyLocation
-				propertyAddress
-				propertyTitle
-				propertyPrice
-				propertySquare
-				propertyBeds
-				propertyRooms
-				propertyViews
-				propertyLikes
-				propertyComments
-				propertyRank
-				propertyImages
-				propertyDesc
-				propertyBarter
-				propertyRent
-				memberId
-				soldAt
-				deletedAt
-				constructedAt
-				createdAt
-				updatedAt
-				memberData {
-					_id
-					memberType
-					memberStatus
-					memberAuthType
-					memberPhone
-					memberNick
-					memberFullName
-					memberImage
-					memberAddress
-					memberDesc
-					memberProperties
-					memberArticles
-					memberPoints
-					memberLikes
-					memberViews
-					memberComments
-					memberFollowings
-					memberFollowers
-					memberRank
-					memberWarnings
-					memberBlocks
-					deletedAt
-					createdAt
-					updatedAt
-					accessToken
-				}
-			}
-			metaCounter {
-				total
-			}
+			metaCounter
 		}
 	}
 `;
@@ -391,7 +275,7 @@ export const GET_BOARD_ARTICLE = gql`
 				memberDesc
 				memberWarnings
 				memberBlocks
-				memberProperties
+				memberTours
 				memberRank
 				memberPoints
 				memberLikes
@@ -443,7 +327,7 @@ export const GET_BOARD_ARTICLES = gql`
 					memberDesc
 					memberWarnings
 					memberBlocks
-					memberProperties
+					memberTours
 					memberRank
 					memberPoints
 					memberLikes
@@ -489,7 +373,7 @@ export const GET_COMMENTS = gql`
 					memberDesc
 					memberWarnings
 					memberBlocks
-					memberProperties
+					memberTours
 					memberRank
 					memberPoints
 					memberLikes
@@ -540,7 +424,7 @@ export const GET_MEMBER_FOLLOWERS = gql`
 					memberImage
 					memberAddress
 					memberDesc
-					memberProperties
+					memberTours
 					memberArticles
 					memberPoints
 					memberLikes
@@ -583,7 +467,7 @@ export const GET_MEMBER_FOLLOWINGS = gql`
 					memberImage
 					memberAddress
 					memberDesc
-					memberProperties
+					memberTours
 					memberArticles
 					memberPoints
 					memberLikes

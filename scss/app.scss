@@ -47,6 +47,946 @@ hr {
 	margin: auto;
 }
 
+.hero-navbar-wrap {
+	position: absolute;
+	top: 28px;
+	left: 0;
+	right: 0;
+	z-index: 40;
+	width: 100%;
+	padding: 0 48px;
+}
+
+.hero-navbar {
+	display: flex;
+	align-items: center;
+	width: min(1450px, 100%);
+	min-height: 82px;
+	margin: 0 auto;
+	padding: 0 22px 0 26px;
+	border: 1px solid rgba(232, 224, 211, 0.72);
+	border-radius: 30px;
+	background: #fff;
+	box-shadow: 0 24px 70px rgba(13, 27, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+	color: #0b1b33;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.hero-navbar__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 13px;
+	flex-shrink: 0;
+	color: #0b1b33;
+	font-size: 25px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0;
+}
+
+.hero-navbar__spark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	color: #0b1b33;
+
+	svg {
+		width: 31px;
+		height: 31px;
+	}
+}
+
+.hero-navbar__links {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	flex: 1;
+	min-width: 0;
+}
+
+.hero-navbar__link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 20px;
+	border-radius: 24px;
+	color: #0b1b33;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0;
+	transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+
+	&:hover {
+		background: #f4eee5;
+		color: #0a1830;
+		transform: translateY(-1px);
+	}
+
+	&.is-active {
+		background: #f4eee5;
+
+		&::after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			bottom: -7px;
+			width: 7px;
+			height: 7px;
+			border-radius: 999px;
+			background: #b59661;
+			transform: translateX(-50%);
+			box-shadow: 0 4px 10px rgba(181, 150, 97, 0.35);
+		}
+	}
+}
+
+.hero-navbar__actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 14px;
+}
+
+.hero-navbar__saved,
+.hero-navbar__signin {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	min-height: 48px;
+	border-radius: 24px;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0;
+	transition: transform 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+
+	svg {
+		width: 22px;
+		height: 22px;
+	}
+}
+
+.hero-navbar__saved {
+	padding: 0 4px;
+	color: #0b1b33;
+
+	&:hover {
+		color: #b59661;
+		transform: translateY(-1px);
+	}
+}
+
+.hero-navbar__language {
+	min-width: 82px !important;
+	min-height: 48px !important;
+	padding: 0 10px !important;
+	border-radius: 24px !important;
+	color: #0b1b33 !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+
+	.MuiButton-startIcon,
+	.MuiButton-endIcon {
+		margin: 0 5px !important;
+	}
+
+	svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	&:hover {
+		background: #f4eee5 !important;
+	}
+}
+
+.hero-navbar__signin {
+	min-width: 100px;
+	padding: 0 21px;
+	background: #0b1b33;
+	color: #fff;
+	box-shadow: 0 14px 28px rgba(11, 27, 51, 0.22);
+
+	&:hover {
+		background: #132845;
+		color: #fff;
+		transform: translateY(-1px);
+		box-shadow: 0 18px 36px rgba(11, 27, 51, 0.28);
+	}
+}
+
+.hero-navbar__avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: 2px solid #efe5d5;
+	border-radius: 50%;
+	background: #fff;
+	cursor: pointer;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.hero-navbar__menu-button {
+	display: none !important;
+	width: 46px !important;
+	height: 46px !important;
+	border-radius: 50% !important;
+	background: #f4eee5 !important;
+	color: #0b1b33 !important;
+}
+
+.hero-navbar__mobile-panel {
+	display: none;
+}
+
+.hero-navbar-menu {
+	.MuiPaper-root {
+		margin-top: 10px;
+		border: 1px solid rgba(232, 224, 211, 0.82);
+		border-radius: 18px;
+		box-shadow: 0 20px 48px rgba(13, 27, 42, 0.14);
+	}
+
+	.MuiMenuItem-root {
+		gap: 10px;
+		min-width: 150px;
+		color: #0b1b33;
+		font-size: 14px;
+		font-weight: 600;
+	}
+}
+
+.hero-navbar-menu__flag {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+body #pc-wrap .ventura-hero,
+body #mobile-wrap .ventura-hero {
+	position: relative;
+	width: 100%;
+	height: auto;
+	min-height: 1130px;
+	overflow: visible;
+	display: block;
+	background: #fff;
+}
+
+body #pc-wrap .ventura-hero__visual,
+body #mobile-wrap .ventura-hero__visual {
+	position: relative;
+	min-height: 1000px;
+	background-size: cover;
+	background-position: 58% center;
+	background-repeat: no-repeat;
+	overflow: hidden;
+}
+
+body #pc-wrap .ventura-hero__overlay,
+body #mobile-wrap .ventura-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background:
+		linear-gradient(90deg, rgba(255, 248, 238, 0.82) 0%, rgba(255, 248, 238, 0.56) 27%, rgba(255, 248, 238, 0.18) 54%, rgba(255, 248, 238, 0.02) 100%),
+		linear-gradient(180deg, rgba(255, 252, 247, 0.12) 0%, rgba(255, 248, 238, 0.02) 55%, rgba(255, 250, 243, 0.86) 100%);
+	pointer-events: none;
+}
+
+body #pc-wrap .ventura-hero__container,
+body #mobile-wrap .ventura-hero__container {
+	position: relative;
+	z-index: 5;
+	width: min(1450px, calc(100% - 96px));
+	min-height: 1000px;
+	margin: 0 auto;
+	padding: 220px 0 160px;
+	display: grid;
+	grid-template-columns: minmax(470px, 0.38fr) minmax(260px, 1fr) 360px;
+	align-items: center;
+	gap: 36px;
+}
+
+body #pc-wrap .ventura-hero__content,
+body #mobile-wrap .ventura-hero__content {
+	max-width: 720px;
+	grid-column: 1;
+	margin-left: -100px;
+}
+
+body #pc-wrap .ventura-hero__location,
+body #mobile-wrap .ventura-hero__location {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 28px;
+	color: #0b1b33;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+
+	svg {
+		width: 25px;
+		height: 25px;
+		color: #b59661;
+	}
+
+	i {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: #b59661;
+	}
+}
+
+body #pc-wrap .ventura-hero__title,
+body #mobile-wrap .ventura-hero__title {
+	max-width: 720px;
+	margin: 0;
+	color: #0b1b33;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: clamp(58px, 4.55vw, 76px);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: nowrap;
+
+	span {
+		display: block;
+		margin-top: 8px;
+		color: #af874c;
+		font-style: italic;
+		font-weight: 600;
+	}
+}
+
+body #pc-wrap .ventura-hero__description,
+body #mobile-wrap .ventura-hero__description {
+	max-width: 430px;
+	margin: 30px 0 0;
+	color: #15233b;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.62;
+	letter-spacing: 0;
+}
+
+body #pc-wrap .ventura-hero__actions,
+body #mobile-wrap .ventura-hero__actions {
+	display: flex;
+	align-items: center;
+	gap: 26px;
+	margin-top: 42px;
+}
+
+body #pc-wrap .ventura-hero__primary,
+body #mobile-wrap .ventura-hero__primary,
+body #pc-wrap .hero-destination-card__button,
+body #mobile-wrap .hero-destination-card__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: 62px;
+	padding: 0 30px;
+	border: none;
+	border-radius: 18px;
+	background: #0b1b33;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: 0;
+	cursor: pointer;
+	box-shadow: 0 22px 42px rgba(11, 27, 51, 0.24);
+	transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+
+	svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	&:hover {
+		background: #132845;
+		transform: translateY(-2px);
+		box-shadow: 0 26px 52px rgba(11, 27, 51, 0.3);
+	}
+}
+
+body #pc-wrap .ventura-hero__video,
+body #mobile-wrap .ventura-hero__video {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	border: none;
+	background: transparent;
+	color: #0b1b33;
+	font-size: 18px;
+	font-weight: 700;
+	cursor: pointer;
+	letter-spacing: 0;
+
+	&:hover .ventura-hero__play {
+		background: #0b1b33;
+		color: #fff;
+		transform: scale(1.04);
+	}
+}
+
+body #pc-wrap .ventura-hero__play,
+body #mobile-wrap .ventura-hero__play {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border: 1.5px solid rgba(11, 27, 51, 0.72);
+	border-radius: 50%;
+	transition: transform 220ms ease, color 220ms ease, background 220ms ease;
+
+	svg {
+		width: 24px;
+		height: 24px;
+		margin-left: 2px;
+	}
+}
+
+body #pc-wrap .hero-destination-card,
+body #mobile-wrap .hero-destination-card {
+	grid-column: 3;
+	justify-self: end;
+	width: 360px;
+	padding: 34px 32px 30px;
+	border: 1px solid rgba(232, 222, 207, 0.92);
+	border-radius: 32px;
+	background: rgba(255, 253, 248, 0.98);
+	box-shadow: 0 42px 110px rgba(11, 27, 51, 0.22), 0 14px 36px rgba(174, 135, 76, 0.1);
+	color: #0b1b33;
+	transition: transform 240ms ease, box-shadow 240ms ease;
+
+	&:hover {
+		transform: translateY(-6px) scale(1.012);
+		box-shadow: 0 52px 130px rgba(11, 27, 51, 0.26), 0 18px 44px rgba(174, 135, 76, 0.13);
+	}
+}
+
+body #pc-wrap .hero-destination-card__eyebrow,
+body #mobile-wrap .hero-destination-card__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: #0b1b33;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+
+	svg {
+		width: 22px;
+		height: 22px;
+		color: #b59661;
+	}
+}
+
+body #pc-wrap .hero-destination-card h2,
+body #mobile-wrap .hero-destination-card h2 {
+	margin: 26px 0 22px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid rgba(11, 27, 51, 0.08);
+	color: #0b1b33;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 34px;
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: 0;
+}
+
+body #pc-wrap .hero-destination-card__stats,
+body #mobile-wrap .hero-destination-card__stats {
+	display: grid;
+	gap: 18px;
+}
+
+body #pc-wrap .hero-destination-card__stat,
+body #mobile-wrap .hero-destination-card__stat {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+
+	span {
+		display: inline-flex;
+		color: #b59661;
+	}
+
+	svg {
+		width: 23px;
+		height: 23px;
+	}
+
+	p {
+		margin: 0;
+		color: #12213a;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+}
+
+body #pc-wrap .hero-destination-card__description,
+body #mobile-wrap .hero-destination-card__description {
+	margin: 24px 0 28px;
+	color: #506077;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.8;
+}
+
+body #pc-wrap .hero-destination-card__button,
+body #mobile-wrap .hero-destination-card__button {
+	width: 100%;
+	min-height: 58px;
+}
+
+body #pc-wrap .ventura-hero__lower,
+body #mobile-wrap .ventura-hero__lower {
+	position: relative;
+	z-index: 10;
+	width: min(1240px, calc(100% - 96px));
+	margin: -64px auto 0;
+	padding-bottom: 0;
+}
+
+body #pc-wrap .search-panel,
+body #mobile-wrap .search-panel {
+	display: grid;
+	grid-template-columns: 1fr 156px;
+	gap: 22px;
+	align-items: center;
+	padding: 24px;
+	border: 1px solid rgba(230, 220, 205, 0.84);
+	border-radius: 28px;
+	background: #fff;
+	box-shadow: 0 36px 88px rgba(11, 27, 51, 0.18), 0 10px 30px rgba(174, 135, 76, 0.08);
+}
+
+body #pc-wrap .search-panel__fields,
+body #mobile-wrap .search-panel__fields {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+}
+
+body #pc-wrap .search-panel__field,
+body #mobile-wrap .search-panel__field {
+	display: grid;
+	grid-template-columns: 42px 1fr 22px;
+	align-items: center;
+	gap: 12px;
+	min-height: 72px;
+	padding: 0 16px;
+	border: 1px solid rgba(11, 27, 51, 0.08);
+	border-radius: 18px;
+	background: #fff;
+	color: #0b1b33;
+	cursor: pointer;
+	text-align: left;
+	transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+
+	&:hover {
+		border-color: rgba(181, 150, 97, 0.4);
+		box-shadow: 0 14px 30px rgba(11, 27, 51, 0.08);
+		transform: translateY(-1px);
+	}
+}
+
+body #pc-wrap .search-panel__icon,
+body #mobile-wrap .search-panel__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #0b1b33;
+
+	svg {
+		width: 32px;
+		height: 32px;
+	}
+}
+
+body #pc-wrap .search-panel__copy,
+body #mobile-wrap .search-panel__copy {
+	display: grid;
+	gap: 8px;
+	min-width: 0;
+}
+
+body #pc-wrap .search-panel__label,
+body #mobile-wrap .search-panel__label {
+	color: #596679;
+	font-size: 11px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+}
+
+body #pc-wrap .search-panel__value,
+body #mobile-wrap .search-panel__value {
+	overflow: hidden;
+	color: #23344d;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.1;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+body #pc-wrap .search-panel__chevron,
+body #mobile-wrap .search-panel__chevron {
+	width: 22px;
+	height: 22px;
+	color: #0b1b33;
+}
+
+body #pc-wrap .search-panel__button,
+body #mobile-wrap .search-panel__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: 72px;
+	border: none;
+	border-radius: 18px;
+	background: #c09a5d;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 750;
+	cursor: pointer;
+	box-shadow: 0 18px 38px rgba(192, 154, 93, 0.28);
+	transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+
+	svg {
+		width: 26px;
+		height: 26px;
+	}
+
+	&:hover {
+		background: #ad884e;
+		transform: translateY(-2px);
+		box-shadow: 0 22px 46px rgba(192, 154, 93, 0.34);
+	}
+}
+
+@media (max-width: 1180px) {
+	.hero-navbar-wrap {
+		padding: 0 28px;
+	}
+
+	.hero-navbar {
+		gap: 16px;
+		padding: 0 18px 0 22px;
+	}
+
+	.hero-navbar__brand {
+		font-size: 22px;
+	}
+
+	.hero-navbar__links {
+		gap: 6px;
+	}
+
+	.hero-navbar__link {
+		padding: 0 13px;
+		font-size: 14px;
+	}
+
+	.hero-navbar__actions {
+		gap: 8px;
+	}
+}
+
+@media (max-width: 980px) {
+	.hero-navbar-wrap {
+		top: 18px;
+		padding: 0 18px;
+	}
+
+	.hero-navbar {
+		min-height: 72px;
+		border-radius: 24px;
+	}
+
+	.hero-navbar__links,
+	.hero-navbar__saved {
+		display: none;
+	}
+
+	.hero-navbar__menu-button {
+		display: inline-flex !important;
+	}
+
+	.hero-navbar__mobile-panel {
+		display: flex;
+		width: min(520px, calc(100% - 36px));
+		margin: 10px auto 0;
+		padding: 16px;
+		border: 1px solid rgba(232, 224, 211, 0.8);
+		border-radius: 24px;
+		background: #fff;
+		box-shadow: 0 22px 58px rgba(13, 27, 42, 0.16);
+		gap: 6px;
+
+		a {
+			padding: 13px 16px;
+			border-radius: 16px;
+			color: #0b1b33;
+			font-size: 15px;
+			font-weight: 650;
+
+			&:hover {
+				background: #f4eee5;
+			}
+		}
+	}
+}
+
+@media (max-width: 1180px) {
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		width: min(100% - 56px, 1120px);
+		grid-template-columns: minmax(420px, 0.45fr) minmax(40px, 1fr) 330px;
+		gap: 38px;
+	}
+
+	body #pc-wrap .ventura-hero__lower,
+	body #mobile-wrap .ventura-hero__lower {
+		width: min(100% - 56px, 1120px);
+	}
+
+	body #pc-wrap .search-panel,
+	body #mobile-wrap .search-panel {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 980px) {
+	body #pc-wrap .ventura-hero,
+	body #mobile-wrap .ventura-hero {
+		min-height: auto;
+	}
+
+	body #pc-wrap .ventura-hero__visual,
+	body #mobile-wrap .ventura-hero__visual {
+		min-height: 850px;
+	}
+
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		min-height: 850px;
+		padding: 148px 0 132px;
+		grid-template-columns: 1fr;
+		align-content: center;
+		gap: 44px;
+	}
+
+	body #pc-wrap .ventura-hero__content,
+	body #mobile-wrap .ventura-hero__content {
+		margin-left: 0;
+	}
+
+	body #pc-wrap .hero-destination-card,
+	body #mobile-wrap .hero-destination-card {
+		grid-column: auto;
+		justify-self: start;
+		width: min(100%, 390px);
+	}
+
+	body #pc-wrap .search-panel__fields,
+	body #mobile-wrap .search-panel__fields {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.hero-navbar-wrap {
+		top: 12px;
+		padding: 0 12px;
+	}
+
+	.hero-navbar {
+		min-height: 64px;
+		padding: 0 10px 0 15px;
+		border-radius: 21px;
+		gap: 8px;
+	}
+
+	.hero-navbar__brand {
+		gap: 8px;
+		font-size: 18px;
+	}
+
+	.hero-navbar__spark {
+		width: 27px;
+		height: 27px;
+
+		svg {
+			width: 25px;
+			height: 25px;
+		}
+	}
+
+	.hero-navbar__language {
+		min-width: 48px !important;
+		width: 48px !important;
+		padding: 0 !important;
+		font-size: 0 !important;
+
+		.MuiButton-startIcon {
+			margin: 0 !important;
+		}
+
+		.MuiButton-endIcon {
+			display: none !important;
+		}
+	}
+
+	.hero-navbar__signin {
+		min-width: 46px;
+		width: 46px;
+		padding: 0;
+
+		span {
+			display: none;
+		}
+	}
+
+	.hero-navbar__avatar,
+	.hero-navbar__menu-button {
+		width: 44px !important;
+		height: 44px !important;
+	}
+
+	body #pc-wrap .ventura-hero__visual,
+	body #mobile-wrap .ventura-hero__visual {
+		min-height: 880px;
+		background-position: 61% center;
+	}
+
+	body #pc-wrap .ventura-hero__overlay,
+	body #mobile-wrap .ventura-hero__overlay {
+		background:
+			linear-gradient(180deg, rgba(255, 250, 243, 0.88) 0%, rgba(255, 250, 243, 0.58) 38%, rgba(255, 250, 243, 0.2) 66%, rgba(255, 250, 243, 0.94) 100%),
+			linear-gradient(90deg, rgba(255, 250, 243, 0.72) 0%, rgba(255, 250, 243, 0.18) 100%);
+	}
+
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		width: calc(100% - 28px);
+		min-height: 880px;
+		padding: 122px 0 112px;
+		gap: 28px;
+	}
+
+	body #pc-wrap .ventura-hero__location,
+	body #mobile-wrap .ventura-hero__location {
+		gap: 9px;
+		margin-bottom: 18px;
+		font-size: 11px;
+		letter-spacing: 0.9px;
+		flex-wrap: wrap;
+	}
+
+	body #pc-wrap .ventura-hero__title,
+	body #mobile-wrap .ventura-hero__title {
+		font-size: 48px;
+		line-height: 0.98;
+		white-space: normal;
+	}
+
+	body #pc-wrap .ventura-hero__description,
+	body #mobile-wrap .ventura-hero__description {
+		margin-top: 22px;
+		font-size: 16px;
+		line-height: 1.58;
+	}
+
+	body #pc-wrap .ventura-hero__actions,
+	body #mobile-wrap .ventura-hero__actions {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 18px;
+		margin-top: 30px;
+	}
+
+	body #pc-wrap .ventura-hero__primary,
+	body #mobile-wrap .ventura-hero__primary {
+		width: 100%;
+		min-height: 58px;
+	}
+
+	body #pc-wrap .hero-destination-card,
+	body #mobile-wrap .hero-destination-card {
+		width: 100%;
+		padding: 26px 22px 22px;
+		border-radius: 26px;
+	}
+
+	body #pc-wrap .hero-destination-card h2,
+	body #mobile-wrap .hero-destination-card h2 {
+		font-size: 28px;
+	}
+
+	body #pc-wrap .ventura-hero__lower,
+	body #mobile-wrap .ventura-hero__lower {
+		width: calc(100% - 28px);
+		margin-top: -46px;
+		padding-bottom: 32px;
+	}
+
+	body #pc-wrap .search-panel,
+	body #mobile-wrap .search-panel {
+		padding: 14px;
+		border-radius: 24px;
+		gap: 14px;
+	}
+
+	body #pc-wrap .search-panel__fields,
+	body #mobile-wrap .search-panel__fields {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	body #pc-wrap .search-panel__field,
+	body #mobile-wrap .search-panel__field {
+		min-height: 66px;
+	}
+
+	body #pc-wrap .search-panel__button,
+	body #mobile-wrap .search-panel__button {
+		min-height: 62px;
+	}
+
+}
+
 /** VERSION: PC **/
 #pc-wrap {
 	width: 100%;

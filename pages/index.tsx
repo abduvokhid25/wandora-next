@@ -2,13 +2,14 @@ import { NextPage } from 'next';
 import useDeviceDetect from '../libs/hooks/useDeviceDetect';
 import withLayoutMain from '../libs/components/layout/LayoutHome';
 import CommunityBoards from '../libs/components/homepage/CommunityBoards';
-import PopularProperties from '../libs/components/homepage/PopularProperties';
+import TravelExperience from '../libs/components/homepage/TravelExperience';
 import TopAgents from '../libs/components/homepage/TopAgents';
 import Events from '../libs/components/homepage/Events';
-import TrendProperties from '../libs/components/homepage/TrendProperties';
-import TopProperties from '../libs/components/homepage/TopProperties';
+import PopularTours from '../libs/components/homepage/PopularTour';
+import TopDestinations from '../libs/components/homepage/TopDestinations';
+import TravelPlanner from '../libs/components/homepage/TravelPlanner';
+import Testimonials from '../libs/components/homepage/Testimonials';
 import { Stack } from '@mui/material';
-import Advertisement from '../libs/components/homepage/Advertisement';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import HeroSection from '../libs/components/homepage/HeroSection';
 
@@ -25,23 +26,25 @@ const Home: NextPage = () => {
 		return (
 			<Stack className={'home-page'}>
 				<HeroSection /> 
-				<TrendProperties />
-				<PopularProperties />
-				<Advertisement />
-				<TopProperties />
+				<TravelExperience />
+				<TopDestinations />
+				<PopularTours />
+				<TravelPlanner />
 				<TopAgents />
+				<Testimonials />
 			</Stack>
 		);
 	} else {
 		return (
 			<Stack className={'home-page'}>
 				<HeroSection /> 
-				<TrendProperties />
-				<PopularProperties />
-				<Advertisement />
-				<TopProperties />
+				<TravelExperience />
+				<TopDestinations />
+				<PopularTours />
+				<TravelPlanner />
 				<TopAgents />
 				<Events />
+				<Testimonials />
 				<CommunityBoards />
 			</Stack>
 		);

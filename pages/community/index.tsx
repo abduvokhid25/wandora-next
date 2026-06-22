@@ -101,7 +101,7 @@ const Community: NextPage = ({ initialInput, ...props }: T) => {
     await boardArticlesRefetch({ input: searchCommunity });
     await sweetTopSmallSuccessAlert('success', 800);
   } catch (err: any) {
-    console.log('ERROR, likePropertyHandler:', err.message);
+    console.log('ERROR, likeTourHandler:', err.message);
     sweetMixinErrorAlert(err.message).then();
   }
 };
@@ -118,7 +118,7 @@ const Community: NextPage = ({ initialInput, ...props }: T) => {
 								<Stack className={'image-info'}>
 									<img src={'/img/logo/logoText.svg'} />
 									<Stack className={'community-name'}>
-										<Typography className={'name'}>Nestar Community</Typography>
+										<Typography className={'name'}>Ventura Community</Typography>
 									</Stack>
 								</Stack>
 

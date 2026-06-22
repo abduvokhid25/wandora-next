@@ -6,9 +6,11 @@ import { Stack, Box, Button, MenuItem, Menu } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 import { MenuProps } from '@mui/material/Menu';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
-import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
+import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
+import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
 import { Logout } from '@mui/icons-material';
-import { CaretDown } from 'phosphor-react';
 import useDeviceDetect from '../hooks/useDeviceDetect';
 import Link from 'next/link';
 import { useReactiveVar } from '@apollo/client';
@@ -28,6 +30,7 @@ const Top = () => {
 	const [bgColor, setBgColor] = useState<boolean>(false);
 	const [logoutAnchor, setLogoutAnchor] = useState<null | HTMLElement>(null);
 	const logoutOpen = Boolean(logoutAnchor);
+	const isActiveRoute = (path: string) => router.pathname === path || router.pathname.startsWith(`${path}/`);
 
 	/** LIFECYCLES **/
 	useEffect(() => {
@@ -136,24 +139,44 @@ const Top = () => {
 					{/* LOGO */}
 					<Box component={'div'} className={'logo-box'}>
 						<Link href={'/'}>
-							<span className={'ventura-logo'}>✦ VENTURA</span>
+							<span className={'ventura-logo'}>
+								<span className="ventura-logo__spark">
+									<AutoAwesomeIcon />
+								</span>
+								VENTURA
+							</span>
 						</Link>
 					</Box>
 
 					{/* LINKS */}
 					<Box component={'div'} className={'router-box'}>
-						<Link href={'/'}><div>{t('Home')}</div></Link>
-						<Link href={'/tours'}><div>{t('Tours')}</div></Link>
-						<Link href={'/guides'}><div>{t('Guides')}</div></Link>
-						<Link href={'/community?articleCategory=FREE'}><div>{t('Community')}</div></Link>
-						{user?._id && (
-							<Link href={'/mypage'}><div>{t('My Page')}</div></Link>
-						)}
-						<Link href={'/cs'}><div>{t('CS')}</div></Link>
+						<Link href={'/'}><div className={router.pathname === '/' ? 'active' : ''}>{t('Home')}</div></Link>
+						<Link href={'/tours'}><div>{t('Destinations')}</div></Link>
+						<Link href={'/tours'}><div className={isActiveRoute('/tours') ? 'active' : ''}>{t('Tours')}</div></Link>
+						<Link href={'/tours?match=true'}><div>{t('Travel Match')}</div></Link>
+						<Link href={'/guides'}><div className={isActiveRoute('/guides') ? 'active' : ''}>{t('Guides')}</div></Link>
+						<Link href={'/cs'}><div className={isActiveRoute('/cs') ? 'active' : ''}>{t('Contact')}</div></Link>
 					</Box>
 
 					{/* USER BOX */}
 					<Box component={'div'} className={'user-box'}>
+						<Link href={'/mypage?category=my-favorites'}>
+							<div className={'nav-saved-link'}>
+								<FavoriteBorderRoundedIcon />
+								<span>{t('Saved')}</span>
+							</div>
+						</Link>
+
+						<Button
+							disableRipple
+							className="btn-lang"
+							onClick={langClick}
+							startIcon={<LanguageRoundedIcon />}
+							endIcon={<KeyboardArrowDownRoundedIcon />}
+						>
+							{lang?.toUpperCase() || 'EN'}
+						</Button>
+
 						{user?._id ? (
 							<>
 								<div
@@ -186,31 +209,13 @@ const Top = () => {
 							<Link href={'/account/join'}>
 								<div className={'join-box'}>
 									<AccountCircleOutlinedIcon />
-									<span>{t('Login')} / {t('Register')}</span>
+									<span>{t('Login')}</span>
 								</div>
 							</Link>
 						)}
 
 						{/* NOTIFICATION + LANGUAGE */}
 						<div className={'lan-box'}>
-							{user?._id && (
-								<NotificationsOutlinedIcon className={'notification-icon'} />
-							)}
-							<Button
-								disableRipple
-								className="btn-lang"
-								onClick={langClick}
-								endIcon={<CaretDown size={14} color="#616161" weight="fill" />}
-							>
-								<Box component={'div'} className={'flag'}>
-									{lang !== null ? (
-										<img src={`/img/flag/lang${lang}.png`} alt={'flag'} />
-									) : (
-										<img src={`/img/flag/langen.png`} alt={'flag'} />
-									)}
-								</Box>
-							</Button>
-
 							<StyledMenu
 								anchorEl={anchorEl2}
 								open={drop}

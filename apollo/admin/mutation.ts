@@ -17,7 +17,7 @@ export const UPDATE_MEMBER_BY_ADMIN = gql`
 			memberImage
 			memberAddress
 			memberDesc
-			memberProperties
+			memberTours
 			memberRank
 			memberArticles
 			memberPoints
@@ -34,66 +34,48 @@ export const UPDATE_MEMBER_BY_ADMIN = gql`
 `;
 
 /**************************
- *        PROPERTY        *
+ *          TOUR          *
  *************************/
 
-export const UPDATE_PROPERTY_BY_ADMIN = gql`
-	mutation UpdatePropertyByAdmin($input: PropertyUpdate!) {
-		updatePropertyByAdmin(input: $input) {
-			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
-			memberId
-			soldAt
-			deletedAt
-			constructedAt
-			createdAt
-			updatedAt
+const ADMIN_TOUR_FIELDS = `
+	_id
+	memberId: guidedId
+	tourType
+	tourStatus
+	tourDestination
+	tourTitle
+	tourPrice
+	tourDuration
+	tourMaxGuests
+	tourViews
+	tourLikes
+	tourComments
+	tourRank
+	tourImages
+	tourDesc
+	tourIncludes
+	guidedId
+	deletedAt
+	createdAt
+	updatedAt
+`;
+
+export const UPDATE_TOUR_BY_ADMIN = gql`
+	mutation UpdateTourByAdmin($input: TourUpdate!) {
+		updateTourByAdmin(input: $input) {
+			${ADMIN_TOUR_FIELDS}
 		}
 	}
 `;
 
-export const REMOVE_PROPERTY_BY_ADMIN = gql`
-	mutation RemovePropertyByAdmin($input: String!) {
-		removePropertyByAdmin(propertyId: $input) {
-			_id
-			propertyType
-			propertyStatus
-			propertyLocation
-			propertyAddress
-			propertyTitle
-			propertyPrice
-			propertySquare
-			propertyBeds
-			propertyRooms
-			propertyViews
-			propertyLikes
-			propertyImages
-			propertyDesc
-			propertyBarter
-			propertyRent
-			memberId
-			soldAt
-			deletedAt
-			constructedAt
-			createdAt
-			updatedAt
+export const REMOVE_TOUR_BY_ADMIN = gql`
+	mutation RemoveTourByAdmin($input: String!) {
+		removeTourByAdmin(tourId: $input) {
+			${ADMIN_TOUR_FIELDS}
 		}
 	}
 `;
+
 
 /**************************
  *      BOARD-ARTICLE     *

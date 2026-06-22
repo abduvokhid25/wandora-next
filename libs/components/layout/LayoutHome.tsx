@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import Head from "next/head";
 import { Stack } from "@mui/material";
-import Top from "../Top";
 import Footer from "../Footer";
 import Chat from "../Chat";
 import useDeviceDetect from "../../hooks/useDeviceDetect";
@@ -28,7 +27,6 @@ const withLayoutMain = (Component: any) => {
             <meta name={"title"} content={"Ventura"} />
           </Head>
           <Stack id="mobile-wrap">
-            <Stack id={"top"}><Top /></Stack>
             <Stack id={"main"}><Component {...props} /></Stack>
             <Stack id={"footer"}><Footer /></Stack>
           </Stack>

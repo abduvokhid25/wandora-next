@@ -1,94 +1,107 @@
 import React from 'react';
-import { Stack, Box } from '@mui/material';
-import useDeviceDetect from '../../hooks/useDeviceDetect';
+import { Box, Stack } from '@mui/material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import LocalFloristIcon from '@mui/icons-material/LocalFlorist';
+import TheaterComedyIcon from '@mui/icons-material/TheaterComedy';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import CelebrationIcon from '@mui/icons-material/Celebration';
 
 interface EventData {
 	eventTitle: string;
-	city: string;
-	description: string;
+	eventDate: string;
 	imageSrc: string;
+	accent: string;
+	icon: React.ReactNode;
 }
+
 const eventsData: EventData[] = [
 	{
-		eventTitle: 'Paradise City Theme Park',
-		city: 'Incheon',
-		description:
-			'Experience magic and wonder in Incheon with a visit to the night-themed indoor theme park Wonderbox at Paradise City!',
-		imageSrc: '/img/events/INCHEON.webp',
+		eventTitle: 'Japan Sakura Festival',
+		eventDate: 'Mar 24, 2026',
+		imageSrc: '/img/hero/sakura_festival.jpg',
+		accent: '#ff4f8a',
+		icon: <LocalFloristIcon />,
 	},
 	{
-		eventTitle: 'Taebaeksan Snow Festival',
-		city: 'Seoul',
-		description: 'If you have the opportunity to travel to South Korea, do not miss the Taebaeksan Snow Festival!',
-		imageSrc: '/img/events/SEOUL.webp',
+		eventTitle: 'Venice Carnival',
+		eventDate: 'Apr 18, 2026',
+		imageSrc: '/img/hero/venice_festival.jpg',
+		accent: '#8f6df8',
+		icon: <TheaterComedyIcon />,
 	},
 	{
-		eventTitle: 'Suseong Lake Event',
-		city: 'Daegu',
-		description: 'The Suseong Lake Festival is a culture and arts festival held alongside Suseongmot Lake!',
-		imageSrc: '/img/events/DAEGU.webp',
+		eventTitle: 'Dubai Shopping Festival',
+		eventDate: 'Jul 02, 2026',
+		imageSrc: '/img/hero/dubai_festival.jpg',
+		accent: '#1d8ee8',
+		icon: <ShoppingBagIcon />,
 	},
 	{
-		eventTitle: 'Sand Festival',
-		city: 'Busan',
-		description:
-			'Haeundae Sand Festival, the nation’s largest eco-friendly exhibition on sand, is held at Haeundae Beach!',
-		imageSrc: '/img/events/BUSAN.webp',
+		eventTitle: 'Rio Carnival Parade',
+		eventDate: 'Sep 20, 2026',
+		imageSrc: '/img/hero/rio_festival.jpg',
+		accent: '#f0a51a',
+		icon: <CelebrationIcon />,
 	},
 ];
 
 const EventCard = ({ event }: { event: EventData }) => {
-	const device = useDeviceDetect();
-
-	if (device === 'mobile') {
-		return <div>EVENT CARD</div>;
-	} else {
-		return (
-			<Stack
-				className="event-card"
+	return (
+		<Stack className="event-card">
+			<Box
+				component="div"
+				className="event-card__image"
 				style={{
-					backgroundImage: `url(${event?.imageSrc})`,
-					backgroundSize: 'cover',
-					backgroundPosition: 'center',
-					backgroundRepeat: 'no-repeat',
+					backgroundImage: `url(${event.imageSrc})`,
 				}}
-			>
-				<Box component={'div'} className={'info'}>
-					<strong>{event?.city}</strong>
-					<span>{event?.eventTitle}</span>
+			/>
+			<Box component="div" className="event-card__body">
+				<Box component="div" className="event-card__icon" style={{ color: event.accent }}>
+					{event.icon}
 				</Box>
-				<Box component={'div'} className={'more'}>
-					<span>{event?.description}</span>
+				<h3>{event.eventTitle}</h3>
+				<Box component="span" className="event-card__line" style={{ backgroundColor: event.accent }} />
+				<Box component="div" className="event-card__date" style={{ color: event.accent }}>
+					<CalendarMonthIcon />
+					<span>{event.eventDate}</span>
 				</Box>
-			</Stack>
-		);
-	}
+			</Box>
+		</Stack>
+	);
 };
 
 const Events = () => {
-	const device = useDeviceDetect();
-
-	if (device === 'mobile') {
-		return <div>EVENT CARD</div>;
-	} else {
-		return (
-			<Stack className={'events'}>
-				<Stack className={'container'}>
-					<Stack className={'info-box'}>
-						<Box component={'div'} className={'left'}>
-							<span className={'white'}>Events</span>
-							<p className={'white'}>Events waiting your attention!</p>
+	return (
+		<Stack className="events">
+			<Stack className="container">
+				<Stack className="events__header">
+					<Box component="div" className="events__intro">
+						<Box component="span" className="events__eyebrow">
+							<AutoAwesomeIcon />
+							Upcoming Events
 						</Box>
-					</Stack>
-					<Stack className={'card-wrapper'}>
-						{eventsData.map((event: EventData) => {
-							return <EventCard event={event} key={event?.eventTitle} />;
-						})}
-					</Stack>
+						<h2>Upcoming Events</h2>
+						<p>
+							Exciting festivals and events around the world.
+							<br />
+							Plan your trip around unforgettable experiences.
+						</p>
+					</Box>
+					<button className="events__view-all" type="button">
+						View All Events
+						<ArrowForwardIcon />
+					</button>
+				</Stack>
+				<Stack className="card-wrapper">
+					{eventsData.map((event: EventData) => (
+						<EventCard event={event} key={event.eventTitle} />
+					))}
 				</Stack>
 			</Stack>
-		);
-	}
+		</Stack>
+	);
 };
 
 export default Events;

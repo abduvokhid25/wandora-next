@@ -4,14 +4,14 @@
 
 @import '/scss/pc/homepage/homepage';
 
-@import '/scss/pc/property/property';
-@import '/scss/pc/property/detail.scss';
+@import '/scss/pc/tour/tour';
+@import '/scss/pc/tour/detail.scss';
 
 @import '/scss/pc/agent/agent';
 @import '/scss/pc/agent/detail.scss';
 @import '/scss/pc/mypage/mypage.scss';
-@import '/scss/pc/mypage/addNewProperty.scss';
-@import '/scss/pc/mypage/myProperties.scss';
+@import '/scss/pc/mypage/addNewTour.scss';
+@import '/scss/pc/mypage/myTours.scss';
 @import '/scss/pc/mypage/myFavorites.scss';
 @import '/scss/pc/mypage/mySaved.scss';
 @import '/scss/pc/mypage/myProfile.scss';
@@ -31,7 +31,7 @@
 @import '/scss/pc/member/memberPage.scss';
 @import '/scss/pc/member/memberFollows.scss';
 @import '/scss/pc/member/memberArticles.scss';
-@import '/scss/pc/member/memberProperties.scss';
+@import '/scss/pc/member/memberTours.scss';
 
 body {
 	-ms-overflow-style: none; /* for Internet Explorer, Edge */
@@ -50,24 +50,31 @@ body::-webkit-scrollbar {
 
 	.navbar {
 		position: fixed;
-		top: 0;
+		top: 28px;
 		left: 0;
 		right: 0;
 		z-index: 1000;
 		width: 100%;
+		padding: 0 48px;
+		pointer-events: none;
 
 		.navbar-main {
-			width: 100%;
-			padding: 0 48px;
-			height: 80px;
+			width: min(1450px, 100%);
+			margin: 0 auto;
+			padding: 0 22px 0 26px;
+			height: 82px;
 			display: flex;
 			align-items: center;
-			background: #aba9a9;
+			pointer-events: auto;
+			background: #fff;
 			backdrop-filter: none;
-			transition: background 0.3s ease;
+			border: 1px solid rgba(232, 224, 211, 0.72);
+			border-radius: 30px;
+			box-shadow: 0 24px 70px rgba(13, 27, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
 
 			&.transparent {
-				background:  #aba9a9;
+				background: #fff;
 				backdrop-filter: none;
 			}
 
@@ -91,16 +98,35 @@ body::-webkit-scrollbar {
 		}
 
 		.ventura-logo {
-			font-size: 18px;
-			font-weight: 700;
-			color: #fff;
-			letter-spacing: 3px;
+			display: inline-flex;
+			align-items: center;
+			gap: 13px;
+			font-size: 25px;
+			font-weight: 800;
+			color: #0b1b33;
+			letter-spacing: 0;
 			text-transform: uppercase;
 			cursor: pointer;
 			transition: color 0.2s ease;
 
 			&:hover {
-				color: #ff6b35;
+				color: #111a3d;
+			}
+
+			&__spark {
+				width: 34px;
+				height: 34px;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 0;
+				background: transparent;
+				color: #0b1b33;
+
+				svg {
+					width: 31px;
+					height: 31px;
+				}
 			}
 		}
 	}
@@ -109,7 +135,7 @@ body::-webkit-scrollbar {
 	.router-box {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: 12px;
 		flex: 1;
 		justify-content: center;
 
@@ -118,20 +144,43 @@ body::-webkit-scrollbar {
 		}
 
 		div {
-			font-size: 20px;
-			font-weight: 500;
-			color: rgba(255, 255, 255, 0.75);
-			padding: 10px 16px;
-			border-radius: 4px;
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			min-height: 48px;
+			font-size: 15px;
+			font-weight: 600;
+			color: #0b1b33;
+			padding: 0 20px;
+			border-radius: 24px;
 			cursor: pointer;
-			letter-spacing: 0.5px;
-			text-transform: uppercase;
-			transition: color 0.2s ease, background 0.2s ease;
+			letter-spacing: 0;
+			text-transform: none;
+			transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 			white-space: nowrap;
 
 			&:hover {
-				color: #fff;
-				background: rgba(255, 255, 255, 0.1);
+				color: #0a1830;
+				background: #f4eee5;
+				transform: translateY(-1px);
+			}
+
+			&.active {
+				color: #0b1b33;
+				background: #f4eee5;
+
+				&::after {
+					content: '';
+					position: absolute;
+					left: 50%;
+					bottom: -7px;
+					width: 7px;
+					height: 7px;
+					border-radius: 999px;
+					background: #b59661;
+					transform: translateX(-50%);
+					box-shadow: 0 4px 10px rgba(181, 150, 97, 0.35);
+				}
 			}
 		}
 	}
@@ -140,22 +189,72 @@ body::-webkit-scrollbar {
 	.user-box {
 		display: flex;
 		align-items: center;
-		gap: 16px;
+		gap: 14px;
 		flex-shrink: 0;
+	}
+
+	.nav-icon-button {
+		width: 48px;
+		height: 48px;
+		min-width: 48px !important;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: #0b1b33 !important;
+		cursor: pointer;
+		transition: color 0.2s ease, background 0.2s ease;
+
+		svg {
+			width: 23px;
+			height: 23px;
+		}
+
+		&:hover {
+			background: #f4eee5;
+			color: #b59661 !important;
+		}
+	}
+
+	.nav-saved-link {
+		min-height: 48px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 9px;
+		padding: 0 4px;
+		border-radius: 24px;
+		color: #0b1b33;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1;
+		transition: color 0.2s ease, transform 0.2s ease;
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
+
+		&:hover {
+			color: #b59661;
+			transform: translateY(-1px);
+		}
 	}
 
 	// Login qilgan user avatar
 	.login-user {
-		width: 36px;
-		height: 36px;
+		width: 48px;
+		height: 48px;
 		border-radius: 50%;
 		overflow: hidden;
 		cursor: pointer;
-		border: 2px solid rgba(255, 255, 255, 0.3);
+		border: 2px solid rgba(201, 141, 54, 0.22);
 		transition: border-color 0.2s ease;
 
 		&:hover {
-			border-color: #ff6b35;
+			border-color: #c98d36;
 		}
 
 		img {
@@ -170,28 +269,34 @@ body::-webkit-scrollbar {
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		color: rgba(255, 255, 255, 0.85);
+		color: #111a3d;
 		cursor: pointer;
-		padding: 7px 16px;
-		border-radius: 40px;
-		border: 1px solid rgba(255, 255, 255, 0.25);
+		width: auto;
+		height: 48px;
+		justify-content: center;
+		padding: 0 18px;
+		border-radius: 24px;
+		border: 0;
+		background: #0b1b33;
 		transition: all 0.2s ease;
 		white-space: nowrap;
+		color: #fff;
 
 		svg {
 			font-size: 18px;
 		}
 
 		span {
-			font-size: 12px;
-			font-weight: 500;
-			letter-spacing: 0.3px;
+			font-size: 15px;
+			font-weight: 700;
+			letter-spacing: 0;
 		}
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.1);
-			border-color: rgba(255, 255, 255, 0.5);
+			background: #b59661;
+			border-color: transparent;
 			color: #fff;
+			transform: translateY(-1px);
 		}
 	}
 
@@ -216,14 +321,29 @@ body::-webkit-scrollbar {
 
 	// Language button
 	.btn-lang {
-		min-width: unset !important;
-		padding: 4px 8px !important;
+		min-width: 82px !important;
+		height: 48px !important;
+		padding: 0 10px !important;
 		background: transparent !important;
 		border: none !important;
+		border-radius: 24px !important;
+		color: #0b1b33 !important;
+		font-size: 15px !important;
+		font-weight: 700 !important;
+		letter-spacing: 0 !important;
+
+		.MuiButton-startIcon,
+		.MuiButton-endIcon {
+			margin: 0 5px !important;
+		}
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.1) !important;
-			border-radius: 8px;
+			background: #f4eee5 !important;
 		}
 
 		.flag {
@@ -286,13 +406,86 @@ body::-webkit-scrollbar {
 
 	// ─── Responsive ───────────────────────────────
 	@media (max-width: 1024px) {
-		.navbar .navbar-main {
+		.navbar {
 			padding: 0 24px;
+
+			.navbar-main {
+				padding: 0 18px 0 22px;
+			}
 		}
 
 		.router-box div {
-			padding: 6px 10px;
-			font-size: 11px;
+			padding: 0 12px;
+			font-size: 13px;
+		}
+	}
+
+	.header-basic {
+		position: relative;
+		min-height: 430px;
+		padding-top: 150px;
+		overflow: hidden;
+		background-color: #f6ecdf;
+		background-repeat: no-repeat;
+		color: #0b1b33;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				90deg,
+				rgba(255, 255, 255, 0.96) 0%,
+				rgba(255, 250, 243, 0.82) 33%,
+				rgba(255, 246, 235, 0.42) 63%,
+				rgba(255, 246, 235, 0.12) 100%
+			);
+			z-index: 0;
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: auto 0 0;
+			height: 44%;
+			background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+			z-index: 0;
+		}
+
+		.container {
+			position: relative;
+			z-index: 1;
+			width: min(1300px, calc(100% - 56px));
+			min-height: 250px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			margin: 0 auto;
+		}
+
+		strong {
+			max-width: 620px;
+			color: #111a3d;
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 58px;
+			font-weight: 800;
+			line-height: 1.04;
+			letter-spacing: 0;
+		}
+
+		span {
+			max-width: 520px;
+			margin-top: 18px;
+			color: #3f4658;
+			font-family: $font;
+			font-size: 17px;
+			font-weight: 600;
+			line-height: 1.7;
+		}
+
+		&.auth {
+			min-height: 400px;
 		}
 	}
 

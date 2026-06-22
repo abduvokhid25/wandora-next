@@ -1,0 +1,768 @@
+// styles/Checkout.module.scss
+
+// ---------------------------------
+// Local tokens (same as TourDetail — keep in sync with global Ventura theme)
+// ---------------------------------
+$color-primary: #e0a458;
+$color-primary-dark: #c98a3a;
+$color-ink: #1f2430;
+$color-text: #4a4f5a;
+$color-text-light: #8a8f99;
+$color-border: #ebe9e4;
+$color-bg-soft: #faf9f7;
+$color-success: #3fa66a;
+$color-danger: #d8543f;
+$color-star: #f0a93b;
+
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+
+$shadow-card: 0 2px 10px rgba(31, 36, 48, 0.04);
+$shadow-card-hover: 0 8px 24px rgba(31, 36, 48, 0.08);
+
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+@mixin card {
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+@mixin transition($props...) {
+  @if length($props) == 0 {
+    transition: all 0.2s ease;
+  } @else {
+    $transitions: ();
+    @each $prop in $props {
+      $transitions: append($transitions, #{$prop} 0.2s ease, comma);
+    }
+    transition: $transitions;
+  }
+}
+
+.page {
+  font-family: $font-body;
+  color: $color-text;
+  background: #fff;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+
+  @media (max-width: 768px) {
+    padding: 16px 16px 48px;
+  }
+}
+
+// ---------------------------------
+// Breadcrumb / back link
+// ---------------------------------
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: $color-text-light;
+  text-decoration: none;
+  margin-bottom: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  @include transition(color);
+
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+// ---------------------------------
+// Step indicator
+// ---------------------------------
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+
+  @media (max-width: 600px) {
+    margin-bottom: 28px;
+  }
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid $color-border;
+  color: $color-text-light;
+  background: #fff;
+  flex-shrink: 0;
+  @include transition;
+
+  &.completed {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: #fff;
+  }
+
+  &.active {
+    border-color: $color-primary;
+    color: $color-primary-dark;
+  }
+}
+
+.stepLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text-light;
+  white-space: nowrap;
+
+  &.completed,
+  &.active {
+    color: $color-ink;
+  }
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.stepConnector {
+  width: 56px;
+  height: 2px;
+  background: $color-border;
+  margin: 0 12px;
+
+  &.completed {
+    background: $color-primary;
+  }
+
+  @media (max-width: 600px) {
+    width: 28px;
+    margin: 0 6px;
+  }
+}
+
+// ---------------------------------
+// Layout: form column + summary sidebar
+// ---------------------------------
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: flex-start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formColumn {
+  min-width: 0;
+}
+
+.summaryColumn {
+  position: sticky;
+  top: 24px;
+
+  @media (max-width: 900px) {
+    position: static;
+    order: -1;
+  }
+}
+
+// ---------------------------------
+// Step card (shared container for each step's content)
+// ---------------------------------
+.stepCard {
+  @include card;
+  padding: 32px;
+
+  @media (max-width: 600px) {
+    padding: 20px;
+  }
+}
+
+.stepTitle {
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 700;
+  color: $color-ink;
+  margin: 0 0 6px;
+}
+
+.stepSubtitle {
+  font-size: 13px;
+  color: $color-text-light;
+  margin: 0 0 28px;
+}
+
+// ---------------------------------
+// Form fields
+// ---------------------------------
+.fieldGroup {
+  margin-bottom: 20px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-ink;
+  margin-bottom: 6px;
+}
+
+.fieldLabelOptional {
+  font-weight: 400;
+  color: $color-text-light;
+}
+
+.textInput {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: $font-body;
+  color: $color-ink;
+  background: #fff;
+  @include transition(border-color);
+
+  &::placeholder {
+    color: $color-text-light;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+
+  &.hasError {
+    border-color: $color-danger;
+  }
+}
+
+.textareaInput {
+  @extend .textInput;
+  resize: vertical;
+  min-height: 90px;
+  font-family: $font-body;
+}
+
+.fieldError {
+  font-size: 12px;
+  color: $color-danger;
+  margin-top: 4px;
+}
+
+.inputWithIcon {
+  position: relative;
+
+  svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-light;
+  }
+
+  .textInput {
+    padding-left: 40px;
+  }
+}
+
+// ---------------------------------
+// Guest counter (stepper control)
+// ---------------------------------
+.guestCounterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  margin-bottom: 12px;
+}
+
+.guestCounterLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.guestCounterSubtitle {
+  font-size: 12px;
+  color: $color-text-light;
+}
+
+.guestCounterControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.guestCounterBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid $color-border;
+  background: #fff;
+  color: $color-ink;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  @include transition;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.guestCounterValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-ink;
+  min-width: 16px;
+  text-align: center;
+}
+
+// ---------------------------------
+// Payment method selector
+// ---------------------------------
+.paymentMethodList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.paymentMethodOption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  @include transition(border-color, background);
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &.selected {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.06);
+  }
+}
+
+.radioCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  @include transition;
+
+  &.checked {
+    border-color: $color-primary;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $color-primary;
+    }
+  }
+}
+
+.paymentMethodIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background: $color-bg-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-ink;
+  flex-shrink: 0;
+}
+
+.paymentMethodText {
+  flex: 1;
+}
+
+.paymentMethodLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-ink;
+}
+
+.paymentMethodDescription {
+  font-size: 12px;
+  color: $color-text-light;
+}
+
+// ---------------------------------
+// Card details form
+// ---------------------------------
+.cardFormWrap {
+  border-top: 1px solid $color-border;
+  padding-top: 24px;
+}
+
+.secureNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: $color-text-light;
+  margin-top: 16px;
+}
+
+// ---------------------------------
+// Navigation buttons (step footer)
+// ---------------------------------
+.stepFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.btnPrimary {
+  background: $color-primary;
+  color: #fff;
+  border: none;
+  border-radius: $radius-sm;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  @include transition(background);
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btnSecondary {
+  background: #fff;
+  color: $color-ink;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  @include transition(border-color);
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.fullWidthBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+// ---------------------------------
+// Order summary sidebar card
+// ---------------------------------
+.summaryCard {
+  @include card;
+  padding: 22px;
+}
+
+.summaryCardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: $color-ink;
+  margin: 0 0 18px;
+}
+
+.summaryTourRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summaryTourImage {
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-sm;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.summaryTourInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.summaryTourTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-ink;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.summaryTourLocation {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: $color-text-light;
+  margin-bottom: 4px;
+}
+
+.summaryTourRating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: $color-ink;
+
+  .star {
+    color: $color-star;
+  }
+}
+
+.summaryDivider {
+  height: 1px;
+  background: $color-border;
+  margin: 16px 0;
+}
+
+.summaryDetailRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: $color-text;
+  margin-bottom: 10px;
+
+  svg {
+    color: $color-text-light;
+    flex-shrink: 0;
+  }
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: $color-text;
+  margin-bottom: 10px;
+}
+
+.priceRowTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: $color-ink;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid $color-border;
+}
+
+.cancellationNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  font-size: 12px;
+  color: $color-success;
+  margin-top: 16px;
+}
+
+// ---------------------------------
+// Confirm step — review block
+// ---------------------------------
+.reviewBlock {
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.reviewBlockTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: $color-ink;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: $color-primary-dark;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.reviewDetailRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: $color-text;
+  padding: 6px 0;
+
+  span:first-child {
+    color: $color-text-light;
+  }
+}
+
+.termsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: $color-text;
+  margin: 20px 0;
+
+  a {
+    color: $color-primary-dark;
+    text-decoration: underline;
+  }
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid $color-border;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include transition;
+
+  &.checked {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: #fff;
+  }
+}
+
+// ---------------------------------
+// Success state
+// ---------------------------------
+.successWrap {
+  text-align: center;
+  padding: 48px 32px;
+}
+
+.successIconWrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba($color-success, 0.12);
+  color: $color-success;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.successTitle {
+  font-family: $font-display;
+  font-size: 26px;
+  font-weight: 700;
+  color: $color-ink;
+  margin: 0 0 10px;
+}
+
+.successSubtitle {
+  font-size: 14px;
+  color: $color-text-light;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.successBookingId {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: $color-bg-soft;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-ink;
+  margin-bottom: 28px;
+}
+
+.successActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+
+  @media (max-width: 500px) {
+    flex-direction: column;
+  }
+}

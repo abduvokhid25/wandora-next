@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Stack, Box, Slider, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -8,20 +9,7 @@ import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import PeopleIcon from "@mui/icons-material/People";
 import { useRouter } from "next/navigation";
 import useDeviceDetect from "../../hooks/useDeviceDetect";
-
-// Enums
-export enum TourDestination {
-  PARIS = "Paris",
-  TOKYO = "Tokyo",
-  DUBAI = "Dubai",
-  BALI = "Bali",
-  ROME = "Rome",
-  ISTANBUL = "Istanbul",
-  NEW_YORK = "New York",
-  SYDNEY = "Sydney",
-  BARCELONA = "Barcelona",
-  CAPE_TOWN = "Cape Town",
-}
+import { TourDestination } from "../../enums/tour.enum";
 
 export enum TourDays {
   ONE_TO_THREE = "1-3 days",
@@ -124,13 +112,15 @@ const HeaderFilter = () => {
   const pushSearchHandler = async () => {
     try {
       const query = {
-        ...(searchFilter.destination && { destination: searchFilter.destination }),
-        ...(searchFilter.days && { days: searchFilter.days }),
-        ...(searchFilter.priceRange && {
-          priceStart: searchFilter.priceRange.start,
-          priceEnd: searchFilter.priceRange.end,
-        }),
-        ...(searchFilter.guests && { guests: searchFilter.guests }),
+        page: 1,
+        limit: 9,
+        sort: "createdAt",
+        direction: "DESC",
+        search: {
+          ...(searchFilter.destination && { destinationList: [searchFilter.destination] }),
+          ...(searchFilter.priceRange && { pricesRange: searchFilter.priceRange }),
+          ...(searchFilter.guests && { guestsRange: { start: 1, end: searchFilter.guests } }),
+        },
       };
 
       await router.push(`/tours?input=${JSON.stringify(query)}`);

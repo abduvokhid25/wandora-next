@@ -6,12 +6,14 @@ import { BookingSummaryTour, PriceBreakdown } from '../../types/checkout/checkou
 
 interface OrderSummaryProps {
   tour: BookingSummaryTour;
+  dateRangeLabel: string;
   guestCount: number;
   priceBreakdown: PriceBreakdown;
 }
 
 export default function OrderSummary({
   tour,
+  dateRangeLabel,
   guestCount,
   priceBreakdown,
 }: OrderSummaryProps) {
@@ -28,7 +30,7 @@ export default function OrderSummary({
             {tour.location}
           </div>
           <div className={styles.summaryTourRating}>
-            <Star size={12} className={styles.star} fill="currentColor" />
+            <Star size={12} className={styles.star} />
             {tour.rating} ({tour.reviewCount})
           </div>
         </div>
@@ -38,7 +40,7 @@ export default function OrderSummary({
 
       <div className={styles.summaryDetailRow}>
         <Calendar size={14} />
-        {tour.dateRange}
+        {dateRangeLabel}
       </div>
       <div className={styles.summaryDetailRow}>
         <Users size={14} />

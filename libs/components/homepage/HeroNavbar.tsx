@@ -5,6 +5,7 @@ import { Button, IconButton, Menu, MenuItem } from '@mui/material';
 import { motion } from 'framer-motion';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
 import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
@@ -24,11 +25,11 @@ interface HeroNavItem {
 
 const navItems: HeroNavItem[] = [
 	{ label: 'Home', href: '/', isActive: true },
-	{ label: 'Destinations', href: '/tours' },
+	{ label: 'Destinations', href: '/explore' },
 	{ label: 'Tours', href: '/tours' },
-	{ label: 'Travel Match', href: '/tours?match=true' },
+	{ label: 'AI Planner', href: '/planner' },
 	{ label: 'Guides', href: '/guides' },
-	{ label: 'Contact', href: '/cs' },
+	{ label: 'My Page', href: '/mypage?category=myProfile' },
 ];
 
 const languages = [
@@ -72,6 +73,10 @@ const HeroNavbar = () => {
 	const profileImage = user?.memberImage
 		? `${REACT_APP_API_URL}/${user.memberImage}`
 		: '/img/profile/defaultUser.svg';
+	const goToDashboard = async () => {
+		setProfileAnchor(null);
+		await router.push('/dashboard');
+	};
 
 	return (
 		<motion.div
@@ -126,7 +131,7 @@ const HeroNavbar = () => {
 							<img src={profileImage} alt="" />
 						</button>
 					) : (
-						<Link href="/account/join" className="hero-navbar__signin">
+						<Link href="/login" className="hero-navbar__signin">
 							<PersonOutlineRoundedIcon />
 							<span>Login</span>
 						</Link>
@@ -175,6 +180,10 @@ const HeroNavbar = () => {
 				onClose={() => setProfileAnchor(null)}
 				className="hero-navbar-menu"
 			>
+				<MenuItem onClick={goToDashboard}>
+					<DashboardRoundedIcon fontSize="small" />
+					Dashboard
+				</MenuItem>
 				<MenuItem onClick={() => logOut()}>
 					<LogoutRoundedIcon fontSize="small" />
 					Logout

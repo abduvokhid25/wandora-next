@@ -1,50 +1,8 @@
 // styles/Checkout.module.scss
 
-// ---------------------------------
-// Local tokens (same as TourDetail — keep in sync with global Ventura theme)
-// ---------------------------------
-$color-primary: #e0a458;
-$color-primary-dark: #c98a3a;
-$color-ink: #1f2430;
-$color-text: #4a4f5a;
-$color-text-light: #8a8f99;
-$color-border: #ebe9e4;
-$color-bg-soft: #faf9f7;
-$color-success: #3fa66a;
-$color-danger: #d8543f;
-$color-star: #f0a93b;
-
-$radius-sm: 8px;
-$radius-md: 12px;
-$radius-lg: 16px;
-
-$shadow-card: 0 2px 10px rgba(31, 36, 48, 0.04);
-$shadow-card-hover: 0 8px 24px rgba(31, 36, 48, 0.08);
-
-$font-display: 'Playfair Display', Georgia, serif;
-$font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-@mixin card {
-  background: #fff;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-}
-
-@mixin transition($props...) {
-  @if length($props) == 0 {
-    transition: all 0.2s ease;
-  } @else {
-    $transitions: ();
-    @each $prop in $props {
-      $transitions: append($transitions, #{$prop} 0.2s ease, comma);
-    }
-    transition: $transitions;
-  }
-}
-
 .page {
-  font-family: $font-body;
-  color: $color-text;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #4a4f5a;
   background: #fff;
   max-width: 1100px;
   margin: 0 auto;
@@ -63,17 +21,17 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: $color-text-light;
+  color: #8a8f99;
   text-decoration: none;
   margin-bottom: 24px;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
-  @include transition(color);
+  transition: color 0.2s ease;
 
   &:hover {
-    color: $color-primary-dark;
+    color: #c98a3a;
   }
 }
 
@@ -106,33 +64,33 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   justify-content: center;
   font-size: 13px;
   font-weight: 700;
-  border: 2px solid $color-border;
-  color: $color-text-light;
+  border: 2px solid #ebe9e4;
+  color: #8a8f99;
   background: #fff;
   flex-shrink: 0;
-  @include transition;
+  transition: all 0.2s ease;
 
   &.completed {
-    background: $color-primary;
-    border-color: $color-primary;
+    background: #e0a458;
+    border-color: #e0a458;
     color: #fff;
   }
 
   &.active {
-    border-color: $color-primary;
-    color: $color-primary-dark;
+    border-color: #e0a458;
+    color: #c98a3a;
   }
 }
 
 .stepLabel {
   font-size: 13px;
   font-weight: 600;
-  color: $color-text-light;
+  color: #8a8f99;
   white-space: nowrap;
 
   &.completed,
   &.active {
-    color: $color-ink;
+    color: #1f2430;
   }
 
   @media (max-width: 600px) {
@@ -143,11 +101,11 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .stepConnector {
   width: 56px;
   height: 2px;
-  background: $color-border;
+  background: #ebe9e4;
   margin: 0 12px;
 
   &.completed {
-    background: $color-primary;
+    background: #e0a458;
   }
 
   @media (max-width: 600px) {
@@ -188,7 +146,9 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 // Step card (shared container for each step's content)
 // ---------------------------------
 .stepCard {
-  @include card;
+  background: #fff;
+  border: 1px solid #ebe9e4;
+  border-radius: 12px;
   padding: 32px;
 
   @media (max-width: 600px) {
@@ -197,16 +157,16 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .stepTitle {
-  font-family: $font-display;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 22px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin: 0 0 6px;
 }
 
 .stepSubtitle {
   font-size: 13px;
-  color: $color-text-light;
+  color: #8a8f99;
   margin: 0 0 28px;
 }
 
@@ -231,37 +191,37 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: $color-ink;
+  color: #1f2430;
   margin-bottom: 6px;
 }
 
 .fieldLabelOptional {
   font-weight: 400;
-  color: $color-text-light;
+  color: #8a8f99;
 }
 
 .textInput {
   width: 100%;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   padding: 12px 14px;
   font-size: 14px;
-  font-family: $font-body;
-  color: $color-ink;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1f2430;
   background: #fff;
-  @include transition(border-color);
+  transition: border-color 0.2s ease;
 
   &::placeholder {
-    color: $color-text-light;
+    color: #8a8f99;
   }
 
   &:focus {
     outline: none;
-    border-color: $color-primary;
+    border-color: #e0a458;
   }
 
   &.hasError {
-    border-color: $color-danger;
+    border-color: #d8543f;
   }
 }
 
@@ -269,13 +229,19 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   @extend .textInput;
   resize: vertical;
   min-height: 90px;
-  font-family: $font-body;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .fieldError {
   font-size: 12px;
-  color: $color-danger;
+  color: #d8543f;
   margin-top: 4px;
+}
+
+.fieldHint {
+  font-size: 12px;
+  color: #8a8f99;
+  margin-top: 6px;
 }
 
 .inputWithIcon {
@@ -286,7 +252,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: $color-text-light;
+    color: #8a8f99;
   }
 
   .textInput {
@@ -302,20 +268,20 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   margin-bottom: 12px;
 }
 
 .guestCounterLabel {
   font-size: 14px;
   font-weight: 600;
-  color: $color-ink;
+  color: #1f2430;
 }
 
 .guestCounterSubtitle {
   font-size: 12px;
-  color: $color-text-light;
+  color: #8a8f99;
 }
 
 .guestCounterControls {
@@ -328,18 +294,18 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid $color-border;
+  border: 1px solid #ebe9e4;
   background: #fff;
-  color: $color-ink;
+  color: #1f2430;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  @include transition;
+  transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    border-color: $color-primary;
-    color: $color-primary-dark;
+    border-color: #e0a458;
+    color: #c98a3a;
   }
 
   &:disabled {
@@ -351,7 +317,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .guestCounterValue {
   font-size: 14px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   min-width: 16px;
   text-align: center;
 }
@@ -371,18 +337,18 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   gap: 14px;
   padding: 16px;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   cursor: pointer;
-  @include transition(border-color, background);
+  transition: border-color, background 0.2s ease;
 
   &:hover {
-    border-color: $color-primary;
+    border-color: #e0a458;
   }
 
   &.selected {
-    border-color: $color-primary;
-    background: rgba($color-primary, 0.06);
+    border-color: #e0a458;
+    background: rgba(#e0a458, 0.06);
   }
 }
 
@@ -390,22 +356,22 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid $color-border;
+  border: 2px solid #ebe9e4;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  @include transition;
+  transition: all 0.2s ease;
 
   &.checked {
-    border-color: $color-primary;
+    border-color: #e0a458;
 
     &::after {
       content: '';
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: $color-primary;
+      background: #e0a458;
     }
   }
 }
@@ -413,12 +379,12 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .paymentMethodIcon {
   width: 40px;
   height: 40px;
-  border-radius: $radius-sm;
-  background: $color-bg-soft;
+  border-radius: 8px;
+  background: #faf9f7;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $color-ink;
+  color: #1f2430;
   flex-shrink: 0;
 }
 
@@ -429,19 +395,19 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .paymentMethodLabel {
   font-size: 14px;
   font-weight: 600;
-  color: $color-ink;
+  color: #1f2430;
 }
 
 .paymentMethodDescription {
   font-size: 12px;
-  color: $color-text-light;
+  color: #8a8f99;
 }
 
 // ---------------------------------
 // Card details form
 // ---------------------------------
 .cardFormWrap {
-  border-top: 1px solid $color-border;
+  border-top: 1px solid #ebe9e4;
   padding-top: 24px;
 }
 
@@ -450,7 +416,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: $color-text-light;
+  color: #8a8f99;
   margin-top: 16px;
 }
 
@@ -466,10 +432,10 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .btnPrimary {
-  background: $color-primary;
+  background: #e0a458;
   color: #fff;
   border: none;
-  border-radius: $radius-sm;
+  border-radius: 8px;
   padding: 14px 28px;
   font-size: 15px;
   font-weight: 700;
@@ -477,10 +443,10 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
   align-items: center;
   gap: 8px;
-  @include transition(background);
+  transition: background 0.2s ease;
 
   &:hover {
-    background: $color-primary-dark;
+    background: #c98a3a;
   }
 
   &:disabled {
@@ -491,9 +457,9 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
 .btnSecondary {
   background: #fff;
-  color: $color-ink;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  color: #1f2430;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   padding: 14px 28px;
   font-size: 15px;
   font-weight: 600;
@@ -501,10 +467,10 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
   align-items: center;
   gap: 8px;
-  @include transition(border-color);
+  transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: $color-primary;
+    border-color: #e0a458;
   }
 }
 
@@ -517,14 +483,16 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 // Order summary sidebar card
 // ---------------------------------
 .summaryCard {
-  @include card;
+  background: #fff;
+  border: 1px solid #ebe9e4;
+  border-radius: 12px;
   padding: 22px;
 }
 
 .summaryCardTitle {
   font-size: 15px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin: 0 0 18px;
 }
 
@@ -537,7 +505,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .summaryTourImage {
   width: 72px;
   height: 72px;
-  border-radius: $radius-sm;
+  border-radius: 8px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -550,7 +518,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .summaryTourTitle {
   font-size: 14px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin: 0 0 4px;
   line-height: 1.3;
 }
@@ -560,7 +528,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: $color-text-light;
+  color: #8a8f99;
   margin-bottom: 4px;
 }
 
@@ -570,16 +538,16 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: $color-ink;
+  color: #1f2430;
 
   .star {
-    color: $color-star;
+    color: #f0a93b;
   }
 }
 
 .summaryDivider {
   height: 1px;
-  background: $color-border;
+  background: #ebe9e4;
   margin: 16px 0;
 }
 
@@ -588,11 +556,11 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: $color-text;
+  color: #4a4f5a;
   margin-bottom: 10px;
 
   svg {
-    color: $color-text-light;
+    color: #8a8f99;
     flex-shrink: 0;
   }
 }
@@ -602,7 +570,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: $color-text;
+  color: #4a4f5a;
   margin-bottom: 10px;
 }
 
@@ -612,10 +580,10 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   justify-content: space-between;
   font-size: 16px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid $color-border;
+  border-top: 1px solid #ebe9e4;
 }
 
 .cancellationNote {
@@ -624,7 +592,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   gap: 6px;
   justify-content: center;
   font-size: 12px;
-  color: $color-success;
+  color: #3fa66a;
   margin-top: 16px;
 }
 
@@ -632,8 +600,8 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 // Confirm step — review block
 // ---------------------------------
 .reviewBlock {
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   padding: 18px;
   margin-bottom: 16px;
 }
@@ -641,7 +609,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .reviewBlockTitle {
   font-size: 13px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin: 0 0 12px;
   display: flex;
   align-items: center;
@@ -651,7 +619,7 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 .editLink {
   font-size: 12px;
   font-weight: 600;
-  color: $color-primary-dark;
+  color: #c98a3a;
   background: none;
   border: none;
   cursor: pointer;
@@ -666,11 +634,11 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-  color: $color-text;
+  color: #4a4f5a;
   padding: 6px 0;
 
   span:first-child {
-    color: $color-text-light;
+    color: #8a8f99;
   }
 }
 
@@ -679,11 +647,11 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   align-items: flex-start;
   gap: 10px;
   font-size: 13px;
-  color: $color-text;
+  color: #4a4f5a;
   margin: 20px 0;
 
   a {
-    color: $color-primary-dark;
+    color: #c98a3a;
     text-decoration: underline;
   }
 }
@@ -692,18 +660,18 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 18px;
   height: 18px;
   border-radius: 4px;
-  border: 1px solid $color-border;
+  border: 1px solid #ebe9e4;
   flex-shrink: 0;
   margin-top: 1px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  @include transition;
+  transition: all 0.2s ease;
 
   &.checked {
-    background: $color-primary;
-    border-color: $color-primary;
+    background: #e0a458;
+    border-color: #e0a458;
     color: #fff;
   }
 }
@@ -720,8 +688,8 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: rgba($color-success, 0.12);
-  color: $color-success;
+  background: rgba(#3fa66a, 0.12);
+  color: #3fa66a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -729,16 +697,16 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .successTitle {
-  font-family: $font-display;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 26px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin: 0 0 10px;
 }
 
 .successSubtitle {
   font-size: 14px;
-  color: $color-text-light;
+  color: #8a8f99;
   margin: 0 0 28px;
   line-height: 1.6;
 }
@@ -747,13 +715,13 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: $color-bg-soft;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+  background: #faf9f7;
+  border: 1px solid #ebe9e4;
+  border-radius: 8px;
   padding: 10px 18px;
   font-size: 14px;
   font-weight: 700;
-  color: $color-ink;
+  color: #1f2430;
   margin-bottom: 28px;
 }
 

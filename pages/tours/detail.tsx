@@ -5,13 +5,12 @@ import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutFull from '../../libs/components/layout/LayoutFull';
 import TourDetailPage from '../../libs/components/tour/detail/TourDetailPage';
-import { GET_COMMENTS, GET_TOURS, GET_TOUR } from '../../apollo/user/query';
-import { CREATE_COMMENT, LIKE_TARGET_TOUR } from '../../apollo/user/mutation';
+import { GET_REVIEWS, GET_TOURS, GET_TOUR } from '../../apollo/user/query';
+import { CREATE_REVIEW, LIKE_TARGET_TOUR } from '../../apollo/user/mutation';
 import { userVar } from '../../apollo/store';
 import { Tour } from '../../libs/types/tour/tour';
-import { Comment } from '../../libs/types/comment/comment';
-import { CommentInput, CommentsInquiry } from '../../libs/types/comment/comment.input';
-import { CommentGroup } from '../../libs/enums/comment.enum';
+import { Review } from '../../libs/types/review/review';
+import { ReviewsInquiry } from '../../libs/types/review/review.input';
 import { Direction, Message } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import { sweetErrorHandling, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
@@ -23,31 +22,26 @@ export const getStaticProps = async ({ locale }: any) => ({
 });
 
 interface TourDetailProps {
-	initialComment: CommentsInquiry;
+	initialReview: ReviewsInquiry;
 }
 
-const TourDetail: NextPage<TourDetailProps> = ({ initialComment }) => {
+const TourDetail: NextPage<TourDetailProps> = ({ initialReview }) => {
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
+
 	const [tourId, setTourId] = useState<string>('');
 	const [tour, setTour] = useState<Tour | null>(null);
 	const [destinationTours, setDestinationTours] = useState<Tour[]>([]);
-	const [commentInquiry, setCommentInquiry] = useState<CommentsInquiry>(initialComment);
-	const [tourComments, setTourComments] = useState<Comment[]>([]);
-	const [commentTotal, setCommentTotal] = useState<number>(0);
-	const [insertCommentData, setInsertCommentData] = useState<CommentInput>({
-		commentGroup: CommentGroup.TOUR,
-		commentContent: '',
-		commentRefId: '',
-	});
+	const [reviewInquiry, setReviewInquiry] = useState<ReviewsInquiry>(initialReview);
+	const [tourReviews, setTourReviews] = useState<Review[]>([]);
+	const [reviewTotal, setReviewTotal] = useState<number>(0);
+	const [reviewRating, setReviewRating] = useState<number>(0);
+	const [reviewText, setReviewText] = useState<string>('');
 
 	const [likeTargetTour] = useMutation(LIKE_TARGET_TOUR);
-	const [createComment] = useMutation(CREATE_COMMENT);
+	const [createReview] = useMutation(CREATE_REVIEW);
 
-	const {
-		loading: getTourLoading,
-		refetch: getTourRefetch,
-	} = useQuery(GET_TOUR, {
+	const { loading: getTourLoading, refetch: getTourRefetch } = useQuery(GET_TOUR, {
 		fetchPolicy: 'network-only',
 		variables: { input: tourId },
 		skip: !tourId,
@@ -65,9 +59,7 @@ const TourDetail: NextPage<TourDetailProps> = ({ initialComment }) => {
 				limit: 5,
 				sort: 'createdAt',
 				direction: Direction.DESC,
-				search: {
-					destinationList: tour?.tourDestination ? [tour.tourDestination] : [],
-				},
+				search: { destinationList: tour?.tourDestination ? [tour.tourDestination] : [] },
 			},
 		},
 		skip: !tour?.tourDestination,
@@ -77,47 +69,39 @@ const TourDetail: NextPage<TourDetailProps> = ({ initialComment }) => {
 		},
 	});
 
-	const { refetch: getCommentsRefetch } = useQuery(GET_COMMENTS, {
+	const { refetch: getReviewsRefetch } = useQuery(GET_REVIEWS, {
 		fetchPolicy: 'cache-and-network',
-		variables: { input: commentInquiry },
-		skip: !commentInquiry.search.commentRefId,
+		variables: { input: reviewInquiry },
+		skip: !reviewInquiry.tourId,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
-			if (data?.getComments?.list) setTourComments(data.getComments.list);
-			setCommentTotal(data?.getComments?.metaCounter?.[0]?.total ?? 0);
+			setTourReviews(data?.getReviews?.list ?? []);
+			setReviewTotal(data?.getReviews?.metaCounter ?? 0);
 		},
 	});
 
 	useEffect(() => {
 		const nextTourId = router.query.id as string | undefined;
 		if (!nextTourId) return;
-
 		setTourId(nextTourId);
-		setCommentInquiry((current) => ({
-			...current,
-			page: 1,
-			search: { commentRefId: nextTourId },
-		}));
-		setInsertCommentData((current) => ({
-			...current,
-			commentRefId: nextTourId,
-		}));
+		setReviewInquiry((current) => ({ ...current, page: 1, tourId: nextTourId }));
 	}, [router.query.id]);
+
+	useEffect(() => {
+		if (!reviewInquiry.tourId) return;
+		getReviewsRefetch({ input: reviewInquiry });
+	}, [reviewInquiry, getReviewsRefetch]);
 
 	const likeTourHandler = async () => {
 		try {
 			if (!tour?._id) return;
 			if (!user?._id) throw new Error(Message.NOT_AUTHENTICATED);
-
 			await likeTargetTour({ variables: { input: tour._id } });
 			await getTourRefetch({ input: tour._id });
 			if (tour.tourDestination) {
 				await getToursRefetch({
 					input: {
-						page: 1,
-						limit: 5,
-						sort: 'createdAt',
-						direction: Direction.DESC,
+						page: 1, limit: 5, sort: 'createdAt', direction: Direction.DESC,
 						search: { destinationList: [tour.tourDestination] },
 					},
 				});
@@ -128,56 +112,62 @@ const TourDetail: NextPage<TourDetailProps> = ({ initialComment }) => {
 		}
 	};
 
-	const commentPaginationChangeHandler = (_event: ChangeEvent<unknown>, value: number) => {
-		setCommentInquiry((current) => ({ ...current, page: value }));
+	const reviewPaginationHandler = (_event: ChangeEvent<unknown>, value: number) => {
+		setReviewInquiry((current) => ({ ...current, page: value }));
 	};
 
-	const createCommentHandler = async () => {
+	const createReviewHandler = async () => {
 		try {
 			if (!user?._id) throw new Error(Message.NOT_AUTHENTICATED);
-			if (!insertCommentData.commentContent.trim()) return;
+			if (!reviewText.trim()) return;
+			if (reviewRating === 0) return sweetMixinErrorAlert('Please select a rating').then();
+			if (!tourId) return;
 
-			await createComment({ variables: { input: insertCommentData } });
-			setInsertCommentData((current) => ({ ...current, commentContent: '' }));
-			await getCommentsRefetch({ input: commentInquiry });
-			await sweetTopSmallSuccessAlert('Review submitted', 800);
+			await createReview({
+				variables: {
+					input: {
+						tourId,
+						reviewGroup: 'TOUR',
+						reviewContent: reviewText.trim(),
+						reviewRating,
+					},
+				},
+			});
+
+			setReviewText('');
+			setReviewRating(0);
+			await getReviewsRefetch({ input: reviewInquiry });
+			await sweetTopSmallSuccessAlert('Review submitted!', 800);
 		} catch (error: any) {
 			await sweetErrorHandling(error);
 		}
 	};
-
-	useEffect(() => {
-		if (!commentInquiry.search.commentRefId) return;
-		getCommentsRefetch({ input: commentInquiry });
-	}, [commentInquiry, getCommentsRefetch]);
 
 	return (
 		<TourDetailPage
 			tour={tour}
 			loading={getTourLoading}
 			destinationTours={destinationTours}
-			comments={tourComments}
-			commentTotal={commentTotal}
-			commentInquiry={commentInquiry}
-			commentValue={insertCommentData.commentContent}
+			reviews={tourReviews}
+			reviewTotal={reviewTotal}
+			reviewInquiry={reviewInquiry}
+			reviewRating={reviewRating}
+			reviewText={reviewText}
 			userId={user?._id}
 			onLike={likeTourHandler}
-			onCommentChange={(value) => setInsertCommentData((current) => ({ ...current, commentContent: value }))}
-			onCommentSubmit={createCommentHandler}
-			onCommentPageChange={commentPaginationChangeHandler}
+			onRatingChange={setReviewRating}
+			onReviewTextChange={setReviewText}
+			onReviewSubmit={createReviewHandler}
+			onReviewPageChange={reviewPaginationHandler}
 		/>
 	);
 };
 
 TourDetail.defaultProps = {
-	initialComment: {
+	initialReview: {
 		page: 1,
 		limit: 5,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {
-			commentRefId: '',
-		},
+		tourId: '',
 	},
 };
 

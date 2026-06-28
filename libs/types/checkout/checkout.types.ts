@@ -9,8 +9,16 @@ export interface BookingSummaryTour {
   imageUrl: string;
   rating: number;
   reviewCount: number;
-  dateRange: string;
+  durationDays: number; // e.g. 5 — comes from the Tour itself, fixed length
   pricePerPerson: number;
+}
+
+// The traveller only picks a start date — the end date is derived from
+// the tour's fixed duration (durationDays), so there's no separate
+// "end date" input anywhere in the booking flow.
+export interface SelectedDateRange {
+  startDate: string | null; // ISO date string, e.g. "2026-05-20"
+  durationDays: number;
 }
 
 export interface GuestCounts {
@@ -54,8 +62,6 @@ export interface BookingConfirmation {
   bookingId: string;
   confirmedAt: string;
   contactEmail: string;
-  totalAmount?: number;
-  paymentRedirectUrl?: string;
 }
 
 export interface BookingMutationResponse {
@@ -69,5 +75,4 @@ export interface BookingMutationResponse {
   paymentStatus: string;
   createdAt?: string;
   updatedAt?: string;
-  paymentRedirectUrl?: string;
 }

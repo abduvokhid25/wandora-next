@@ -197,6 +197,46 @@ export const GET_FAVORITES = GET_FAVORITE_TOURS;
 export const GET_VISITED = GET_VISITED_TOURS;
 
 /**************************
+ *         BOOKING        *
+ *************************/
+
+const BOOKING_FIELDS = `
+	_id
+	bookingId
+	tourId
+	memberId
+	travelDate
+	guestCount
+	totalAmount
+	bookingStatus
+	paymentStatus
+	createdAt
+	updatedAt
+	tourData {
+		tourTitle
+		tourImages
+		tourDestination
+		tourDuration
+	}
+`;
+
+export const GET_MY_BOOKINGS = gql`
+	query GetMyBookings($input: BookingInquiry) {
+		getMyBookings(input: $input) {
+			${BOOKING_FIELDS}
+		}
+	}
+`;
+
+export const GET_BOOKING = gql`
+	query GetBooking($bookingId: String!) {
+		getBooking(bookingId: $bookingId) {
+			${BOOKING_FIELDS}
+		}
+	}
+`;
+
+/**************************
  *         REVIEW         *
  *************************/
 
@@ -499,4 +539,18 @@ export const GET_MEMBER_FOLLOWINGS = gql`
 			}
 		}
 	}
+`;
+
+// apollo/user/query.ts ga qo'sh
+export const GET_RECOMMENDED_DESTINATIONS = gql`
+  query GetRecommendedDestinations($input: ItineraryInput!) {
+    getRecommendedDestinations(input: $input) {
+      name
+      country
+      matchPercent
+      desc
+      fromPrice
+      categories
+    }
+  }
 `;

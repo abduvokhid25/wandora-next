@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Box, Stack } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import WandIcon from '@mui/icons-material/AutoFixHigh';
@@ -105,10 +106,10 @@ const TravelPlanner = () => {
 						</Box>
 
 						<Box component={'div'} className={'travel-planner__cta-row'}>
-							<button type={'button'} className={'travel-planner__cta'}>
+							<Link href={'/planner'} className={'travel-planner__cta'}>
 								<span>Start Planning with AI</span>
 								<ArrowForwardIcon />
-							</button>
+							</Link>
 							<Box component={'div'} className={'travel-planner__social'}>
 								<Box component={'div'} className={'travel-planner__avatars'}>
 									<span>A</span>

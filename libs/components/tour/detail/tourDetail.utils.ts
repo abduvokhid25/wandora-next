@@ -12,7 +12,7 @@ export const formatEnumLabel = (value?: string) =>
 export const getTourRating = (tour?: Tour | null) => {
 	if (tour?.tourRating) return Number(tour.tourRating).toFixed(1);
 	if (tour?.tourRank) return Number(tour.tourRank).toFixed(1);
-	return '4.9';
+	return '0.0';
 };
 
 export const getTourImages = (tour?: Tour | null) => {

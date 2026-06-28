@@ -5,11 +5,18 @@ import useDeviceDetect from '../../hooks/useDeviceDetect';
 import Link from 'next/link';
 import { useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
-import PortraitIcon from '@mui/icons-material/Portrait';
-import IconButton from '@mui/material/IconButton';
 import { REACT_APP_API_URL } from '../../config';
 import { logOut } from '../../auth';
-import { sweetConfirmAlert, sweetMixinErrorAlert } from '../../sweetAlert';
+import { sweetConfirmAlert } from '../../sweetAlert';
+import {
+	Dashboard,
+	Bookings,
+	Heart,
+	Sparkles,
+	Reviews,
+	Notifications,
+	Profile as ProfileIcon,
+} from '../dashboard/DashboardIcons';
 
 const MyMenu = () => {
 	const device = useDeviceDetect();
@@ -31,7 +38,7 @@ const MyMenu = () => {
 		return <div>MY MENU</div>;
 	} else {
 		return (
-			<Stack width={'100%'} padding={'30px 24px'}>
+			<Stack width={'100%'}>
 				<Stack className={'profile'}>
 					<Box component={'div'} className={'profile-img'}>
 						<img
@@ -55,7 +62,89 @@ const MyMenu = () => {
 					</Stack>
 				</Stack>
 				<Stack className={'sections'}>
-					<Stack className={'section'} style={{ height: user.memberType === 'AGENT' ? '228px' : '153px' }}>
+					{/* ── DASHBOARD NAV ── */}
+					<Stack className={'section'}>
+						<Typography className="title" variant={'h5'}>
+							DASHBOARD
+						</Typography>
+						<List className={'sub-section'}>
+							<ListItem className={router.pathname === '/dashboard' ? 'focus' : ''}>
+								<Link href="/dashboard">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Dashboard size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											Dashboard
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+							<ListItem className={router.pathname === '/dashboard/bookings' ? 'focus' : ''}>
+								<Link href="/dashboard/bookings">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Bookings size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											My Bookings
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+							<ListItem className={router.pathname === '/dashboard/saved-tours' ? 'focus' : ''}>
+								<Link href="/dashboard/saved-tours">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Heart size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											Saved Tours
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+							<ListItem className={router.pathname === '/dashboard/ai-trips' ? 'focus' : ''}>
+								<Link href="/dashboard/ai-trips">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Sparkles size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											AI Trips
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+							<ListItem className={router.pathname === '/dashboard/reviews' ? 'focus' : ''}>
+								<Link href="/dashboard/reviews">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Reviews size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											Reviews
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+							<ListItem className={router.pathname === '/dashboard/notifications' ? 'focus' : ''}>
+								<Link href="/dashboard/notifications">
+									<div className={'flex-box'}>
+										<span className={'com-icon'}>
+											<Notifications size={16} />
+										</span>
+										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+											Notifications
+										</Typography>
+									</div>
+								</Link>
+							</ListItem>
+						</List>
+					</Stack>
+
+					{/* ── MANAGE LISTINGS ── */}
+					<Stack className={'section'}>
 						<Typography className="title" variant={'h5'}>
 							MANAGE LISTINGS
 						</Typography>
@@ -79,9 +168,6 @@ const MyMenu = () => {
 												<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 													Add Tour
 												</Typography>
-												<IconButton aria-label="delete" sx={{ ml: '40px' }}>
-													<PortraitIcon style={{ color: 'red' }} />
-												</IconButton>
 											</div>
 										</Link>
 									</ListItem>
@@ -102,36 +188,12 @@ const MyMenu = () => {
 												<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 													My Tours
 												</Typography>
-												<IconButton aria-label="delete" sx={{ ml: '36px' }}>
-													<PortraitIcon style={{ color: 'red' }} />
-												</IconButton>
 											</div>
 										</Link>
 									</ListItem>
 								</>
 							)}
-							<ListItem className={pathname === 'myFavorites' ? 'focus' : ''}>
-								<Link
-									href={{
-										pathname: '/mypage',
-										query: { category: 'myFavorites' },
-									}}
-									scroll={false}
-								>
-									<div className={'flex-box'}>
-										{category === 'myFavorites' ? (
-											<img className={'com-icon'} src={'/img/icons/likeWhite.svg'} alt={'com-icon'} />
-										) : (
-											<img className={'com-icon'} src={'/img/icons/like.svg'} alt={'com-icon'} />
-										)}
-
-										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
-											Saved Tours
-										</Typography>
-									</div>
-								</Link>
-							</ListItem>
-							<ListItem className={pathname === 'recentlyVisited' ? 'focus' : ''}>
+								<ListItem className={pathname === 'recentlyVisited' ? 'focus' : ''}>
 								<Link
 									href={{
 										pathname: '/mypage',
@@ -145,7 +207,6 @@ const MyMenu = () => {
 										) : (
 											<img className={'com-icon'} src={'/img/icons/search.svg'} alt={'com-icon'} />
 										)}
-
 										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 											Recently Viewed Tours
 										</Typography>
@@ -240,7 +301,6 @@ const MyMenu = () => {
 												/>
 											</g>
 										</svg>
-
 										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 											My Followings
 										</Typography>
@@ -249,7 +309,9 @@ const MyMenu = () => {
 							</ListItem>
 						</List>
 					</Stack>
-					<Stack className={'section'} sx={{ marginTop: '10px' }}>
+
+					{/* ── COMMUNITY ── */}
+					<Stack className={'section'}>
 						<div>
 							<Typography className="title" variant={'h5'}>
 								Community
@@ -269,7 +331,6 @@ const MyMenu = () => {
 											) : (
 												<img className={'com-icon'} src={'/img/icons/discovery.svg'} alt={'com-icon'} />
 											)}
-
 											<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 												Articles
 											</Typography>
@@ -299,7 +360,9 @@ const MyMenu = () => {
 							</List>
 						</div>
 					</Stack>
-					<Stack className={'section'} sx={{ marginTop: '30px' }}>
+
+					{/* ── MANAGE ACCOUNT ── */}
+					<Stack className={'section'}>
 						<Typography className="title" variant={'h5'}>
 							MANAGE ACCOUNT
 						</Typography>
@@ -313,11 +376,9 @@ const MyMenu = () => {
 									scroll={false}
 								>
 									<div className={'flex-box'}>
-										{category === 'myProfile' ? (
-											<img className={'com-icon'} src={'/img/icons/userWhite.svg'} alt={'com-icon'} />
-										) : (
-											<img className={'com-icon'} src={'/img/icons/user.svg'} alt={'com-icon'} />
-										)}
+										<span className={'com-icon'}>
+											<ProfileIcon size={16} style={{ color: category === 'myProfile' ? '#fff' : '#1f2430' }} />
+										</span>
 										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
 											My Profile
 										</Typography>

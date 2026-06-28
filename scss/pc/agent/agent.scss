@@ -1,79 +1,261 @@
 #pc-wrap {
 	.agent-list-page {
-		position: relative;
-		padding: 147px 0 75px;
 		width: 100%;
-		height: auto;
-		display: flex;
-		flex-direction: row;
-		justify-content: center;
+		padding: 40px 0 80px;
+
 		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 28px;
 			display: flex;
 			flex-direction: column;
+			gap: 28px;
+
 			.filter {
 				display: flex;
 				flex-direction: row;
 				justify-content: space-between;
 				align-items: center;
+				gap: 16px;
+
 				.left {
-					display: flex;
-					flex-direction: row;
 					input {
-						padding: 22px 10px;
-						width: 333px;
-						height: 50px;
-						border-radius: 40px;
-						border: 1px solid #ddd;
+						width: 340px;
+						height: 48px;
+						padding: 0 18px;
+						border-radius: 12px;
+						border: 1px solid #e8e4de;
 						background: #fff;
-						color: #181a20;
+						color: #1f2430;
 						font-family: $font;
 						font-size: 14px;
-						font-style: normal;
 						font-weight: 400;
-						line-height: 26px;
-						box-sizing: border-box;
+						outline: none;
+						transition: border-color 0.2s;
+
+						&:focus {
+							border-color: #e0a458;
+						}
+
+						&::placeholder {
+							color: #a0a6b2;
+						}
 					}
 				}
+
 				.right {
 					display: flex;
 					flex-direction: row;
 					align-items: center;
+					gap: 8px;
+
+					span {
+						color: #8a8f99;
+						font-family: $font;
+						font-size: 13px;
+						font-weight: 500;
+					}
+
 					button {
-						margin-left: 10px;
-						color: #181a20;
+						color: #1f2430;
 						font-family: $font;
 						font-size: 14px;
-						font-style: normal;
-						font-weight: bold;
-						line-height: 26px;
+						font-weight: 600;
+						text-transform: none;
+						border: 1px solid #e8e4de;
+						border-radius: 10px;
+						padding: 6px 14px;
+						background: #fff;
+
 						&:hover {
-							background: none;
+							background: #f8f7f4;
 						}
 					}
 				}
 			}
+
 			.card-wrap {
-				position: relative;
-				margin-top: 35px;
-				width: 100%;
-				min-height: 500px;
-				height: auto;
-				display: flex;
-				flex-direction: row;
-				flex-wrap: wrap;
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 24px;
+				min-height: 400px;
+
+				.no-data {
+					grid-column: 1 / -1;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					gap: 12px;
+					padding: 80px 0;
+					color: #8a8f99;
+					font-family: $font;
+					font-size: 15px;
+
+					img {
+						width: 48px;
+						opacity: 0.4;
+					}
+				}
 			}
+
 			.pagination {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
+				gap: 12px;
+
 				span {
-					margin-top: 20px;
-					color: #181a20;
+					color: #8a8f99;
 					font-family: $font;
-					font-size: 14px;
-					font-style: normal;
+					font-size: 13px;
 					font-weight: 400;
-					line-height: 26px; /* 185.714% */
+				}
+			}
+		}
+	}
+
+	// ─── GUIDE CARD ───────────────────────────────────────────────────
+	.guide-card {
+		position: relative;
+		border-radius: 16px;
+		overflow: hidden;
+		background: #fff;
+		border: 1px solid #ebe9e4;
+		box-shadow: 0 4px 16px rgba(31, 36, 48, 0.06);
+		transition: box-shadow 0.2s ease, transform 0.2s ease;
+		cursor: pointer;
+
+		&:hover {
+			box-shadow: 0 10px 32px rgba(31, 36, 48, 0.12);
+			transform: translateY(-3px);
+
+			.guide-card__img {
+				&::after {
+					opacity: 0.35;
+				}
+			}
+		}
+
+		&__img {
+			position: relative;
+			width: 100%;
+			padding-bottom: 110%;
+			background-size: cover;
+			background-position: center top;
+			background-repeat: no-repeat;
+
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(to bottom, transparent 40%, rgba(20, 20, 30, 0.55));
+				opacity: 0.25;
+				transition: opacity 0.25s ease;
+			}
+		}
+
+		&__badge {
+			position: absolute;
+			top: 12px;
+			left: 12px;
+			z-index: 1;
+			padding: 4px 12px;
+			border-radius: 999px;
+			background: rgba(31, 36, 48, 0.72);
+			backdrop-filter: blur(4px);
+			color: #fff;
+			font-family: $font;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		&__like {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			z-index: 1;
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: rgba(255, 255, 255, 0.92);
+			backdrop-filter: blur(4px);
+			border: none;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			color: #8a8f99;
+			transition: color 0.15s, background 0.15s;
+
+			&:hover {
+				background: #fff;
+				color: #e82d2d;
+			}
+
+			&.liked {
+				color: #e82d2d;
+			}
+		}
+
+		&__body {
+			padding: 14px 16px 16px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		&__name-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		&__name {
+			color: #1f2430;
+			font-family: $font;
+			font-size: 15px;
+			font-weight: 700;
+			line-height: 1.2;
+
+			&:hover {
+				color: #c98a3a;
+			}
+		}
+
+		&__label {
+			color: #c98a3a;
+			font-family: $font;
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+		}
+
+		&__meta {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		&__meta-item {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			color: #8a8f99;
+			font-family: $font;
+			font-size: 12px;
+			font-weight: 400;
+
+			svg {
+				opacity: 0.7;
+			}
+
+			&.liked-count {
+				color: #e82d2d;
+
+				svg {
+					opacity: 1;
 				}
 			}
 		}

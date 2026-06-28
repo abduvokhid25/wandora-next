@@ -1,10 +1,13 @@
+// components/CheckoutPage.tsx
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import { useRouter } from 'next/router';
 import { userVar } from '../../../apollo/store';
-import { getJwtToken, updateUserInfo } from '../../auth';
-import { GET_TOUR } from '../../../apollo/user/query';
 import { CREATE_BOOKING } from '../../../apollo/user/mutation';
+import { GET_TOUR } from '../../../apollo/user/query';
+import { getJwtToken, updateUserInfo } from '../../auth';
 import { REACT_APP_API_URL } from '../../config';
 import { Tour } from '../../types/tour/tour';
 import { ChevronLeft } from './CheckoutIcons';
@@ -15,7 +18,7 @@ import DetailsStep from './steps/DetailsStep';
 import PaymentStep from './steps/PaymentStep';
 import ConfirmStep from './steps/ConfirmStep';
 import SuccessState from './SuccessState';
-import CheckoutAuthModal from './CheckoutAuthModal';
+import { formatDateRange, parseDateInput } from './DateUtils';
 import {
   BookingMutationResponse,
   BookingConfirmation,
@@ -35,33 +38,27 @@ const paymentMethods: PaymentMethodOption[] = [
   { id: 'click', label: 'Click', description: 'Pay with your Click account' },
 ];
 
-const getDefaultTravelDate = () => {
-  const date = new Date();
-  date.setDate(date.getDate() + 1);
-  return date;
-};
+function calculatePriceBreakdown(
+  pricePerPerson: number,
+  guestCount: number
+): PriceBreakdown {
+  const subtotal = pricePerPerson * guestCount;
+  const serviceFee = Math.round(subtotal * 0.05);
+  const taxes = Math.round(subtotal * 0.03);
+  const total = subtotal + serviceFee + taxes;
 
-const formatTravelDate = (date: Date) =>
-  date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-
-const buildPriceBreakdown = (tour: BookingSummaryTour, guestCount: number): PriceBreakdown => {
-  const subtotal = tour.pricePerPerson * guestCount;
   return {
-    pricePerPerson: tour.pricePerPerson,
+    pricePerPerson,
     guestCount,
     subtotal,
-    serviceFee: 0,
-    taxes: 0,
-    total: subtotal,
+    serviceFee,
+    taxes,
+    total,
     currency: 'USD',
   };
-};
+}
 
-const mapTourToBookingSummary = (tour: Tour, travelDate: Date): BookingSummaryTour => {
+const mapTourToBookingSummary = (tour: Tour): BookingSummaryTour => {
   const firstImage = tour.tourImages?.[0];
 
   return {
@@ -71,7 +68,7 @@ const mapTourToBookingSummary = (tour: Tour, travelDate: Date): BookingSummaryTo
     imageUrl: firstImage ? `${REACT_APP_API_URL}/${firstImage}` : '/img/hero/hero1.jpg',
     rating: Number(tour.tourRating || tour.tourRank || 0),
     reviewCount: tour.tourComments || 0,
-    dateRange: formatTravelDate(travelDate),
+    durationDays: Math.max(1, Number(tour.tourDuration || 1)),
     pricePerPerson: tour.tourPrice || 0,
   };
 };
@@ -108,16 +105,16 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
   const [step, setStep] = useState<CheckoutStep>('details');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [travelDate] = useState<Date>(() => getDefaultTravelDate());
 
   const [contactDetails, setContactDetails] = useState<ContactDetails>(INITIAL_CONTACT);
   const [guestCounts, setGuestCounts] = useState<GuestCounts>(INITIAL_GUESTS);
+  const [startDate, setStartDate] = useState('');
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethodId>('card');
   const [cardDetails, setCardDetails] = useState<CardDetails>(INITIAL_CARD);
 
-  const checkoutTourId = tourId || (router.query.tourId as string | undefined) || (router.query.id as string | undefined);
+  const checkoutTourId =
+    tourId || (router.query.tourId as string | undefined) || (router.query.id as string | undefined);
   const [createBooking] = useMutation(CREATE_BOOKING);
   const { data, loading: tourLoading, error: tourError } = useQuery(GET_TOUR, {
     fetchPolicy: 'network-only',
@@ -125,33 +122,47 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
     skip: !checkoutTourId,
   });
   const tourData = data?.getTour as Tour | undefined;
-  const tour = tourData ? mapTourToBookingSummary(tourData, travelDate) : null;
+  const tour = tourData ? mapTourToBookingSummary(tourData) : null;
   const totalGuests = guestCounts.adults + guestCounts.children;
 
   const priceBreakdown = useMemo(
     () =>
-      tour
-        ? buildPriceBreakdown(tour, totalGuests)
-        : {
-            pricePerPerson: 0,
-            guestCount: totalGuests,
-            subtotal: 0,
-            serviceFee: 0,
-            taxes: 0,
-            total: 0,
-            currency: 'USD',
-          },
-    [tour, totalGuests]
+      calculatePriceBreakdown(tour?.pricePerPerson || 0, totalGuests),
+    [tour?.pricePerPerson, totalGuests]
   );
+
+  const dateRangeLabel = useMemo(() => {
+    if (!tour) return 'Select a date';
+    const parsed = parseDateInput(startDate);
+    return parsed ? formatDateRange(parsed, tour.durationDays) : 'Select a date';
+  }, [startDate, tour]);
 
   useEffect(() => {
     const jwt = getJwtToken();
     if (jwt) updateUserInfo(jwt);
   }, []);
 
-  const submitBooking = async () => {
-    if (!checkoutTourId) {
-      setSubmitError('Tour is missing. Please return to tours and try again.');
+  useEffect(() => {
+    if (!router.isReady) return;
+    const dateParam = router.query.date as string | undefined;
+    const guestsParam = Number(router.query.guests);
+    if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+      setStartDate(dateParam);
+    }
+    if (guestsParam >= 1) {
+      setGuestCounts({ adults: guestsParam, children: 0 });
+    }
+  }, [router.isReady, router.query.date, router.query.guests]);
+
+  const handleConfirm = async () => {
+    if (!checkoutTourId || !startDate) {
+      setSubmitError('Please select your travel date before confirming.');
+      return;
+    }
+
+    const isAuthenticated = Boolean(user?._id || getJwtToken());
+    if (!isAuthenticated) {
+      await router.push(`/login?redirect=${encodeURIComponent(router.asPath)}`);
       return;
     }
 
@@ -162,48 +173,28 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
         variables: {
           input: {
             tourId: checkoutTourId,
-            travelDate: travelDate.toISOString(),
+            travelDate: new Date(`${startDate}T00:00:00`).toISOString(),
             guestCount: totalGuests,
           },
         },
       });
+
       const booking = result?.data?.createBooking as BookingMutationResponse | undefined;
-      if (!booking?._id) throw new Error('Booking could not be created. Please try again.');
+      if (!booking?._id) {
+        throw new Error('Booking could not be created. Please try again.');
+      }
 
       setConfirmation({
         bookingId: booking._id,
         confirmedAt: booking.createdAt || new Date().toISOString(),
         contactEmail: contactDetails.email,
-        totalAmount: booking.totalAmount,
-        paymentRedirectUrl: booking.paymentRedirectUrl,
       });
-
-      if ((selectedMethod === 'payme' || selectedMethod === 'click') && booking.paymentRedirectUrl) {
-        window.location.href = booking.paymentRedirectUrl;
-      }
     } catch (error: any) {
       const graphQLError = error?.graphQLErrors?.[0]?.message;
       setSubmitError(graphQLError || error?.message || 'Booking failed. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleConfirm = () => {
-    const jwt = getJwtToken();
-    const isAuthenticated = Boolean(user?._id || jwt);
-
-    if (!isAuthenticated) {
-      setAuthModalOpen(true);
-      return;
-    }
-
-    submitBooking().then();
-  };
-
-  const handleAuthSuccess = () => {
-    setAuthModalOpen(false);
-    submitBooking().then();
   };
 
   if (confirmation) {
@@ -213,8 +204,8 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
           <div className={styles.formColumn} style={{ maxWidth: 560, margin: '0 auto' }}>
             <SuccessState
               confirmation={confirmation}
-              onGoHome={() => console.log('navigate home')}
-              onDownloadReceipt={() => console.log('download receipt')}
+              onGoHome={() => router.push('/')}
+              onDownloadReceipt={() => window.print()}
             />
           </div>
         </div>
@@ -238,7 +229,7 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
 
   return (
     <div className={styles.page}>
-      <button className={styles.backLink} onClick={() => router.push(checkoutTourId ? `/tours/detail?id=${checkoutTourId}` : '/tours')}>
+      <button className={styles.backLink} onClick={() => router.push(`/tours/detail?id=${checkoutTourId}`)}>
         <ChevronLeft size={16} />
         Back to tour
       </button>
@@ -253,6 +244,9 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
               onContactChange={setContactDetails}
               guestCounts={guestCounts}
               onGuestCountsChange={setGuestCounts}
+              startDate={startDate}
+              onStartDateChange={setStartDate}
+              durationDays={tour?.durationDays || 1}
               onContinue={() => setStep('payment')}
             />
           )}
@@ -273,6 +267,7 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
             <ConfirmStep
               contactDetails={contactDetails}
               guestCounts={guestCounts}
+              dateRangeLabel={dateRangeLabel}
               selectedMethod={selectedMethod}
               priceBreakdown={priceBreakdown}
               onEditDetails={() => setStep('details')}
@@ -296,19 +291,13 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
           ) : (
             <OrderSummary
               tour={tour}
+              dateRangeLabel={dateRangeLabel}
               guestCount={totalGuests}
               priceBreakdown={priceBreakdown}
             />
           )}
         </div>
       </div>
-
-      <CheckoutAuthModal
-        open={authModalOpen}
-        email={contactDetails.email}
-        onClose={() => setAuthModalOpen(false)}
-        onAuthenticated={handleAuthSuccess}
-      />
     </div>
   );
 }

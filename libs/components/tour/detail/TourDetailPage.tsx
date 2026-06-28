@@ -2,8 +2,8 @@ import React, { ChangeEvent, useState } from 'react';
 import { Button, CircularProgress, Stack } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Tour } from '../../../types/tour/tour';
-import { Comment } from '../../../types/comment/comment';
-import { CommentsInquiry } from '../../../types/comment/comment.input';
+import { Review } from '../../../types/review/review';
+import { ReviewsInquiry } from '../../../types/review/review.input';
 import BookingSidebar from './BookingSidebar';
 import NeedHelpCard from './NeedHelpCard';
 import SimilarTours from './SimilarTours';
@@ -21,15 +21,17 @@ interface TourDetailPageProps {
 	tour: Tour | null;
 	loading: boolean;
 	destinationTours: Tour[];
-	comments: Comment[];
-	commentTotal: number;
-	commentInquiry: CommentsInquiry;
-	commentValue: string;
+	reviews: Review[];
+	reviewTotal: number;
+	reviewInquiry: ReviewsInquiry;
+	reviewRating: number;
+	reviewText: string;
 	userId?: string;
 	onLike: () => void;
-	onCommentChange: (value: string) => void;
-	onCommentSubmit: () => void;
-	onCommentPageChange: (event: ChangeEvent<unknown>, value: number) => void;
+	onRatingChange: (value: number) => void;
+	onReviewTextChange: (value: string) => void;
+	onReviewSubmit: () => void;
+	onReviewPageChange: (event: ChangeEvent<unknown>, value: number) => void;
 }
 
 const sectionVariants = {
@@ -41,15 +43,17 @@ const TourDetailPage = ({
 	tour,
 	loading,
 	destinationTours,
-	comments,
-	commentTotal,
-	commentInquiry,
-	commentValue,
+	reviews,
+	reviewTotal,
+	reviewInquiry,
+	reviewRating,
+	reviewText,
 	userId,
 	onLike,
-	onCommentChange,
-	onCommentSubmit,
-	onCommentPageChange,
+	onRatingChange,
+	onReviewTextChange,
+	onReviewSubmit,
+	onReviewPageChange,
 }: TourDetailPageProps) => {
 	const [expanded, setExpanded] = useState(false);
 
@@ -66,7 +70,7 @@ const TourDetailPage = ({
 	}
 
 	const rating = getTourRating(tour);
-	const reviewCount = commentTotal || tour.tourComments || 124;
+	const reviewCount = reviewTotal || tour.tourComments || 0;
 	const images = getTourImages(tour);
 	const isLiked = Boolean(tour.meLiked?.[0]?.myFavorite);
 	const description = clampText(
@@ -113,15 +117,17 @@ const TourDetailPage = ({
 						</motion.div>
 						<motion.div variants={sectionVariants}>
 							<TourReviews
-								comments={comments}
-								commentTotal={commentTotal}
+								reviews={reviews}
+								reviewTotal={reviewTotal}
 								rating={rating}
-								commentInquiry={commentInquiry}
-								commentValue={commentValue}
+								reviewInquiry={reviewInquiry}
+								reviewText={reviewText}
+								reviewRating={reviewRating}
 								userId={userId}
-								onCommentChange={onCommentChange}
-								onSubmit={onCommentSubmit}
-								onPageChange={onCommentPageChange}
+								onRatingChange={onRatingChange}
+								onReviewTextChange={onReviewTextChange}
+								onSubmit={onReviewSubmit}
+								onPageChange={onReviewPageChange}
 							/>
 						</motion.div>
 						<SimilarTours tours={destinationTours.filter((item) => item._id !== tour._id)} />

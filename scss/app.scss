@@ -48,11 +48,11 @@ hr {
 }
 
 .hero-navbar-wrap {
-	position: absolute;
+	position: fixed;
 	top: 28px;
 	left: 0;
 	right: 0;
-	z-index: 40;
+	z-index: 1000;
 	width: 100%;
 	padding: 0 48px;
 }
@@ -285,7 +285,7 @@ body #mobile-wrap .ventura-hero {
 	position: relative;
 	width: 100%;
 	height: auto;
-	min-height: 1130px;
+	min-height: auto;
 	overflow: visible;
 	display: block;
 	background: #fff;
@@ -294,7 +294,7 @@ body #mobile-wrap .ventura-hero {
 body #pc-wrap .ventura-hero__visual,
 body #mobile-wrap .ventura-hero__visual {
 	position: relative;
-	min-height: 1000px;
+	min-height: clamp(760px, calc(100svh - 118px), 1000px);
 	background-size: cover;
 	background-position: 58% center;
 	background-repeat: no-repeat;
@@ -303,13 +303,7 @@ body #mobile-wrap .ventura-hero__visual {
 
 body #pc-wrap .ventura-hero__overlay,
 body #mobile-wrap .ventura-hero__overlay {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background:
-		linear-gradient(90deg, rgba(255, 248, 238, 0.82) 0%, rgba(255, 248, 238, 0.56) 27%, rgba(255, 248, 238, 0.18) 54%, rgba(255, 248, 238, 0.02) 100%),
-		linear-gradient(180deg, rgba(255, 252, 247, 0.12) 0%, rgba(255, 248, 238, 0.02) 55%, rgba(255, 250, 243, 0.86) 100%);
-	pointer-events: none;
+	display: none;
 }
 
 body #pc-wrap .ventura-hero__container,
@@ -317,9 +311,9 @@ body #mobile-wrap .ventura-hero__container {
 	position: relative;
 	z-index: 5;
 	width: min(1450px, calc(100% - 96px));
-	min-height: 1000px;
+	min-height: clamp(760px, calc(100svh - 118px), 1000px);
 	margin: 0 auto;
-	padding: 220px 0 160px;
+	padding: clamp(150px, 18svh, 220px) 0 clamp(100px, 14svh, 160px);
 	display: grid;
 	grid-template-columns: minmax(470px, 0.38fr) minmax(260px, 1fr) 360px;
 	align-items: center;
@@ -572,7 +566,7 @@ body #mobile-wrap .ventura-hero__lower {
 	position: relative;
 	z-index: 10;
 	width: min(1240px, calc(100% - 96px));
-	margin: -64px auto 0;
+	margin: clamp(-64px, -6svh, -36px) auto 0;
 	padding-bottom: 0;
 }
 
@@ -693,6 +687,384 @@ body #mobile-wrap .search-panel__button {
 		background: #ad884e;
 		transform: translateY(-2px);
 		box-shadow: 0 22px 46px rgba(192, 154, 93, 0.34);
+	}
+}
+
+@media (max-height: 940px) and (min-width: 981px) {
+	.hero-navbar-wrap {
+		top: 20px;
+		padding: 0 28px;
+	}
+
+	.hero-navbar {
+		min-height: 76px;
+		padding: 0 18px 0 22px;
+		border-radius: 28px;
+	}
+
+	body #pc-wrap .ventura-hero__visual,
+	body #mobile-wrap .ventura-hero__visual {
+		min-height: clamp(700px, calc(100svh - 104px), 900px);
+	}
+
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		min-height: clamp(700px, calc(100svh - 104px), 900px);
+		padding: clamp(132px, 16svh, 182px) 0 clamp(86px, 11svh, 126px);
+		gap: 26px;
+		grid-template-columns: minmax(430px, 0.42fr) minmax(60px, 1fr) 330px;
+	}
+
+	body #pc-wrap .ventura-hero__content,
+	body #mobile-wrap .ventura-hero__content {
+		max-width: 640px;
+		margin-left: -44px;
+	}
+
+	body #pc-wrap .ventura-hero__location,
+	body #mobile-wrap .ventura-hero__location {
+		margin-bottom: 20px;
+	}
+
+	body #pc-wrap .ventura-hero__title,
+	body #mobile-wrap .ventura-hero__title {
+		max-width: 640px;
+		font-size: clamp(52px, 4.2vw, 68px);
+	}
+
+	body #pc-wrap .ventura-hero__description,
+	body #mobile-wrap .ventura-hero__description {
+		margin-top: 22px;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+
+	body #pc-wrap .ventura-hero__actions,
+	body #mobile-wrap .ventura-hero__actions {
+		gap: 18px;
+		margin-top: 30px;
+	}
+
+	body #pc-wrap .hero-destination-card,
+	body #mobile-wrap .hero-destination-card {
+		width: 330px;
+		padding: 28px 26px 24px;
+		border-radius: 28px;
+	}
+
+	body #pc-wrap .hero-destination-card h2,
+	body #mobile-wrap .hero-destination-card h2 {
+		margin: 20px 0 18px;
+		padding-bottom: 18px;
+		font-size: 31px;
+	}
+
+	body #pc-wrap .hero-destination-card__stats,
+	body #mobile-wrap .hero-destination-card__stats {
+		gap: 14px;
+	}
+
+	body #pc-wrap .hero-destination-card__description,
+	body #mobile-wrap .hero-destination-card__description {
+		margin: 18px 0 22px;
+		line-height: 1.65;
+	}
+
+	body #pc-wrap .ventura-hero__lower,
+	body #mobile-wrap .ventura-hero__lower {
+		margin-top: -44px;
+	}
+
+	body #pc-wrap .search-panel,
+	body #mobile-wrap .search-panel {
+		gap: 16px;
+		padding: 18px;
+		border-radius: 24px;
+	}
+
+	body #pc-wrap .search-panel__fields,
+	body #mobile-wrap .search-panel__fields {
+		gap: 14px;
+	}
+
+	body #pc-wrap .search-panel__field,
+	body #mobile-wrap .search-panel__field,
+	body #pc-wrap .search-panel__button,
+	body #mobile-wrap .search-panel__button {
+		min-height: 64px;
+	}
+
+	body #pc-wrap .search-panel__field,
+	body #mobile-wrap .search-panel__field {
+		grid-template-columns: 38px 1fr 20px;
+		padding: 0 14px;
+	}
+
+	body #pc-wrap .search-panel__icon svg,
+	body #mobile-wrap .search-panel__icon svg {
+		width: 28px;
+		height: 28px;
+	}
+
+	body #pc-wrap .search-panel__value,
+	body #mobile-wrap .search-panel__value {
+		font-size: 15px;
+	}
+}
+
+@media (max-height: 820px) and (min-width: 981px) {
+	.hero-navbar-wrap {
+		top: 16px;
+	}
+
+	.hero-navbar {
+		min-height: 72px;
+	}
+
+	body #pc-wrap .ventura-hero__visual,
+	body #mobile-wrap .ventura-hero__visual {
+		min-height: clamp(660px, calc(100svh - 96px), 820px);
+	}
+
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		min-height: clamp(660px, calc(100svh - 96px), 820px);
+		padding: clamp(116px, 14svh, 150px) 0 clamp(74px, 9svh, 102px);
+		gap: 20px;
+		grid-template-columns: minmax(390px, 0.44fr) minmax(40px, 1fr) 308px;
+	}
+
+	body #pc-wrap .ventura-hero__content,
+	body #mobile-wrap .ventura-hero__content {
+		margin-left: 0;
+		max-width: 620px;
+	}
+
+	body #pc-wrap .ventura-hero__title,
+	body #mobile-wrap .ventura-hero__title {
+		max-width: 560px;
+		white-space: normal;
+		font-size: clamp(46px, 3.8vw, 60px);
+		line-height: 0.98;
+	}
+
+	body #pc-wrap .ventura-hero__title span,
+	body #mobile-wrap .ventura-hero__title span {
+		margin-top: 4px;
+	}
+
+	body #pc-wrap .ventura-hero__description,
+	body #mobile-wrap .ventura-hero__description {
+		max-width: 400px;
+		margin-top: 18px;
+		font-size: 17px;
+		line-height: 1.46;
+	}
+
+	body #pc-wrap .ventura-hero__actions,
+	body #mobile-wrap .ventura-hero__actions {
+		margin-top: 24px;
+	}
+
+	body #pc-wrap .ventura-hero__primary,
+	body #mobile-wrap .ventura-hero__primary,
+	body #pc-wrap .hero-destination-card__button,
+	body #mobile-wrap .hero-destination-card__button {
+		min-height: 56px;
+		font-size: 16px;
+	}
+
+	body #pc-wrap .hero-destination-card,
+	body #mobile-wrap .hero-destination-card {
+		width: 308px;
+		padding: 24px 22px 20px;
+	}
+
+	body #pc-wrap .hero-destination-card__eyebrow,
+	body #mobile-wrap .hero-destination-card__eyebrow {
+		gap: 10px;
+		font-size: 12px;
+	}
+
+	body #pc-wrap .hero-destination-card h2,
+	body #mobile-wrap .hero-destination-card h2 {
+		font-size: 28px;
+	}
+
+	body #pc-wrap .hero-destination-card__stat p,
+	body #mobile-wrap .hero-destination-card__stat p {
+		font-size: 15px;
+	}
+
+	body #pc-wrap .hero-destination-card__description,
+	body #mobile-wrap .hero-destination-card__description {
+		font-size: 14px;
+	}
+
+	body #pc-wrap .ventura-hero__lower,
+	body #mobile-wrap .ventura-hero__lower {
+		margin-top: -34px;
+	}
+
+	body #pc-wrap .search-panel,
+	body #mobile-wrap .search-panel {
+		padding: 16px;
+		gap: 14px;
+	}
+
+	body #pc-wrap .search-panel__fields,
+	body #mobile-wrap .search-panel__fields {
+		gap: 12px;
+	}
+
+	body #pc-wrap .search-panel__field,
+	body #mobile-wrap .search-panel__field,
+	body #pc-wrap .search-panel__button,
+	body #mobile-wrap .search-panel__button {
+		min-height: 60px;
+	}
+
+	body #pc-wrap .search-panel__copy,
+	body #mobile-wrap .search-panel__copy {
+		gap: 5px;
+	}
+
+	body #pc-wrap .search-panel__label,
+	body #mobile-wrap .search-panel__label {
+		font-size: 10px;
+	}
+
+	body #pc-wrap .search-panel__value,
+	body #mobile-wrap .search-panel__value {
+		font-size: 14px;
+	}
+}
+
+@media (max-height: 760px) and (min-width: 981px) {
+	body #pc-wrap .ventura-hero__visual,
+	body #mobile-wrap .ventura-hero__visual {
+		min-height: clamp(620px, calc(100svh - 88px), 760px);
+	}
+
+	body #pc-wrap .ventura-hero__container,
+	body #mobile-wrap .ventura-hero__container {
+		min-height: clamp(620px, calc(100svh - 88px), 760px);
+		padding: 104px 0 64px;
+		gap: 18px;
+		grid-template-columns: minmax(360px, 0.46fr) minmax(28px, 1fr) 290px;
+	}
+
+	body #pc-wrap .ventura-hero__location,
+	body #mobile-wrap .ventura-hero__location {
+		margin-bottom: 14px;
+		font-size: 11px;
+	}
+
+	body #pc-wrap .ventura-hero__title,
+	body #mobile-wrap .ventura-hero__title {
+		max-width: 520px;
+		font-size: clamp(42px, 3.4vw, 54px);
+	}
+
+	body #pc-wrap .ventura-hero__description,
+	body #mobile-wrap .ventura-hero__description {
+		max-width: 380px;
+		margin-top: 14px;
+		font-size: 15px;
+	}
+
+	body #pc-wrap .ventura-hero__actions,
+	body #mobile-wrap .ventura-hero__actions {
+		gap: 14px;
+		margin-top: 20px;
+	}
+
+	body #pc-wrap .ventura-hero__primary,
+	body #mobile-wrap .ventura-hero__primary,
+	body #pc-wrap .hero-destination-card__button,
+	body #mobile-wrap .hero-destination-card__button {
+		min-height: 52px;
+		padding: 0 24px;
+		font-size: 15px;
+	}
+
+	body #pc-wrap .ventura-hero__video,
+	body #mobile-wrap .ventura-hero__video {
+		gap: 10px;
+		font-size: 16px;
+	}
+
+	body #pc-wrap .ventura-hero__play,
+	body #mobile-wrap .ventura-hero__play {
+		width: 46px;
+		height: 46px;
+	}
+
+	body #pc-wrap .hero-destination-card,
+	body #mobile-wrap .hero-destination-card {
+		width: 290px;
+		padding: 22px 20px 18px;
+		border-radius: 24px;
+	}
+
+	body #pc-wrap .hero-destination-card h2,
+	body #mobile-wrap .hero-destination-card h2 {
+		margin: 16px 0 14px;
+		padding-bottom: 14px;
+		font-size: 25px;
+	}
+
+	body #pc-wrap .hero-destination-card__stats,
+	body #mobile-wrap .hero-destination-card__stats {
+		gap: 10px;
+	}
+
+	body #pc-wrap .hero-destination-card__description,
+	body #mobile-wrap .hero-destination-card__description {
+		margin: 14px 0 18px;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	body #pc-wrap .ventura-hero__lower,
+	body #mobile-wrap .ventura-hero__lower {
+		margin-top: -26px;
+	}
+
+	body #pc-wrap .search-panel,
+	body #mobile-wrap .search-panel {
+		padding: 14px;
+		gap: 12px;
+		border-radius: 22px;
+	}
+
+	body #pc-wrap .search-panel__fields,
+	body #mobile-wrap .search-panel__fields {
+		gap: 10px;
+	}
+
+	body #pc-wrap .search-panel__field,
+	body #mobile-wrap .search-panel__field {
+		grid-template-columns: 34px 1fr 18px;
+		gap: 10px;
+		min-height: 56px;
+		padding: 0 12px;
+	}
+
+	body #pc-wrap .search-panel__button,
+	body #mobile-wrap .search-panel__button {
+		min-height: 56px;
+	}
+
+	body #pc-wrap .search-panel__icon svg,
+	body #mobile-wrap .search-panel__icon svg {
+		width: 24px;
+		height: 24px;
+	}
+
+	body #pc-wrap .search-panel__value,
+	body #mobile-wrap .search-panel__value {
+		font-size: 13px;
 	}
 }
 

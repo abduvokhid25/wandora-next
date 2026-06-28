@@ -21,7 +21,16 @@ const withLayoutBasic = (Component: any) => {
 		const device = useDeviceDetect();
 		const [authHeader, setAuthHeader] = useState<boolean>(false);
 		const user = useReactiveVar(userVar);
-		const hasCustomPageHero = router.pathname === '/tours';
+		const hasCustomPageHero =
+			router.pathname === '/tours' ||
+			router.pathname === '/explore' ||
+			router.pathname === '/guides/detail' ||
+			router.pathname === '/cs' ||
+			router.pathname === '/faq' ||
+			router.pathname === '/terms' ||
+			router.pathname === '/privacy' ||
+			router.pathname === '/about';
+		const hidePageHero = hasCustomPageHero || router.pathname === '/login' || router.pathname === '/signup';
 		const pageHeroImage = '/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png';
 
 		const memoizedValues = useMemo(() => {
@@ -33,6 +42,10 @@ const withLayoutBasic = (Component: any) => {
 				case '/tours':
 					title = 'Explore Tours';
 					desc = 'Handpicked journeys designed for unforgettable experiences';
+					break;
+				case '/explore':
+					title = 'Destinations';
+					desc = 'Explore countries, cities, and curated travel ideas';
 					break;
 				case '/guides':
 					title = 'Guides';
@@ -54,13 +67,38 @@ const withLayoutBasic = (Component: any) => {
 					title = 'Community Detail';
 					desc = 'Read the full story from the Ventura community';
 					break;
+				case '/planner':
+					title = 'AI Planner';
+					desc = 'Find matching destinations or build a day-by-day plan with Ventura AI';
+					break;
 				case '/cs':
 					title = 'Contact';
 					desc = 'We are here to help plan a smoother journey';
 					break;
-				case '/account/join':
-					title = 'Login/Signup';
+				case '/faq':
+					title = 'FAQ';
+					desc = 'Find answers to the most common questions about Ventura';
+					break;
+				case '/terms':
+					title = 'Terms of Service';
+					desc = 'Please read our terms carefully before using Ventura';
+					break;
+				case '/privacy':
+					title = 'Privacy Policy';
+					desc = 'How we collect, use and protect your information';
+					break;
+				case '/about':
+					title = 'About Us';
+					desc = 'The story and mission behind Ventura';
+					break;
+				case '/login':
+					title = 'Login';
 					desc = 'Sign in to save tours and manage your travel plans';
+					setAuthHeader(true);
+					break;
+				case '/signup':
+					title = 'Sign Up';
+					desc = 'Create your Ventura account to save tours and book faster';
 					setAuthHeader(true);
 					break;
 				case '/member':
@@ -94,13 +132,13 @@ const withLayoutBasic = (Component: any) => {
 							<Top />
 						</Stack>
 
-						{!hasCustomPageHero && (
+						{!hidePageHero && (
 							<Stack
 								className={`header-basic ${authHeader && 'auth'}`}
 								style={{
-									backgroundImage: `url(${memoizedValues.bgImage})`,
+									backgroundImage: `url("${memoizedValues.bgImage}")`,
 									backgroundSize: 'cover',
-									backgroundPosition: 'center 44%',
+									backgroundPosition: 'center 68%',
 								}}
 							>
 								<Stack className={'container'}>
@@ -132,13 +170,13 @@ const withLayoutBasic = (Component: any) => {
 							<Top />
 						</Stack>
 
-						{!hasCustomPageHero && (
+						{!hidePageHero && (
 							<Stack
 								className={`header-basic ${authHeader && 'auth'}`}
 								style={{
-									backgroundImage: `url(${memoizedValues.bgImage})`,
+									backgroundImage: `url("${memoizedValues.bgImage}")`,
 									backgroundSize: 'cover',
-									backgroundPosition: 'center 42%',
+									backgroundPosition: 'center 68%',
 								}}
 							>
 								<Stack className={'container'}>

@@ -1,42 +1,65 @@
 import React, { ChangeEvent } from 'react';
 import { Button, Pagination } from '@mui/material';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import { Comment } from '../../../types/comment/comment';
-import { CommentsInquiry } from '../../../types/comment/comment.input';
+import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
+import { Review } from '../../../types/review/review';
+import { ReviewsInquiry } from '../../../types/review/review.input';
 import { REACT_APP_API_URL } from '../../../config';
 
 interface TourReviewsProps {
-	comments: Comment[];
-	commentTotal: number;
+	reviews: Review[];
+	reviewTotal: number;
 	rating: string;
-	commentInquiry: CommentsInquiry;
-	commentValue: string;
+	reviewInquiry: ReviewsInquiry;
+	reviewText: string;
+	reviewRating: number;
 	userId?: string;
-	onCommentChange: (value: string) => void;
+	onRatingChange: (value: number) => void;
+	onReviewTextChange: (value: string) => void;
 	onSubmit: () => void;
 	onPageChange: (event: ChangeEvent<unknown>, value: number) => void;
 }
 
-const distribution = [96, 20, 6, 1, 1];
+const formatDate = (date: Date) => {
+	try {
+		return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+	} catch {
+		return '';
+	}
+};
 
 const TourReviews = ({
-	comments,
-	commentTotal,
+	reviews,
+	reviewTotal,
 	rating,
-	commentInquiry,
-	commentValue,
+	reviewInquiry,
+	reviewText,
+	reviewRating,
 	userId,
-	onCommentChange,
+	onRatingChange,
+	onReviewTextChange,
 	onSubmit,
 	onPageChange,
 }: TourReviewsProps) => {
-	const totalPages = Math.ceil(commentTotal / commentInquiry.limit);
+	const totalPages = Math.ceil(reviewTotal / reviewInquiry.limit);
+
+	const distribution = [5, 4, 3, 2, 1].map((star) => ({
+		star,
+		count: reviews.filter((r) => Math.round(r.reviewRating) === star).length,
+	}));
+	const maxCount = Math.max(...distribution.map((d) => d.count), 1);
+
+	const displayRating = reviews.length
+		? (reviews.reduce((sum, r) => sum + (r.reviewRating || 0), 0) / reviews.length).toFixed(1)
+		: rating === '0.0'
+		? '–'
+		: rating;
 
 	return (
 		<section className="tour-section tour-reviews">
 			<div className="tour-reviews__head">
 				<div className="tour-section__title">
-					<h2>Reviews ({commentTotal})</h2>
+					<h2>Reviews ({reviewTotal})</h2>
 					<span />
 				</div>
 				<Button className="tour-reviews__write">Write a review</Button>
@@ -44,46 +67,53 @@ const TourReviews = ({
 
 			<div className="tour-reviews__grid">
 				<div className="tour-reviews__score">
-					<strong>{rating}</strong>
+					<strong>{displayRating}</strong>
 					<div>
 						{[0, 1, 2, 3, 4].map((item) => (
 							<StarRoundedIcon key={item} />
 						))}
 					</div>
-					<small>Based on {commentTotal || 124} reviews</small>
+					<small>Based on {reviewTotal} reviews</small>
 				</div>
+
 				<div className="tour-reviews__distribution">
-					{distribution.map((value, index) => (
-						<div key={value + index}>
-							<span>{5 - index} ★</span>
+					{distribution.map(({ star, count }) => (
+						<div key={star}>
+							<span>{star} ★</span>
 							<i>
-								<b style={{ width: `${Math.min(value, 100)}%` }} />
+								<b style={{ width: reviewTotal > 0 ? `${(count / maxCount) * 100}%` : '0%' }} />
 							</i>
-							<small>{value}</small>
+							<small>{count}</small>
 						</div>
 					))}
 				</div>
+
 				<div className="tour-reviews__cards">
-					{comments.length ? (
-						comments.map((comment) => {
-							const image = comment.memberData?.memberImage
-								? `${REACT_APP_API_URL}/${comment.memberData.memberImage}`
+					{reviews.length ? (
+						reviews.map((review) => {
+							const image = review.memberData?.memberImage
+								? `${REACT_APP_API_URL}/${review.memberData.memberImage}`
 								: '/img/profile/defaultUser.svg';
+							const stars = Math.round(review.reviewRating);
 							return (
-								<article className="tour-review-card" key={comment._id}>
+								<article className="tour-review-card" key={review._id}>
 									<div className="tour-review-card__person">
 										<img src={image} alt="" />
 										<span>
-											<strong>{comment.memberData?.memberNick || 'Ventura traveler'}</strong>
-											<small>2 days ago</small>
+											<strong>{review.memberData?.memberNick || 'Ventura traveler'}</strong>
+											<small>{formatDate(review.createdAt)}</small>
 										</span>
 									</div>
 									<div className="tour-review-card__stars">
-										{[0, 1, 2, 3, 4].map((item) => (
-											<StarRoundedIcon key={item} />
-										))}
+										{[1, 2, 3, 4, 5].map((item) =>
+											item <= stars ? (
+												<StarRoundedIcon key={item} style={{ color: '#e0a458' }} />
+											) : (
+												<StarBorderRoundedIcon key={item} style={{ color: '#ddd' }} />
+											),
+										)}
 									</div>
-									<p>{comment.commentContent}</p>
+									<p>{review.reviewContent}</p>
 								</article>
 							);
 						})
@@ -96,7 +126,7 @@ const TourReviews = ({
 			{totalPages > 1 && (
 				<Pagination
 					className="tour-reviews__pagination"
-					page={commentInquiry.page}
+					page={reviewInquiry.page}
 					count={totalPages}
 					onChange={onPageChange}
 					shape="circular"
@@ -105,12 +135,29 @@ const TourReviews = ({
 			)}
 
 			<div className="tour-reviews__form">
+				<div className="tour-reviews__form-stars">
+					{[1, 2, 3, 4, 5].map((star) =>
+						star <= reviewRating ? (
+							<StarRoundedIcon
+								key={star}
+								className="review-star active"
+								onClick={() => onRatingChange(star)}
+							/>
+						) : (
+							<StarBorderRoundedIcon
+								key={star}
+								className="review-star"
+								onClick={() => onRatingChange(star)}
+							/>
+						),
+					)}
+				</div>
 				<textarea
 					placeholder="Share your experience with this tour"
-					value={commentValue}
-					onChange={(event) => onCommentChange(event.target.value)}
+					value={reviewText}
+					onChange={(event) => onReviewTextChange(event.target.value)}
 				/>
-				<Button disabled={!commentValue.trim() || !userId} onClick={onSubmit}>
+				<Button disabled={!reviewText.trim() || !userId || reviewRating === 0} onClick={onSubmit}>
 					Submit Review
 				</Button>
 			</div>

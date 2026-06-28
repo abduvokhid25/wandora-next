@@ -9,6 +9,7 @@ import LocalFireDepartmentRoundedIcon from '@mui/icons-material/LocalFireDepartm
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
 import { REACT_APP_API_URL, topTourRank } from '../../config';
@@ -45,7 +46,7 @@ const TourCard = ({ tour, likeTourHandler, myFavorites, recentlyVisited }: TourC
 		? Number(tour.tourRating).toFixed(1)
 		: tour?.tourRank
 		? Number(tour.tourRank).toFixed(1)
-		: '4.9';
+		: '0.0';
 
 	return (
 		<Stack className="card-config tour-listing-card">
@@ -74,6 +75,11 @@ const TourCard = ({ tour, likeTourHandler, myFavorites, recentlyVisited }: TourC
 						{isLiked ? <FavoriteIcon /> : <FavoriteBorderIcon />}
 					</IconButton>
 				)}
+
+				<div className="tour-listing-card__destination-overlay">
+					<PlaceOutlinedIcon />
+					<span>{formatEnum(tour.tourDestination)}</span>
+				</div>
 			</div>
 
 			<Stack className="tour-listing-card__body">
@@ -86,11 +92,6 @@ const TourCard = ({ tour, likeTourHandler, myFavorites, recentlyVisited }: TourC
 				>
 					{tour.tourTitle}
 				</Link>
-
-				<div className="tour-listing-card__destination">
-					<PlaceOutlinedIcon />
-					<span>{formatEnum(tour.tourDestination)}</span>
-				</div>
 
 				<div className="tour-listing-card__meta">
 					<span>
@@ -107,6 +108,10 @@ const TourCard = ({ tour, likeTourHandler, myFavorites, recentlyVisited }: TourC
 					<div className="tour-listing-card__rating">
 						<StarRoundedIcon />
 						<span>{rating}</span>
+					</div>
+					<div className="tour-listing-card__views">
+						<VisibilityOutlinedIcon />
+						<span>{formatterStr(tour.tourViews ?? 0)}</span>
 					</div>
 					<div className="tour-listing-card__price">
 						<span>From</span>

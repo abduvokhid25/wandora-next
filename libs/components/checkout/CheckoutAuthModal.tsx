@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { logIn, signUp } from '../../auth';
+import { MemberType } from '../../enums/member.enum';
 import styles from './styles/Checkout.module.scss';
 
 interface CheckoutAuthModalProps {
-	email: string;
+	nick: string;
 	open: boolean;
 	onClose: () => void;
 	onAuthenticated: () => void;
 }
 
-const CheckoutAuthModal = ({ email, open, onClose, onAuthenticated }: CheckoutAuthModalProps) => {
+const CheckoutAuthModal = ({ nick, open, onClose, onAuthenticated }: CheckoutAuthModalProps) => {
 	const [mode, setMode] = useState<'login' | 'register'>('login');
 	const [password, setPassword] = useState('');
 	const [phone, setPhone] = useState('');
@@ -31,9 +32,9 @@ const CheckoutAuthModal = ({ email, open, onClose, onAuthenticated }: CheckoutAu
 			setErrorMessage('');
 
 			if (mode === 'login') {
-				await logIn(email, password);
+				await logIn(nick, password);
 			} else {
-				await signUp(email, password, phone, 'USER');
+				await signUp(nick, password, phone, MemberType.USER);
 			}
 
 			onAuthenticated();
@@ -66,10 +67,10 @@ const CheckoutAuthModal = ({ email, open, onClose, onAuthenticated }: CheckoutAu
 				</div>
 
 				<div className={styles.fieldGroup}>
-					<label className={styles.fieldLabel} htmlFor="checkout-auth-email">
-						Email
+					<label className={styles.fieldLabel} htmlFor="checkout-auth-nick">
+						Nickname
 					</label>
-					<input id="checkout-auth-email" className={styles.textInput} type="email" value={email} readOnly />
+					<input id="checkout-auth-nick" className={styles.textInput} type="text" value={nick} readOnly />
 				</div>
 
 				<div className={styles.fieldGroup}>
@@ -112,7 +113,7 @@ const CheckoutAuthModal = ({ email, open, onClose, onAuthenticated }: CheckoutAu
 					type="button"
 					className={`${styles.btnPrimary} ${styles.fullWidthBtn}`}
 					onClick={submitAuth}
-					disabled={isSubmitting || !email || !password || (mode === 'register' && !phone)}
+					disabled={isSubmitting || !nick || !password || (mode === 'register' && !phone)}
 				>
 					{isSubmitting ? 'Please wait...' : mode === 'login' ? 'Login and continue' : 'Register and continue'}
 				</button>

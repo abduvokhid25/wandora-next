@@ -311,3 +311,38 @@ export const UNSUBSCRIBE = gql`
 		}
 	}
 `;
+/**************************
+ *         REVIEW         *
+ *************************/
+
+export const CREATE_REVIEW = gql`
+	mutation CreateReview($input: ReviewInput!) {
+		createReview(input: $input) {
+			_id
+			reviewStatus
+			reviewGroup
+			reviewContent
+			reviewRating
+			memberId
+			tourId
+			createdAt
+		}
+	}
+`;
+
+// apollo/user/mutation.ts ga qo'sh
+export const CREATE_ITINERARY = gql`
+  mutation CreateItinerary($input: ItineraryInput!) {
+    createItinerary(input: $input) {
+      _id
+      destination
+      days
+      budget
+      people
+      interests
+      generatedPlan
+      itineraryStatus
+      createdAt
+    }
+  }
+`;

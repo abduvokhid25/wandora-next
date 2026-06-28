@@ -1,358 +1,378 @@
 #pc-wrap {
-  .about-page {
-    position: relative;
-    padding: 120px 0px 60px;
-    width: 100%;
-    height: auto;
-    .intro {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      .container {
-        flex-direction: row;
-        justify-content: space-between;
-        .left {
-          width: 40%;
-          strong {
-            color: #181A20;
-            font-family: $font;
-            font-size: 30px;
-            font-style: normal;
-            font-weight: 600;
-            line-height: normal;
-            letter-spacing: 0.6px;
-            text-transform: capitalize;
+  .about-page-new {
+    background: #fff;
+
+    .about-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c9922a;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .about-section-header {
+      text-align: center;
+      margin-bottom: 48px;
+
+      h2 {
+        font-family: Georgia, serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #111a3d;
+        margin: 8px 0 0;
+      }
+    }
+
+    // ── Story ──────────────────────────────────────────────
+    .about-story {
+      display: grid;
+      grid-template-columns: 45% 55%;
+      gap: 56px;
+      align-items: center;
+      padding: 72px 40px;
+      max-width: 1280px;
+      margin: 0 auto;
+
+      .about-story__img {
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+      }
+
+      .about-story__text {
+        h1 {
+          font-family: Georgia, serif;
+          font-size: 38px;
+          font-weight: 800;
+          color: #111a3d;
+          line-height: 1.2;
+          margin: 0 0 20px;
+        }
+        p {
+          font-size: 15px;
+          color: #4a5568;
+          line-height: 1.75;
+          margin: 0 0 14px;
+        }
+      }
+    }
+
+    // ── Mission/Vision ──────────────────────────────────────
+    .about-mv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 0 40px 72px;
+      max-width: 1280px;
+      margin: 0 auto;
+
+      .about-mv-card {
+        background: #f8f7f4;
+        border-radius: 20px;
+        padding: 32px;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+
+        .about-mv-card__icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: #fff;
+          border: 1px solid rgba(201, 146, 42, 0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          color: #c9922a;
+          svg { font-size: 24px; }
+        }
+
+        .about-mv-card__body {
+          span {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c9922a;
+            display: block;
+            margin-bottom: 8px;
+          }
+          h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #111a3d;
+            margin: 0 0 10px;
+            line-height: 1.25;
+          }
+          p {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.65;
+            margin: 0;
           }
         }
-        .right {
-          width: 48%;
+      }
+    }
+
+    // ── Why Ventura ─────────────────────────────────────────
+    .about-why {
+      background: #f8f7f4;
+
+      .about-why__inner {
+        padding: 72px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        .about-features-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+
+          .about-feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-align: center;
+
+            .about-feature-icon { font-size: 36px; margin-bottom: 14px; }
+
+            h4 { font-size: 16px; font-weight: 700; color: #111a3d; margin: 0 0 8px; }
+            p { font-size: 13px; color: #4a5568; line-height: 1.6; margin: 0; }
+          }
+        }
+      }
+    }
+
+    // ── How it Works ────────────────────────────────────────
+    .about-how {
+      .about-how__inner {
+        padding: 72px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        .about-steps {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 24px;
+          position: relative;
+
+          &::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(to right, #c9922a 0%, #f0ece4 100%);
+          }
+
+          .about-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+
+            .about-step__num {
+              width: 72px;
+              height: 72px;
+              border-radius: 50%;
+              background: #fff;
+              border: 2px solid #c9922a;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin: 0 auto 16px;
+              font-size: 22px;
+              font-weight: 800;
+              color: #c9922a;
+              box-shadow: 0 4px 16px rgba(201,146,42,0.15);
+            }
+
+            .about-step__icon { font-size: 32px; display: block; margin-bottom: 12px; }
+            h4 { font-size: 15px; font-weight: 700; color: #111a3d; margin: 0 0 8px; }
+            p { font-size: 13px; color: #4a5568; line-height: 1.6; margin: 0; }
+          }
+        }
+      }
+    }
+
+    // ── Values ──────────────────────────────────────────────
+    .about-values {
+      background: #f8f7f4;
+
+      .about-values__inner {
+        padding: 72px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        .about-values-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+
+          .about-value-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+
+            .about-value-icon { font-size: 28px; flex-shrink: 0; }
+
+            div {
+              h4 { font-size: 16px; font-weight: 700; color: #111a3d; margin: 0 0 8px; }
+              p { font-size: 13px; color: #4a5568; line-height: 1.65; margin: 0; }
+            }
+          }
+        }
+      }
+    }
+
+    // ── Stats ───────────────────────────────────────────────
+    .about-stats {
+      .about-stats__inner {
+        padding: 64px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+
+        .about-stat {
+          text-align: center;
           display: flex;
           flex-direction: column;
-          p {
-            color: #181A20;
-            font-family: $font;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 26px;
+          align-items: center;
+
+          .about-stat__icon { font-size: 28px; color: #c9922a; margin-bottom: 8px; }
+
+          strong {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: #111a3d;
+            line-height: 1;
           }
-          .boxes {
-            margin-top: 86px;
-            display: flex;
-            flex-direction: row;
-            .box {
-              margin-right: 85px;
-              width: 203px;
-              height: auto;
-              display: flex;
-              flex-direction: column;
-              div {
-                width: 77px;
-                height: 70px;
-                border-radius: 50%;
+
+          span { font-size: 14px; color: #4a5568; margin-top: 4px; }
+          small { font-size: 12px; color: #9ca3af; }
+        }
+      }
+    }
+
+    // ── Team ────────────────────────────────────────────────
+    .about-team {
+      background: #f8f7f4;
+
+      .about-team__inner {
+        padding: 72px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        .about-team-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 24px;
+
+          .about-team-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+
+            .about-team-card__img {
+              aspect-ratio: 3/2.5;
+              overflow: hidden;
+              img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+            }
+
+            .about-team-card__info {
+              padding: 18px 18px 14px;
+
+              h4 { font-size: 16px; font-weight: 700; color: #111a3d; margin: 0 0 4px; }
+              span { font-size: 13px; color: #c9922a; font-weight: 500; }
+
+              .about-team-socials {
                 display: flex;
-                justify-content: center;
-                align-items: center;
-                background: #F6F6F6;
-                img {
-                  width: 36px;
-                  height: 36px;
+                gap: 8px;
+                margin-top: 12px;
+
+                a {
+                  width: 30px;
+                  height: 30px;
+                  border-radius: 7px;
+                  background: #f8f7f4;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #374151;
+                  text-decoration: none;
+                  transition: all 0.2s;
+
+                  svg { font-size: 15px; }
+                  &:hover { background: #111a3d; color: #fff; }
                 }
               }
-              span {
-                margin: 20px 0px 10px;
-                color:  #181A20;
-                font-family: $font;
-                font-size: 20px;
-                font-style: normal;
-                font-weight: 600;
-                line-height: normal;
-              }
-              p {
-                color:  #181A20;
-                font-family: $font;
-                font-size: 14px;
-                font-style: normal;
-                font-weight: 400;
-                line-height: 26px;
-              }
             }
           }
         }
       }
     }
-    .statistics {
-      margin-top: 120px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      .container {
-        flex-direction: column;
-        .banner {
-          width: 100%;
-          height: 500px;
-          img {
-            width: 100%;
-            border-radius: 12px;
-          }
-        }
-        .info {
-          margin-top: 120px;
-          display: flex;
-          flex-direction: row;
-          justify-content: space-evenly;
-          div {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            strong {
-              color: #181A20;
-              font-family: $font;
-              font-size: 42px;
-              font-style: normal;
-              font-weight: 600;
-              line-height: normal;
-            }
-            p {
-              margin-top: 4px;
-              color:  #181A20;
-              font-family: $font;
-              font-size: 14px;
-              font-style: normal;
-              font-weight: 400;
-              line-height: 26px;
-            }
-          }
-        }
-      }
-    }
-    .agents {
-      margin-top: 120px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      .container {
-        flex-direction: column;
-        .title {
-          color: #181A20;
-          text-align: center;
-          font-family: $font;
-          font-size: 30px;
-          font-style: normal;
-          font-weight: 600;
-          line-height: normal;
-          letter-spacing: 0.6px;
-          text-transform: capitalize;
-        }
-        .desc {
-          color: #181A20;
-          text-align: center;
-          font-family: $font;
-          font-size: 14px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 26px;
-        }
-        .wrap {
-          margin-top: 60px;
-          display: flex;
-          flex-direction: row;
-        }
-      }
-    }
-    .options {
+
+    // ── CTA ─────────────────────────────────────────────────
+    .about-cta {
       position: relative;
-      margin-top: 120px;
-      width: 100%;
-      height: 720px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      border-radius: 24px;
-      background: #FEF4F3;
-      .about-banner {
+      overflow: hidden;
+      background: #111a3d;
+      background-image: url('/img/hero/hero-3.jpg');
+      background-size: cover;
+      background-position: center 60%;
+
+      &::before {
+        content: '';
         position: absolute;
-        right: 0%;
-        width: 821px;
-        height: 720px;
-        border-radius: 0 24px 24px 0;
+        inset: 0;
+        background: rgba(13, 20, 37, 0.72);
       }
-      .container {
-        flex-direction: column;
-        strong {
-          width: 445px;
-          color:  #181A20;
-          font-family: $font;
-          font-size: 30px;
-          font-style: normal;
-          font-weight: 600;
-          line-height: normal;
-          letter-spacing: 0.6px;
-          text-transform: capitalize;
+
+      .about-cta__inner {
+        position: relative;
+        z-index: 1;
+        padding: 80px 40px;
+        max-width: 1280px;
+        margin: 0 auto;
+
+        h2 {
+          font-family: Georgia, serif;
+          font-size: 38px;
+          font-weight: 800;
+          color: #fff;
+          margin: 0 0 12px;
         }
-        .box {
-          margin-top: 40px;
-          display: flex;
-          flex-direction: row;
+        p { font-size: 16px; color: rgba(255,255,255,0.75); margin: 0 0 32px; }
+
+        .about-cta-btn {
+          display: inline-flex;
           align-items: center;
-          .icon-box {
-            width: 84px;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #FDEAE8;
-          }
-          .text-box {
-            margin-left: 24px;
-            display: flex;
-            flex-direction: column;
-            span {
-              color:  #181A20;
-              font-family: $font;
-              font-size: 15px;
-              font-style: normal;
-              font-weight: 600;
-              line-height: normal;
-            }
-            p {
-              width: 445px;
-              margin-top: 5px;
-              color: #181A20;
-              font-family: $font;
-              font-size: 14px;
-              font-style: normal;
-              font-weight: 400;
-              line-height: 26px;
-            }
-          }
-        }
-        .btn {
-          margin-top: 30px;
-          padding: 0px 30px;
-          max-width: 180px;
-          height: 55px;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
+          gap: 10px;
+          background: #c9922a;
+          color: #fff;
+          border: none;
           border-radius: 12px;
-          box-sizing: border-box;
-          background: #181A20;
-          justify-content: center;
-          color: #FFFFFF;
-          font-family: $font;
+          padding: 16px 32px;
           font-size: 15px;
-          font-style: normal;
-          font-weight: 600;
-          line-height: normal;
+          font-weight: 700;
           cursor: pointer;
-          img {
-            margin-left: 10px;
-            width: 16px;
-            height: 16px;
-            filter: brightness(0) invert(1);
-          }
-        }
-      }
-    }
-    .partners {
-      margin-top: 120px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      .container {
-        flex-direction: column;
-        span {
-          color:#181A20;
-          text-align: center;
-          font-family: $font;
-          font-size: 15px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 28px;
-        }
-        .wrap {
-          margin-top: 60px;
-          display: flex;
-          flex-direction: row;
-          justify-content: space-between;
-        }
-      }
-    }
-    .help {
-      margin-top: 120px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      .container {
-        padding: 110px 65px;
-        flex-direction: row;
-        justify-content: space-between;
-        border-radius: 12px;
-        background:  #F6F6F6;
-        .left {
-          display: flex;
-          flex-direction: column;
-          strong {
-            color: #181A20;
-            font-family: $font;
-            font-size: 30px;
-            font-style: normal;
-            font-weight: 600;
-            line-height: normal;
-            letter-spacing: 0.6px;
-            text-transform: capitalize;
-          }
-          p {
-            margin-top: 10px;
-            color:  #181A20;
-            font-family: $font;
-            font-size: 15px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 28px;
-          }
-        }
-        .right {
-          display: flex;
-          flex-direction: row;
-          div {
-            padding: 0px 30px;
-            height: 55px;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            font-family: $font;
-            font-size: 15px;
-            font-style: normal;
-            font-weight: 600;
-            line-height: normal;
-            cursor: pointer;
-            img {
-              width: 16px;
-              height: 16px;
-            }
-            &.white {
-              color: #181A20;
-              border: 1px solid  #181A20;
-              img {
-                margin-left: 10px;
-              }
-            }
-            &.black {
-              margin-left: 30px;
-              color: #FFFFFF;
-              background:  #181A20;
-              img {
-                margin-right: 10px;
-                filter: brightness(0) invert(1);
-              }
-            }
-          }
+          text-decoration: none;
+          transition: background 0.2s;
+
+          &:hover { background: #b07820; }
+          svg { font-size: 18px; }
         }
       }
     }

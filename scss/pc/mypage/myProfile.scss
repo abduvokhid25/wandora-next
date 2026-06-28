@@ -5,66 +5,69 @@
 			height: auto;
 			display: flex;
 			flex-direction: column;
-			gap: 20px;
+			gap: 24px;
 			.main-title-box {
 				width: auto;
 				height: auto;
 				flex-direction: row;
 				justify-content: space-between;
 				.right-box {
-					width: 315px;
+					width: 360px;
 					.main-title {
-						color: #181a20;
-						font-family: $font;
-						font-size: 30px;
+						color: #1f2430;
+						font-family: 'Playfair Display', Georgia, serif;
+						font-size: 34px;
 						font-style: normal;
-						font-weight: 600;
-						line-height: normal;
-						letter-spacing: 0.6px;
-						text-transform: capitalize;
+						font-weight: 700;
+						line-height: 1.1;
+						letter-spacing: 0;
+						text-transform: none;
 					}
 					.sub-title {
-						color: #181a20;
-						font-family: $font;
+						color: #8a8f99;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 14px;
 						font-style: normal;
 						font-weight: 400;
-						line-height: 26px;
+						line-height: 1.6;
 					}
 				}
 			}
 			.top-box {
 				width: 100%;
-				padding: 30px;
-				margin-top: 35px;
-				gap: 25px;
+				padding: 32px;
+				margin-top: 18px;
+				gap: 28px;
 				border-radius: 12px;
-				border: 1px solid #c4c4c4;
+				border: 1px solid #ebe9e4;
 				background: #fff;
-				box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+				box-shadow: 0 18px 42px rgba(31, 36, 48, 0.06);
 				.photo-box {
-					gap: 23px;
+					gap: 20px;
 					.title {
-						color: #181a20;
-						font-family: $font;
-						font-size: 17px;
+						color: #1f2430;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+						font-size: 13px;
 						font-style: normal;
-						font-weight: 600;
+						font-weight: 700;
+						letter-spacing: 0.02em;
+						text-transform: uppercase;
 						line-height: normal;
 					}
 					.image-big-box {
 						flex-direction: row;
-						gap: 50px;
+						align-items: flex-end;
+						gap: 34px;
 						.image-box {
 							position: relative;
-							width: 194px;
-							height: 157px;
+							width: 172px;
+							height: 172px;
 							img {
 								width: 100%;
 								height: 100%;
+								border-radius: 999px;
 								object-fit: cover;
-								border-radius: 15px;
-								object-fit: cover;
+								border: 6px solid #f6f1e8;
 							}
 							.delete-box {
 								position: absolute;
@@ -80,32 +83,39 @@
 						}
 						.upload-big-box {
 							align-self: flex-end;
-							gap: 22px;
+							gap: 12px;
 							.labeler {
 								display: flex;
-								width: 210.023px;
-								height: 40.135px;
+								width: 220px;
+								height: 44px;
 								justify-content: center;
 								align-items: center;
 								cursor: pointer;
-								border-radius: 12px;
-								border: 1px solid #181a20;
+								border-radius: 8px;
+								border: 1px solid #e0a458;
+								background: #fff;
+								transition: background 0.2s ease, border-color 0.2s ease;
 								p {
-									color: #181a20;
-									font-family: $font;
+									color: #c98a3a;
+									font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 									font-size: 13px;
 									font-style: normal;
-									font-weight: 600;
+									font-weight: 700;
 									line-height: normal;
+								}
+
+								&:hover {
+									background: rgba(224, 164, 88, 0.08);
+									border-color: #c98a3a;
 								}
 							}
 							.upload-text {
-								color: #181a20;
-								font-family: $font;
+								color: #8a8f99;
+								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 								font-size: 12px;
 								font-style: normal;
 								font-weight: 400;
-								line-height: 26px;
+								line-height: 1.6;
 							}
 						}
 					}
@@ -115,16 +125,18 @@
 					height: auto;
 					flex-direction: row;
 					flex-wrap: wrap;
-					gap: 30px;
+					gap: 24px;
 					.input-box {
 						width: 48%;
-						gap: 10px;
+						gap: 8px;
 						.title {
-							color: #181a20;
-							font-family: $font;
+							color: #1f2430;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 							font-size: 12px;
 							font-style: normal;
-							font-weight: 600;
+							font-weight: 700;
+							letter-spacing: 0.02em;
+							text-transform: uppercase;
 							line-height: normal;
 						}
 						input {
@@ -132,26 +144,37 @@
 							outline: none;
 							padding: 0px 15px;
 							border-radius: 8px;
-							border: 1px solid #ddd;
+							border: 1px solid #ebe9e4;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+							font-size: 14px;
+							color: #1f2430;
+							transition: border-color 0.2s ease, box-shadow 0.2s ease;
 							::placeholder {
-								color: #717171;
-								font-family: $font;
-								font-size: 12px;
+								color: #8a8f99;
+								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+								font-size: 13px;
 								font-style: normal;
 								font-weight: 400;
-								line-height: 26px;
+								line-height: normal;
+							}
+
+							&:focus {
+								border-color: #e0a458;
+								box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.14);
 							}
 						}
 					}
 				}
 				.address-box {
-					gap: 10px;
+					gap: 8px;
 					.title {
-						color: #181a20;
-						font-family: $font;
+						color: #1f2430;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 12px;
 						font-style: normal;
-						font-weight: 600;
+						font-weight: 700;
+						letter-spacing: 0.02em;
+						text-transform: uppercase;
 						line-height: normal;
 					}
 					input {
@@ -159,34 +182,43 @@
 						outline: none;
 						padding: 0px 15px;
 						border-radius: 8px;
-						border: 1px solid #ddd;
+						border: 1px solid #ebe9e4;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+						font-size: 14px;
+						color: #1f2430;
+						transition: border-color 0.2s ease, box-shadow 0.2s ease;
 						::placeholder {
-							color: #717171;
-							font-family: $font;
-							font-size: 12px;
+							color: #8a8f99;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+							font-size: 13px;
 							font-style: normal;
 							font-weight: 400;
-							line-height: 26px;
+							line-height: normal;
+						}
+
+						&:focus {
+							border-color: #e0a458;
+							box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.14);
 						}
 					}
 				}
 				.about-me-box {
 					gap: 10px;
 					.title {
-						color: #181a20;
-						font-family: $font;
+						color: #1f2430;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 12px;
 						font-style: normal;
-						font-weight: 600;
+						font-weight: 700;
 						line-height: normal;
 					}
 					.about-textarea {
 						height: 170px;
 						padding: 20px 15px;
 						border-radius: 8px;
-						border: 1px solid #ddd;
-						color: #717171;
-						font-family: $font;
+						border: 1px solid #ebe9e4;
+						color: #8a8f99;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 12px;
 						font-style: normal;
 						font-weight: 400;
@@ -195,25 +227,34 @@
 					.update-button {
 						display: flex;
 						width: 170px;
-						height: 38px;
+						height: 42px;
 						justify-content: center;
 						align-items: center;
 						gap: 10px;
 						align-self: flex-end;
-						margin-top: 30px;
-						border-radius: 12px;
-						background-color: #000000;
+						margin-top: 22px;
+						border-radius: 8px;
+						background-color: #e0a458;
+						box-shadow: none;
 						p {
 							color: #fff;
-							font-family: $font;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 							font-size: 13px;
 							font-style: normal;
-							font-weight: 600;
+							font-weight: 700;
 							line-height: normal;
+						}
+
+						svg path {
+							fill: white;
+						}
+
+						&:hover {
+							background: #c98a3a;
 						}
 					}
 					button:disabled {
-						background: #181a2045;
+						background: rgba(224, 164, 88, 0.42);
 					}
 				}
 			}
@@ -222,27 +263,27 @@
 				padding: 30px;
 				gap: 25px;
 				border-radius: 12px;
-				border: 1px solid #c4c4c4;
+				border: 1px solid #ebe9e4;
 				background: #fff;
-				box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+				box-shadow: 0 18px 42px rgba(31, 36, 48, 0.06);
 				.top-inner-box {
 					gap: 20px;
 					.title {
-						color: #181a20;
-						font-family: $font;
+						color: #1f2430;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 15px;
 						font-style: normal;
-						font-weight: 600;
+						font-weight: 700;
 						line-height: normal;
 					}
 					.old-password-box {
 						gap: 10px;
 						.title {
-							color: #181a20;
-							font-family: $font;
+							color: #1f2430;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 							font-size: 12px;
 							font-style: normal;
-							font-weight: 600;
+							font-weight: 700;
 							line-height: normal;
 						}
 						input {
@@ -251,10 +292,10 @@
 							outline: none;
 							padding: 0px 15px;
 							border-radius: 8px;
-							border: 1px solid #ddd;
+							border: 1px solid #ebe9e4;
 							::placeholder {
-								color: #717171;
-								font-family: $font;
+								color: #8a8f99;
+								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 								font-size: 12px;
 								font-style: normal;
 								font-weight: 400;
@@ -271,11 +312,11 @@
 						width: 100%;
 						gap: 10px;
 						.title {
-							color: #181a20;
-							font-family: $font;
+							color: #1f2430;
+							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 							font-size: 12px;
 							font-style: normal;
-							font-weight: 600;
+							font-weight: 700;
 							line-height: normal;
 						}
 						input {
@@ -283,10 +324,10 @@
 							outline: none;
 							padding: 0px 15px;
 							border-radius: 8px;
-							border: 1px solid #ddd;
+							border: 1px solid #ebe9e4;
 							::placeholder {
-								color: #717171;
-								font-family: $font;
+								color: #8a8f99;
+								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 								font-size: 12px;
 								font-style: normal;
 								font-weight: 400;
@@ -298,20 +339,20 @@
 				.change-password {
 					display: flex;
 					width: 170px;
-					height: 38px;
+					height: 42px;
 					justify-content: center;
 					align-items: center;
 					gap: 10px;
 					align-self: flex-end;
 					margin-top: 18px;
-					border-radius: 12px;
-					background-color: #000000;
+					border-radius: 8px;
+					background-color: #e0a458;
 					p {
 						color: #fff;
-						font-family: $font;
+						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 						font-size: 13px;
 						font-style: normal;
-						font-weight: 600;
+						font-weight: 700;
 						line-height: normal;
 					}
 				}

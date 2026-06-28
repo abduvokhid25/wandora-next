@@ -10,6 +10,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
 import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
+import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
 import { Logout } from '@mui/icons-material';
 import useDeviceDetect from '../hooks/useDeviceDetect';
 import Link from 'next/link';
@@ -71,6 +72,10 @@ const Top = () => {
 		},
 		[router],
 	);
+	const openDashboard = async () => {
+		setLogoutAnchor(null);
+		await router.push('/dashboard');
+	};
 
 	const changeNavbarColor = () => {
 		if (window.scrollY >= 50) {
@@ -151,11 +156,11 @@ const Top = () => {
 					{/* LINKS */}
 					<Box component={'div'} className={'router-box'}>
 						<Link href={'/'}><div className={router.pathname === '/' ? 'active' : ''}>{t('Home')}</div></Link>
-						<Link href={'/tours'}><div>{t('Destinations')}</div></Link>
+						<Link href={'/explore'}><div className={isActiveRoute('/explore') ? 'active' : ''}>{t('Destinations')}</div></Link>
 						<Link href={'/tours'}><div className={isActiveRoute('/tours') ? 'active' : ''}>{t('Tours')}</div></Link>
-						<Link href={'/tours?match=true'}><div>{t('Travel Match')}</div></Link>
+						<Link href={'/planner'}><div className={isActiveRoute('/planner') ? 'active' : ''}>AI Planner</div></Link>
 						<Link href={'/guides'}><div className={isActiveRoute('/guides') ? 'active' : ''}>{t('Guides')}</div></Link>
-						<Link href={'/cs'}><div className={isActiveRoute('/cs') ? 'active' : ''}>{t('Contact')}</div></Link>
+						<Link href={'/mypage?category=myProfile'}><div className={isActiveRoute('/mypage') ? 'active' : ''}>My Page</div></Link>
 					</Box>
 
 					{/* USER BOX */}
@@ -199,6 +204,10 @@ const Top = () => {
 									onClose={() => setLogoutAnchor(null)}
 									sx={{ mt: '5px' }}
 								>
+									<MenuItem onClick={openDashboard}>
+										<DashboardRoundedIcon fontSize="small" style={{ color: '#b59661', marginRight: '10px' }} />
+										Dashboard
+									</MenuItem>
 									<MenuItem onClick={() => logOut()}>
 										<Logout fontSize="small" style={{ color: 'blue', marginRight: '10px' }} />
 										Logout
@@ -206,7 +215,7 @@ const Top = () => {
 								</Menu>
 							</>
 						) : (
-							<Link href={'/account/join'}>
+							<Link href={'/login'}>
 								<div className={'join-box'}>
 									<AccountCircleOutlinedIcon />
 									<span>{t('Login')}</span>

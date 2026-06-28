@@ -188,9 +188,9 @@
 		h1 {
 			margin: 0;
 			color: #101829;
-			font-family: Georgia, 'Times New Roman', serif;
-			font-size: 36px;
-			font-weight: 800;
+			font-family: $serif;
+			font-size: 40px;
+			font-weight: 400;
 			line-height: 1.1;
 			letter-spacing: 0;
 		}
@@ -295,9 +295,9 @@
 			h2 {
 				margin: 0;
 				color: #101829;
-				font-family: Georgia, 'Times New Roman', serif;
-				font-size: 21px;
-				font-weight: 800;
+				font-family: $serif;
+				font-size: 24px;
+				font-weight: 400;
 				letter-spacing: 0;
 			}
 
@@ -534,8 +534,9 @@
 
 			strong {
 				color: #101829;
-				font-size: 42px;
-				font-weight: 900;
+				font-family: $serif;
+				font-size: 48px;
+				font-weight: 400;
 				line-height: 1;
 			}
 
@@ -595,32 +596,62 @@
 		}
 
 		&__form {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 14px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
 			margin-top: 20px;
-			padding: 14px;
+			padding: 16px;
 
 			textarea {
-				min-height: 58px;
-				border: 0;
+				min-height: 64px;
+				border: 1px solid #e7eaf0;
+				border-radius: 10px;
 				outline: 0;
 				resize: vertical;
-				background: transparent;
+				background: #fafbfc;
 				color: #101829;
 				font-family: $font;
 				font-size: 14px;
-				font-weight: 600;
+				font-weight: 500;
+				padding: 10px 12px;
+				transition: border-color 0.2s;
+
+				&:focus {
+					border-color: #d99b3a;
+				}
+
+				&::placeholder {
+					color: #a0a6b2;
+				}
 			}
 
 			button {
-				align-self: end;
+				align-self: flex-end;
 				min-width: 140px;
-				height: 48px;
+				height: 44px;
 				border-radius: 12px;
 				background: #101829;
 				color: #fff;
 				font-weight: 850;
+			}
+		}
+
+		&__form-stars {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+
+			.review-star {
+				font-size: 28px;
+				color: #ddd;
+				cursor: pointer;
+				transition: color 0.15s, transform 0.1s;
+
+				&:hover,
+				&.active {
+					color: #e0a458;
+					transform: scale(1.12);
+				}
 			}
 		}
 	}
@@ -726,8 +757,9 @@
 
 			strong {
 				color: #101829;
-				font-size: 37px;
-				font-weight: 700;
+				font-family: $serif;
+				font-size: 40px;
+				font-weight: 400;
 				line-height: 1;
 			}
 
@@ -751,16 +783,129 @@
 			color: #101829;
 			font-size: 13px;
 			font-weight: 500;
-			cursor: pointer;
+			box-sizing: border-box;
 
 			svg {
 				width: 21px;
 				height: 21px;
+				flex-shrink: 0;
+				color: #687284;
 			}
 
-			svg:last-child {
-				margin-left: auto;
+			&--date {
+				input[type='date'] {
+					flex: 1;
+					border: none;
+					outline: none;
+					background: transparent;
+					color: #101829;
+					font-family: $font;
+					font-size: 13px;
+					font-weight: 500;
+					cursor: pointer;
+					min-width: 0;
+
+					&::-webkit-calendar-picker-indicator {
+						opacity: 0.5;
+						cursor: pointer;
+					}
+				}
+			}
+		}
+
+		&__guests {
+			width: 100%;
+			height: 54px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			padding: 0 15px;
+			border: 1px solid #dfe4eb;
+			border-radius: 8px;
+			background: #fff;
+			box-sizing: border-box;
+
+			> svg {
+				width: 21px;
+				height: 21px;
 				color: #687284;
+				flex-shrink: 0;
+			}
+
+			> span:first-of-type {
+				flex: 1;
+				color: #101829;
+				font-size: 13px;
+				font-weight: 500;
+			}
+		}
+
+		&__guests-counter {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+
+			button {
+				width: 28px;
+				height: 28px;
+				border: 1px solid #dfe4eb;
+				border-radius: 6px;
+				background: #f6f8fb;
+				color: #101829;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				padding: 0;
+				transition: background 0.15s;
+
+				&:hover:not(:disabled) {
+					background: #e8edf3;
+				}
+
+				&:disabled {
+					opacity: 0.35;
+					cursor: not-allowed;
+				}
+
+				svg {
+					width: 15px;
+					height: 15px;
+				}
+			}
+
+			> span {
+				min-width: 22px;
+				text-align: center;
+				color: #101829;
+				font-size: 13px;
+				font-weight: 700;
+			}
+		}
+
+		&__breakdown {
+			margin-top: 20px;
+			padding-top: 18px;
+			border-top: 1px solid #e7eaf0;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+
+			div {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+
+				span {
+					color: #697385;
+					font-size: 13px;
+					font-weight: 400;
+				}
+
+				span:last-child {
+					color: #101829;
+					font-weight: 500;
+				}
 			}
 		}
 
@@ -768,19 +913,21 @@
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			margin-top: 22px;
-			padding-top: 18px;
-			border-top: 1px solid #e7eaf0;
+			margin-top: 14px;
+			padding-top: 14px;
+			border-top: 2px solid #101829;
 
 			span {
-				color: #697385;
-				font-weight: 500;
+				color: #101829;
+				font-size: 14px;
+				font-weight: 700;
 			}
 
 			strong {
 				color: #101829;
-				font-size: 22px;
-				font-weight: 700;
+				font-family: $serif;
+				font-size: 26px;
+				font-weight: 400;
 			}
 		}
 
@@ -1147,8 +1294,7 @@
 		}
 
 		.tour-itinerary__body,
-		.tour-reviews__grid,
-		.tour-reviews__form {
+		.tour-reviews__grid {
 			grid-template-columns: 1fr;
 		}
 

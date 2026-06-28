@@ -1,69 +1,194 @@
-import React from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import LocationOnRoundedIcon from '@mui/icons-material/LocationOnRounded';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
-import HeroNavbar from './HeroNavbar';
-import DestinationCard from './DestinationCard';
-import SearchPanel from './SearchPanel';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { Stack } from "@mui/material";
+import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
+import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
+import HeroNavbar from "./HeroNavbar";
+import HeaderFilter from "./HeaderFilter";
 
-const heroImage = '/img/hero/ChatGPT Image Jun 13, 2026, 07_46_44 PM.png';
+const destinations = [
+  {
+    id: 1,
+    region: "Japan Alps",
+    name: "Nagano\nPrefecture",
+    desc: "A breathtaking destination surrounded by majestic mountains, ancient temples, and world-class ski resorts.",
+    image: "/img/hero/hero-2.jpg",
+  },{
+      id: 2,
+    region: "Bali · Indonesia",
+    name: "Bali\nIsland",
+    desc: "A tropical paradise known for its stunning beaches, vibrant culture, and lush rice terraces.",
+    image: "/img/hero/herobali.png",
+  },
+   {
+    id: 3,
+    region: "Istanbul · Turkey",
+    name: "Istanbul\nCity",
+    desc: "A timeless city where East meets West, blending magnificent Ottoman architecture, vibrant bazaars, and breathtaking Bosphorus views.",
+    image: "/img/hero/hero-1.jpg",
+  },
+  {
+    id: 3,
+    region: "Switzerland Alps",
+    name: "Saint\nAntonien",
+    desc: "Tucked away in the Swiss Alps, offering an idyllic retreat for those seeking tranquility and adventure alike.",
+    image: "/img/hero/hero-3.jpg",
+  },
+  {
+    id: 4,
+    region: "Sahara Desert · Morocco",
+    name: "Marrakech\nMeronda",
+    desc: "An enchanting blend of vibrant souks, stunning architecture, and the vast golden dunes of the Sahara.",
+    image: "/img/hero/hero-4.jpg",
+  },
+  {
+    id: 5,
+    region: "Sierra Nevada · USA",
+    name: "Yosemite\nNational Park",
+    desc: "Home to towering waterfalls, ancient giant sequoias, and some of the most breathtaking vistas in North America.",
+    image: "/img/hero/hero-5.jpg",
+  },
+];
+
+const total = destinations.length;
 
 const HeroSection = () => {
-	return (
-		<section className="hero ventura-hero">
-			<div className="ventura-hero__visual" style={{ backgroundImage: `url("${heroImage}")` }}>
-				<div className="ventura-hero__overlay" aria-hidden="true" />
-				<HeroNavbar />
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  const active = destinations[activeIndex];
 
-				<div className="ventura-hero__container">
-					<motion.div
-						className="ventura-hero__content"
-						initial={{ opacity: 0, y: 34 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.95, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-					>
-						<div className="ventura-hero__location">
-							<LocationOnRoundedIcon />
-							<span>Maldives</span>
-							<i />
-							<span>Indian Ocean</span>
-						</div>
+  useEffect(() => {
+    const interval = setInterval(() => handleNext(), 6000);
+    return () => clearInterval(interval);
+  }, [activeIndex, animating]);
 
-						<h1 className="ventura-hero__title">
-							Discover the world
-							<span>your way</span>
-						</h1>
+  const goTo = (index: number, dir: "next" | "prev") => {
+    if (animating) return;
+    setDirection(dir);
+    setAnimating(true);
+    setActiveIndex(index);
+    setTimeout(() => setAnimating(false), 600);
+  };
 
-						<p className="ventura-hero__description">
-							Handpicked destinations, unforgettable experiences, and journeys made for you.
-						</p>
+  const handlePrev = () => goTo((activeIndex - 1 + total) % total, "prev");
+  const handleNext = () => goTo((activeIndex + 1) % total, "next");
 
-						<div className="ventura-hero__actions">
-							<button type="button" className="ventura-hero__primary">
-								<span>Start Matching</span>
-								<AutoAwesomeRoundedIcon />
-							</button>
+  const idx0 = activeIndex;
+  const idx1 = (activeIndex + 1) % total;
+  const idx2 = (activeIndex + 2) % total;
 
-							<Link href="/account/join" className="ventura-hero__video">
-								<span className="ventura-hero__play">
-									<PersonOutlineRoundedIcon />
-								</span>
-								<span>Sign In</span>
-							</Link>
-						</div>
-					</motion.div>
+  const visibleCards = [
+    { dest: destinations[idx0], pos: "active" as const, idx: idx0 },
+    { dest: destinations[idx1], pos: "next1" as const, idx: idx1 },
+    { dest: destinations[idx2], pos: "next2" as const, idx: idx2 },
+  ];
 
-					<DestinationCard />
-				</div>
-			</div>
+  return (
+    <section className={"hero"}>
+      {/* Backgrounds */}
+      {destinations.map((dest, i) => (
+        <div
+          key={dest.id}
+          className={`heroBg ${i === activeIndex ? "heroBgActive" : ""}`}
+          style={{ backgroundImage: `url(${dest.image})` }}
+          aria-hidden="true"
+        />
+      ))}
 
-			<div className="ventura-hero__lower">
-				<SearchPanel />
-			</div>
-		</section>
-	);
+      <div className={"overlay"} aria-hidden="true" />
+
+      <div className={"inner"}>
+        {/* Navbar */}
+        <HeroNavbar />
+
+        <Stack
+          className={"content"}
+          direction={"row" as const}
+          justifyContent="space-between"
+          alignItems="flex-end"
+        >
+          {/* LEFT */}
+          <div className={"left"}>
+            <p className={`region ${animating ? "fadeOut" : "fadeIn"}`}>
+              📍 {active.region}
+            </p>
+            <h1 className={`title ${animating ? "fadeOut" : "fadeIn"}`}>
+              {active.name.split("\n").map((line, i) => (
+                <span key={i}>{line}<br /></span>
+              ))}
+            </h1>
+            <p className={`desc ${animating ? "fadeOut" : "fadeIn"}`}>
+              {active.desc}
+            </p>
+
+            {/* Action buttons */}
+            <div className={"heroActions"}>
+              <button className={"planBtn"} type="button">
+                <span>Start Planning</span>
+                <AutoAwesomeRoundedIcon />
+              </button>
+              <Link href="/signup" className={"signupBtn"}>
+                <span className={"signupIcon"}>
+                  <PersonOutlineRoundedIcon />
+                </span>
+                <span>Sign Up</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT — 3 ta card */}
+          <div className={"cardsWrapper"}>
+            <div className={`cards ${animating ? `slide-${direction}` : ""}`}>
+              {visibleCards.map(({ dest, pos, idx }) => (
+                <div
+                  key={`${idx}-${pos}`}
+                  className={`card card-${pos}`}
+                  style={{ backgroundImage: `url(${dest.image})` }}
+                  onClick={() => {
+                    if (pos === "next1") goTo(idx, "next");
+                    if (pos === "next2") goTo(idx, "next");
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={dest.name.replace("\n", " ")}
+                >
+                  <div className={"cardOverlay"} />
+                  <div className={"cardInfo"}>
+                    <p className={"cardRegion"}>{dest.region}</p>
+                    <h3 className={"cardName"}>
+                      {dest.name.split("\n").map((line, j) => (
+                        <span key={j}>{line}<br /></span>
+                      ))}
+                    </h3>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Controls */}
+            <div className={"cardControls"}>
+              <button className={"controlBtn"} onClick={handlePrev} aria-label="Previous">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button className={"controlBtn"} onClick={handleNext} aria-label="Next">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+              <span className={"cardCounter"}>{activeIndex + 1} / {total}</span>
+            </div>
+          </div>
+        </Stack>
+
+        <div className={"filterWrapper"}>
+          <HeaderFilter />
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default HeroSection;

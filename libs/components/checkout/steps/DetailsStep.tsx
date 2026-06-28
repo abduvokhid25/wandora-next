@@ -1,14 +1,18 @@
 // components/steps/DetailsStep.tsx
 import React from 'react';
-import { User, Mail, Phone, Minus, Plus, ArrowRight } from '../CheckoutIcons';
+import { User, Mail, Phone, Calendar, Minus, Plus, ArrowRight } from '../CheckoutIcons';
 import styles from '../styles/Checkout.module.scss';
 import { ContactDetails, GuestCounts } from '../../../types/checkout/checkout.types';
+import { formatDateRange, parseDateInput, todayInputValue } from '../DateUtils';
 
 interface DetailsStepProps {
   contactDetails: ContactDetails;
   onContactChange: (details: ContactDetails) => void;
   guestCounts: GuestCounts;
   onGuestCountsChange: (counts: GuestCounts) => void;
+  startDate: string; // yyyy-mm-dd, controlled by the parent (CheckoutPage)
+  onStartDateChange: (value: string) => void;
+  durationDays: number; // fixed by the tour itself, not user-editable
   onContinue: () => void;
 }
 
@@ -17,6 +21,9 @@ export default function DetailsStep({
   onContactChange,
   guestCounts,
   onGuestCountsChange,
+  startDate,
+  onStartDateChange,
+  durationDays,
   onContinue,
 }: DetailsStepProps) {
   const updateField = (field: keyof ContactDetails, value: string) => {
@@ -29,9 +36,15 @@ export default function DetailsStep({
   };
 
   const canContinue =
+    startDate.trim() !== '' &&
     contactDetails.fullName.trim() !== '' &&
     contactDetails.email.trim() !== '' &&
     contactDetails.phone.trim() !== '';
+
+  const parsedStart = parseDateInput(startDate);
+  const derivedRangeLabel = parsedStart
+    ? formatDateRange(parsedStart, durationDays)
+    : null;
 
   return (
     <div className={styles.stepCard}>
@@ -39,6 +52,29 @@ export default function DetailsStep({
       <p className={styles.stepSubtitle}>
         Tell us who&apos;s travelling and how to reach you.
       </p>
+
+      {/* Trip start date */}
+      <div className={styles.fieldGroup}>
+        <label className={styles.fieldLabel} htmlFor="startDate">
+          Start date
+        </label>
+        <div className={styles.inputWithIcon}>
+          <Calendar size={16} />
+          <input
+            id="startDate"
+            className={styles.textInput}
+            type="date"
+            min={todayInputValue()}
+            value={startDate}
+            onChange={(e) => onStartDateChange(e.target.value)}
+          />
+        </div>
+        {derivedRangeLabel && (
+          <div className={styles.fieldHint}>
+            {durationDays}-day trip: {derivedRangeLabel}
+          </div>
+        )}
+      </div>
 
       {/* Guests */}
       <div className={styles.fieldGroup}>

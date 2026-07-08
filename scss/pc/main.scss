@@ -31,6 +31,7 @@
 @import '/scss/pc/admin/admin.scss';
 @import '/scss/pc/dashboard/dashboard.scss';
 @import '/scss/pc/aiplanner/aiplanner.scss';
+@import '/scss/pc/agent/panel.scss';
 
 @import '/scss/pc/member/memberPage.scss';
 @import '/scss/pc/member/memberFollows.scss';
@@ -59,15 +60,16 @@ body::-webkit-scrollbar {
 		right: 0;
 		z-index: 1000;
 		width: 100%;
-		padding: 12px 48px 0;
+		padding: 28px 48px 12px;
 		pointer-events: none;
 
 		.navbar-main {
 			width: min(1450px, 100%);
 			margin: 0 auto;
 			padding: 0 22px 0 26px;
-			height: 82px;
+			height: 70px;
 			display: flex;
+			flex-direction: row;
 			align-items: center;
 			pointer-events: auto;
 			background: #fff;
@@ -447,7 +449,7 @@ body::-webkit-scrollbar {
 			justify-content: center;
 			gap: 22px;
 			margin: 0 auto;
-			padding: 120px 28px 0;
+			padding: 120px 28px 120px;
 		}
 
 		strong {

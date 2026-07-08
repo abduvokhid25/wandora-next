@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CheckIcon from '@mui/icons-material/Check';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import BookmarkAddedRoundedIcon from '@mui/icons-material/BookmarkAddedRounded';
 import { getDestinationImage } from '../planner.constants';
 
 interface Destination {
@@ -19,6 +21,7 @@ interface DestinationResultsProps {
   itinerary: any | null;
   itinLoading: boolean;
   onRegenerate: () => void;
+  formData?: any;
 }
 
 const categoryColors: Record<string, string> = {
@@ -41,10 +44,38 @@ const defaultWhyReasons = [
   'Best season to visit',
 ];
 
-const DestinationResults = ({ destinations, itinerary, itinLoading, onRegenerate }: DestinationResultsProps) => {
+const DestinationResults = ({ destinations, itinerary, itinLoading, onRegenerate, formData }: DestinationResultsProps) => {
+  const router = useRouter();
   const [expandedDay, setExpandedDay] = useState<number | null>(0);
+  const [saved, setSaved] = useState(false);
   const top = destinations[0];
   if (!top) return null;
+
+  const handleSaveTrip = () => {
+    const days = parseInt(formData?.days, 10) || itinerary?.days || 5;
+    const trip = {
+      id:         `trip-${Date.now()}`,
+      title:      `${days}-Day ${top.name} Itinerary`,
+      destination: top.name,
+      country:     top.country,
+      days,
+      travelers:   formData?.travelers ? `${formData.travelers} Traveler${formData.travelers === '1' ? '' : 's'}` : '2 Travelers',
+      budget:      formData?.budget || top.fromPrice || '$1,500',
+      interests:   formData?.interests || top.categories || [],
+      status:      'saved' as const,
+      createdAt:   new Date().toISOString(),
+      coverImage:  coverImg,
+      itinerary,
+    };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem('ventura_ai_trips') || '[]');
+      localStorage.setItem('ventura_ai_trips', JSON.stringify([trip, ...existing]));
+    } catch {}
+
+    setSaved(true);
+    setTimeout(() => void router.push('/dashboard/ai-trips'), 800);
+  };
 
   const coverImg = (() => {
     if (top.image) return top.image;
@@ -176,7 +207,13 @@ const DestinationResults = ({ destinations, itinerary, itinLoading, onRegenerate
 
         {/* Footer actions */}
         <div className={'rec-footer'}>
-          <button className={'save-trip-btn'}>Save Trip</button>
+          <button
+            className={`save-trip-btn${saved ? ' saved' : ''}`}
+            onClick={handleSaveTrip}
+            disabled={saved}
+          >
+            {saved ? <><BookmarkAddedRoundedIcon /> Saved!</> : 'Save Trip'}
+          </button>
           <button className={'customize-btn'}>Customize More</button>
           <button className={'book-trip-btn'}>Book This Trip →</button>
         </div>

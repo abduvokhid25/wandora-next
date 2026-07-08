@@ -5,28 +5,31 @@ import { CustomJwtPayload } from '../types/customJwtPayload';
 import { sweetMixinErrorAlert } from '../sweetAlert';
 import { LOGIN, SIGN_UP } from '../../apollo/user/mutation';
 
-export function getJwtToken(): any {
-	if (typeof window !== 'undefined') {
-		return localStorage.getItem('accessToken') ?? '';
+export function getJwtToken(): string {
+	if (typeof window === 'undefined') return '';
+	return localStorage.getItem('accessToken') || sessionStorage.getItem('accessToken') || '';
+}
+
+export function setJwtToken(token: string, rememberMe = true) {
+	if (rememberMe) {
+		localStorage.setItem('accessToken', token);
+	} else {
+		sessionStorage.setItem('accessToken', token);
 	}
 }
 
-export function setJwtToken(token: string) {
-	localStorage.setItem('accessToken', token);
-}
-
-export const logIn = async (nick: string, password: string): Promise<void> => {
+export const logIn = async (nick: string, password: string, rememberMe = false): Promise<void> => {
 	try {
 		const { jwtToken } = await requestJwtToken({ nick, password });
 
 		if (jwtToken) {
-			updateStorage({ jwtToken });
+			setJwtToken(jwtToken, rememberMe);
+			window.localStorage.setItem('login', Date.now().toString());
 			updateUserInfo(jwtToken);
 		}
 	} catch (err) {
 		console.warn('login err', err);
-		logOut();
-		throw new Error('Login Err');
+		throw err;
 	}
 };
 
@@ -52,15 +55,21 @@ const requestJwtToken = async ({
 		return { jwtToken: accessToken };
 	} catch (err: any) {
 		console.log('request token err', err.graphQLErrors);
-		switch (err.graphQLErrors[0].message) {
-			case 'Definer: login and password do not match':
-				await sweetMixinErrorAlert('Please check your password again');
+		const code = err?.graphQLErrors?.[0]?.message;
+		switch (code) {
+			case 'NO_MEMBER_NICK':
+				await sweetMixinErrorAlert('No account found with this nickname.');
 				break;
-			case 'Definer: user has been blocked!':
-				await sweetMixinErrorAlert('User has been blocked!');
+			case 'WRONG_PASSWORD':
+				await sweetMixinErrorAlert('Incorrect password. Please try again.');
 				break;
+			case 'BLOCKED_USER':
+				await sweetMixinErrorAlert('This account has been blocked. Contact support.');
+				break;
+			default:
+				await sweetMixinErrorAlert('Unable to log in. Please try again.');
 		}
-		throw new Error('token error');
+		throw new Error('Login Err');
 	}
 };
 
@@ -69,13 +78,13 @@ export const signUp = async (nick: string, password: string, phone: string, type
 		const { jwtToken } = await requestSignUpJwtToken({ nick, password, phone, type });
 
 		if (jwtToken) {
-			updateStorage({ jwtToken });
+			localStorage.setItem('accessToken', jwtToken);
+			window.localStorage.setItem('login', Date.now().toString());
 			updateUserInfo(jwtToken);
 		}
 	} catch (err) {
-		console.warn('login err', err);
-		logOut();
-		throw new Error('Login Err');
+		console.warn('signup err', err);
+		throw err;
 	}
 };
 
@@ -106,23 +115,19 @@ const requestSignUpJwtToken = async ({
 
 		return { jwtToken: accessToken };
 	} catch (err: any) {
-		console.log('request token err', err.graphQLErrors);
-		switch (err.graphQLErrors[0].message) {
-			case 'Definer: login and password do not match':
-				await sweetMixinErrorAlert('Please check your password again');
+		console.log('request signup token err', err.graphQLErrors);
+		const code = err?.graphQLErrors?.[0]?.message;
+		switch (code) {
+			case 'USED_MEMBER_NICK_OR_PHONE':
+				await sweetMixinErrorAlert('This nickname or phone number is already registered.');
 				break;
-			case 'Definer: user has been blocked!':
-				await sweetMixinErrorAlert('User has been blocked!');
-				break;
+			default:
+				await sweetMixinErrorAlert('Unable to create account. Please try again.');
 		}
-		throw new Error('token error');
+		throw new Error('Login Err');
 	}
 };
 
-export const updateStorage = ({ jwtToken }: { jwtToken: any }) => {
-	setJwtToken(jwtToken);
-	window.localStorage.setItem('login', Date.now().toString());
-};
 
 export const updateUserInfo = (jwtToken: any) => {
 	if (!jwtToken) return false;
@@ -161,6 +166,7 @@ export const logOut = () => {
 
 const deleteStorage = () => {
 	localStorage.removeItem('accessToken');
+	sessionStorage.removeItem('accessToken');
 	window.localStorage.setItem('logout', Date.now().toString());
 };
 

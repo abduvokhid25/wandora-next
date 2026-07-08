@@ -5,6 +5,7 @@ import { Button, IconButton, Menu, MenuItem } from '@mui/material';
 import { motion } from 'framer-motion';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import AdminPanelSettingsRoundedIcon from '@mui/icons-material/AdminPanelSettingsRounded';
 import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
@@ -14,8 +15,9 @@ import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import { useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
-import { logOut } from '../../auth';
+import { getJwtToken, logOut, updateUserInfo } from '../../auth';
 import { REACT_APP_API_URL } from '../../config';
+import { MemberType } from '../../enums/member.enum';
 
 interface HeroNavItem {
 	label: string;
@@ -50,6 +52,8 @@ const HeroNavbar = () => {
 		const savedLocale = localStorage.getItem('locale') || 'en';
 		localStorage.setItem('locale', savedLocale);
 		setLang(savedLocale);
+		const jwt = getJwtToken();
+		if (jwt) updateUserInfo(jwt);
 	}, []);
 
 	const selectedLanguage = languages.find((item) => item.id === lang) || languages[0];
@@ -180,10 +184,22 @@ const HeroNavbar = () => {
 				onClose={() => setProfileAnchor(null)}
 				className="hero-navbar-menu"
 			>
-				<MenuItem onClick={goToDashboard}>
-					<DashboardRoundedIcon fontSize="small" />
-					Dashboard
-				</MenuItem>
+				{user?.memberType === MemberType.ADMIN ? (
+					<MenuItem onClick={() => { setProfileAnchor(null); void router.push('/_admin/users'); }}>
+						<AdminPanelSettingsRoundedIcon fontSize="small" />
+						Admin Panel
+					</MenuItem>
+				) : user?.memberType === MemberType.GUIDE ? (
+					<MenuItem onClick={() => { setProfileAnchor(null); void router.push('/agent'); }}>
+						<DashboardRoundedIcon fontSize="small" />
+						Guide Panel
+					</MenuItem>
+				) : (
+					<MenuItem onClick={goToDashboard}>
+						<DashboardRoundedIcon fontSize="small" />
+						Dashboard
+					</MenuItem>
+				)}
 				<MenuItem onClick={() => logOut()}>
 					<LogoutRoundedIcon fontSize="small" />
 					Logout

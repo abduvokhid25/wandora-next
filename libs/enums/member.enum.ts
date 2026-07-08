@@ -1,6 +1,6 @@
 export enum MemberType {
 	USER = 'USER',
-	AGENT = 'AGENT',
+	GUIDE = 'GUIDE',
 	ADMIN = 'ADMIN',
 }
 

@@ -3,7 +3,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Bookings, Dashboard, Heart, Notifications, Profile, Reviews, Sparkles } from './DashboardIcons';
+import { logOut } from '../../auth';
+import { Bookings, Dashboard, Heart, LogoutIcon, Notifications, Profile, Reviews, Sparkles } from './DashboardIcons';
 import { DashboardUser, SidebarNavItem } from '../../types/dashboard/dashboard';
 
 const ICON_MAP: Record<SidebarNavItem['icon'], React.ElementType> = {
@@ -20,9 +21,10 @@ interface SidebarProps {
   items: SidebarNavItem[];
   activeItemId: string;
   user: DashboardUser;
+  unreadCount?: number;
 }
 
-export default function Sidebar({ items, activeItemId, user }: SidebarProps) {
+export default function Sidebar({ items, activeItemId, user, unreadCount }: SidebarProps) {
   return (
     <aside className="sidebar">
       <div className="sidebarLogo">VENTURA</div>
@@ -39,26 +41,32 @@ export default function Sidebar({ items, activeItemId, user }: SidebarProps) {
             >
               <Icon size={18} />
               {item.label}
-              {item.badgeCount && item.badgeCount > 0 && (
+              {item.id === 'notifications' && unreadCount && unreadCount > 0 ? (
+                <span className="sidebarBadge">{unreadCount}</span>
+              ) : item.badgeCount && item.badgeCount > 0 ? (
                 <span className="sidebarBadge">{item.badgeCount}</span>
-              )}
+              ) : null}
             </Link>
           );
         })}
       </nav>
 
-      <div className="sidebarFooter">
-        <div className="sidebarUserRow">
-          {user.avatarUrl ? (
-            <img src={user.avatarUrl} alt={user.fullName} className="sidebarUserAvatar" />
-          ) : (
-            <div className="sidebarUserAvatar" />
-          )}
-          <div>
-            <div className="sidebarUserName">{user.fullName}</div>
-            <div className="sidebarUserMeta">Member since {user.memberSince}</div>
-          </div>
-        </div>
+      <div className="sidebarDivider" />
+
+      <nav className="sidebarNav sidebarAccountNav">
+        <Link href="/mypage?category=myProfile" className="sidebarLink">
+          <Profile size={18} /> Profile
+        </Link>
+        <button className="sidebarLink sidebarLogoutBtn" onClick={() => logOut()}>
+          <LogoutIcon size={18} /> Logout
+        </button>
+      </nav>
+
+      <div className="sidebarAiCard">
+        <p className="sidebarAiCard__text">Plan your next adventure with AI</p>
+        <Link href="/planner" className="sidebarAiCard__btn">
+          Start AI Planner ✦
+        </Link>
       </div>
     </aside>
   );

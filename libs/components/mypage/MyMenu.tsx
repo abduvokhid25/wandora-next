@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
 import { REACT_APP_API_URL } from '../../config';
+import { MemberType } from '../../enums/member.enum';
 import { logOut } from '../../auth';
 import { sweetConfirmAlert } from '../../sweetAlert';
 import {
@@ -68,18 +69,34 @@ const MyMenu = () => {
 							DASHBOARD
 						</Typography>
 						<List className={'sub-section'}>
-							<ListItem className={router.pathname === '/dashboard' ? 'focus' : ''}>
-								<Link href="/dashboard">
-									<div className={'flex-box'}>
-										<span className={'com-icon'}>
-											<Dashboard size={16} />
-										</span>
-										<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
-											Dashboard
-										</Typography>
-									</div>
-								</Link>
-							</ListItem>
+							{user.memberType === MemberType.GUIDE && (
+								<ListItem className={router.pathname.startsWith('/agent') ? 'focus' : ''}>
+									<Link href="/agent">
+										<div className={'flex-box'}>
+											<span className={'com-icon'}>
+												<Dashboard size={16} />
+											</span>
+											<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+												Guide Panel
+											</Typography>
+										</div>
+									</Link>
+								</ListItem>
+							)}
+							{user.memberType !== MemberType.GUIDE && (
+								<ListItem className={router.pathname === '/dashboard' ? 'focus' : ''}>
+									<Link href="/dashboard">
+										<div className={'flex-box'}>
+											<span className={'com-icon'}>
+												<Dashboard size={16} />
+											</span>
+											<Typography className={'sub-title'} variant={'subtitle1'} component={'p'}>
+												Dashboard
+											</Typography>
+										</div>
+									</Link>
+								</ListItem>
+							)}
 							<ListItem className={router.pathname === '/dashboard/bookings' ? 'focus' : ''}>
 								<Link href="/dashboard/bookings">
 									<div className={'flex-box'}>
@@ -149,7 +166,7 @@ const MyMenu = () => {
 							MANAGE LISTINGS
 						</Typography>
 						<List className={'sub-section'}>
-							{user.memberType === 'AGENT' && (
+							{user.memberType === MemberType.GUIDE && (
 								<>
 									<ListItem className={pathname === 'addTour' ? 'focus' : ''}>
 										<Link

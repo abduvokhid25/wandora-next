@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
+import { MemberType } from '../enums/member.enum';
 import { Stack, Box, Button, MenuItem, Menu } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 import { MenuProps } from '@mui/material/Menu';
@@ -10,6 +11,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
 import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
+import AdminPanelSettingsRoundedIcon from '@mui/icons-material/AdminPanelSettingsRounded';
 import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
 import { Logout } from '@mui/icons-material';
 import useDeviceDetect from '../hooks/useDeviceDetect';
@@ -74,7 +76,13 @@ const Top = () => {
 	);
 	const openDashboard = async () => {
 		setLogoutAnchor(null);
-		await router.push('/dashboard');
+		if (user?.memberType === MemberType.ADMIN) {
+			await router.push('/_admin/users');
+		} else if (user?.memberType === MemberType.GUIDE) {
+			await router.push('/agent');
+		} else {
+			await router.push('/dashboard');
+		}
 	};
 
 	const changeNavbarColor = () => {
@@ -204,12 +212,18 @@ const Top = () => {
 									onClose={() => setLogoutAnchor(null)}
 									sx={{ mt: '5px' }}
 								>
-									<MenuItem onClick={openDashboard}>
-										<DashboardRoundedIcon fontSize="small" style={{ color: '#b59661', marginRight: '10px' }} />
-										Dashboard
+									<MenuItem onClick={openDashboard} sx={{ color: '#0b1b33', fontWeight: 600, fontSize: '14px', gap: '10px', minWidth: '150px' }}>
+										{user?.memberType === MemberType.ADMIN
+											? <AdminPanelSettingsRoundedIcon fontSize="small" style={{ color: '#b59661' }} />
+											: <DashboardRoundedIcon fontSize="small" style={{ color: '#b59661' }} />}
+										{user?.memberType === MemberType.ADMIN
+											? 'Admin Panel'
+											: user?.memberType === MemberType.GUIDE
+											? 'Guide Panel'
+											: 'Dashboard'}
 									</MenuItem>
-									<MenuItem onClick={() => logOut()}>
-										<Logout fontSize="small" style={{ color: 'blue', marginRight: '10px' }} />
+									<MenuItem onClick={() => logOut()} sx={{ color: '#0b1b33', fontWeight: 600, fontSize: '14px', gap: '10px', minWidth: '150px' }}>
+										<Logout fontSize="small" />
 										Logout
 									</MenuItem>
 								</Menu>

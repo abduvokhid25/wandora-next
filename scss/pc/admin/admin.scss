@@ -58,7 +58,7 @@
   #bunker {
     width: calc(100% - 280px);
     margin-left: auto;
-    padding: 116px 24px;
+    padding: 64px 0 0;
     align-items: center;
     .flex-space {
       display: flex;
@@ -491,6 +491,290 @@
   }
 }
 
+// ── Admin Sidebar Navigation ─────────────────────────────────────────────────
+.adSidebar {
+  padding: 8px 12px;
+
+  .adNavList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    a { text-decoration: none; }
+
+    .adNavItem {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: #e2e8f0;
+      }
+
+      .adNavLabel {
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1;
+      }
+    }
+
+    .adNavItemActive {
+      background: rgba(181, 150, 97, 0.15);
+      color: #b59661;
+
+      .adNavLabel { font-weight: 600; }
+    }
+  }
+}
+
+// ── Admin Dashboard ───────────────────────────────────────────────────────────
+.adDashboard {
+  padding: 28px 28px 40px;
+  background: #f8fafc;
+  min-height: 100vh;
+
+  .adHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .adPageTitle {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .adPageSub {
+    font-size: 13px !important;
+    color: #64748b;
+    margin-top: 4px !important;
+  }
+
+  .adDateBadge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    font-size: 13px;
+    color: #475569;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  // Stats row
+  .adStatsRow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .adStatCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 16px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .adStatIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    svg { font-size: 22px; }
+  }
+
+  .adStatInfo { flex: 1; min-width: 0; }
+
+  .adStatLabel {
+    font-size: 11px !important;
+    color: #94a3b8;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px !important;
+  }
+
+  .adStatValue {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+
+  .adStatChange {
+    display: flex;
+    align-items: center;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #16a34a;
+
+    .adStatChangeSub {
+      font-weight: 400;
+      color: #94a3b8;
+      margin-left: 2px;
+    }
+  }
+
+  // Generic card
+  .adCard {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    height: 100%;
+  }
+
+  .adCardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .adCardTitle {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1e293b;
+  }
+
+  .adCardBadge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .adViewAll {
+    font-size: 12px !important;
+    color: #4f46e5;
+    cursor: pointer;
+    font-weight: 500 !important;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  // Donut chart
+  .adDonutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .adDonutLegend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .adLegendRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .adLegendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  // Recent bookings
+  .adRecentList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .adRecentItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .adRecentName {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .adRecentSub {
+    font-size: 10px !important;
+    color: #94a3b8;
+    margin-top: 1px !important;
+  }
+
+  .adRecentPrice {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #1e293b;
+    margin-bottom: 3px !important;
+  }
+
+  // Reviews
+  .adReviewItem {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+
+    &:last-child { border-bottom: 0; padding-bottom: 0; }
+  }
+
+  // Platform stat
+  .adPlatformStat {
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #f1f5f9;
+  }
+
+  // Progress bar
+  .adProgressBar {
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .adProgressFill {
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #818cf8);
+    border-radius: 3px;
+  }
+}
+
+// ── Legacy ────────────────────────────────────────────────────────────────────
 .right-dashboard-settings {
   position: relative;
   padding: 0 10px;

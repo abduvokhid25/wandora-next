@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Stack } from "@mui/material";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
+import { useReactiveVar } from "@apollo/client";
+import { userVar } from "../../../apollo/store";
 import HeroNavbar from "./HeroNavbar";
 import HeaderFilter from "./HeaderFilter";
 
@@ -57,6 +59,7 @@ const HeroSection = () => {
   const [animating, setAnimating] = useState(false);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const active = destinations[activeIndex];
+  const user = useReactiveVar(userVar);
 
   useEffect(() => {
     const interval = setInterval(() => handleNext(), 6000);
@@ -128,12 +131,14 @@ const HeroSection = () => {
                 <span>Start Planning</span>
                 <AutoAwesomeRoundedIcon />
               </button>
-              <Link href="/signup" className={"signupBtn"}>
-                <span className={"signupIcon"}>
-                  <PersonOutlineRoundedIcon />
-                </span>
-                <span>Sign Up</span>
-              </Link>
+              {!user?._id && (
+                <Link href="/signup" className={"signupBtn"}>
+                  <span className={"signupIcon"}>
+                    <PersonOutlineRoundedIcon />
+                  </span>
+                  <span>Sign Up</span>
+                </Link>
+              )}
             </div>
           </div>
 

@@ -541,7 +541,84 @@ export const GET_MEMBER_FOLLOWINGS = gql`
 	}
 `;
 
-// apollo/user/query.ts ga qo'sh
+/**************************
+ *       ITINERARY        *
+ *************************/
+
+export const GET_MY_ITINERARIES = gql`
+  query GetMyItineraries($input: ItinerariesInquiry!) {
+    getMyItineraries(input: $input) {
+      list {
+        _id
+        destination
+        days
+        budget
+        people
+        interests
+        itineraryStatus
+        createdAt
+        generatedPlan
+      }
+      metaCounter
+    }
+  }
+`;
+
+/**************************
+ *      MY REVIEWS        *
+ *************************/
+
+export const GET_MY_REVIEWS = gql`
+  query GetMyReviews($input: ReviewsInquiry!) {
+    getMyReviews(input: $input) {
+      list {
+        _id
+        reviewContent
+        reviewRating
+        reviewGroup
+        reviewStatus
+        reviewLikes
+        tourId
+        createdAt
+        tourData {
+          tourTitle
+          tourImages
+        }
+      }
+      metaCounter
+    }
+  }
+`;
+
+/**************************
+ *     NOTIFICATIONS      *
+ *************************/
+
+export const GET_MY_NOTIFICATIONS = gql`
+  query GetNotifications($input: NotificationsInquiry!) {
+    getNotifications(input: $input) {
+      list {
+        _id
+        notificationType
+        notificationStatus
+        notificationGroup
+        notificationTitle
+        notificationDesc
+        authorId
+        receiverId
+        createdAt
+      }
+      metaCounter
+    }
+  }
+`;
+
+export const GET_UNREAD_NOTIFICATIONS_COUNT = gql`
+  query GetUnreadNotificationsCount {
+    getUnreadNotificationsCount
+  }
+`;
+
 export const GET_RECOMMENDED_DESTINATIONS = gql`
   query GetRecommendedDestinations($input: ItineraryInput!) {
     getRecommendedDestinations(input: $input) {

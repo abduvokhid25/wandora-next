@@ -4,7 +4,7 @@ import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { Button, Stack, Typography } from '@mui/material';
 import axios from 'axios';
 import { Messages, REACT_APP_API_URL } from '../../config';
-import { getJwtToken, updateStorage, updateUserInfo } from '../../auth';
+import { getJwtToken, setJwtToken, updateUserInfo } from '../../auth';
 import { useMutation, useReactiveVar } from '@apollo/client';
 import { userVar } from '../../../apollo/store';
 import { MemberUpdate } from '../../types/member/member.update';
@@ -90,7 +90,7 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 
 			// @ts-ignore
 			const jwtToken = result.data.updateMember?.accessToken;
-			await updateStorage({ jwtToken });
+			setJwtToken(jwtToken);
 			updateUserInfo(result.data.updateMember?.accessToken);
 			await sweetMixinSuccessAlert('information updated successfully.');
 		} catch (err: any) {

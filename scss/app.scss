@@ -61,7 +61,7 @@ hr {
 	display: flex;
 	align-items: center;
 	width: min(1450px, 100%);
-	min-height: 82px;
+	min-height: 70px;
 	margin: 0 auto;
 	padding: 0 22px 0 26px;
 	border: 1px solid rgba(232, 224, 211, 0.72);
@@ -697,9 +697,9 @@ body #mobile-wrap .search-panel__button {
 	}
 
 	.hero-navbar {
-		min-height: 76px;
+		min-height: 64px;
 		padding: 0 18px 0 22px;
-		border-radius: 28px;
+		border-radius: 26px;
 	}
 
 	body #pc-wrap .ventura-hero__visual,

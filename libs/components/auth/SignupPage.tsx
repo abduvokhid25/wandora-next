@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { signUp } from '../../auth';
-import { sweetMixinErrorAlert } from '../../sweetAlert';
 
 import SignupForm from './SignupForm';
 import { AuthFormErrors, AuthImagePanelContent, SignupFormValues } from '../../types/auth/auth';
@@ -56,6 +55,16 @@ const SignupPage = () => {
 			return;
 		}
 
+		if (data.nick.length < 3 || data.nick.length > 12) {
+			setErrors({ nick: 'Nickname must be 3–12 characters.' });
+			return;
+		}
+
+		if (data.password.length < 5 || data.password.length > 12) {
+			setErrors({ password: 'Password must be 5–12 characters.' });
+			return;
+		}
+
 		if (data.password !== data.confirmPassword) {
 			setErrors({ confirmPassword: 'Passwords do not match.' });
 			return;
@@ -66,11 +75,11 @@ const SignupPage = () => {
 
 		try {
 			await signUp(data.nick, data.password, fullPhone, data.type);
-			await router.push(`${router.query.referrer ?? '/'}`);
+			const referrer = router.query.referrer as string | undefined;
+			const safePath = referrer && referrer.startsWith('/') && !referrer.startsWith('//') ? referrer : '/';
+			await router.push(safePath);
 		} catch (error: any) {
-			const generalMessage = error?.message === 'Login Err' ? 'Unable to create the account. Please try different credentials.' : error?.message || 'Unable to create the account.';
-			setErrors({ general: generalMessage });
-			await sweetMixinErrorAlert(generalMessage);
+			setErrors({ general: error?.message || 'Unable to create the account.' });
 		} finally {
 			setIsSubmitting(false);
 		}

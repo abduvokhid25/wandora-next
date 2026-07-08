@@ -8,6 +8,7 @@ import { Tour } from '../../types/tour/tour';
 import { AgentToursInquiry } from '../../types/tour/tour.input';
 import { T } from '../../types/common';
 import { TourStatus } from '../../enums/tour.enum';
+import { MemberType } from '../../enums/member.enum';
 import { userVar } from '../../../apollo/store';
 import { useRouter } from 'next/router';
 import { sweetConfirmAlert, sweetErrorHandling } from '../../sweetAlert';
@@ -36,7 +37,7 @@ const {
   variables: { input: searchFilter },
   notifyOnNetworkStatusChange: true,
   onCompleted: (data: T) => {
-    setGuideTours(data?.getGuideTours?.list);
+    setGuideTours(data?.getGuideTours?.list ?? []);
     setTotal(data?.getGuideTours?.metaCounter[0]?.total ?? 0);
   },
 });
@@ -87,7 +88,7 @@ const {
   }
 };
 
-if (user?.memberType !== 'AGENT') {
+if (user?.memberType !== MemberType.GUIDE) {
   router.back();
 }
 

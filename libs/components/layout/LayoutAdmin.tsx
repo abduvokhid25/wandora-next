@@ -134,41 +134,51 @@ const withAdminLayout = (Component: ComponentType) => {
 							'& .MuiDrawer-paper': {
 								width: drawerWidth,
 								boxSizing: 'border-box',
+								background: '#0d1b2e',
+								borderRight: 'none',
+								display: 'flex',
+								flexDirection: 'column',
 							},
 						}}
 						variant="permanent"
 						anchor="left"
 						className="aside"
 					>
-						<Toolbar sx={{ flexDirection: 'column', alignItems: 'flexStart' }}>
-							<Stack className={'logo-box'}>
-								<img src={'/img/logo/logoText.svg'} alt={'logo'} />
-							</Stack>
+						{/* Logo */}
+						<Box sx={{ px: 3, pt: 3, pb: 2 }}>
+							<Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+								<Box sx={{ width: 36, height: 36, background: '#b59661', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+									<Typography sx={{ fontSize: 18, color: '#fff' }}>✦</Typography>
+								</Box>
+								<Box>
+									<Typography sx={{ fontSize: 15, fontWeight: 800, color: '#fff', lineHeight: 1.1, letterSpacing: 1 }}>VENTURA</Typography>
+									<Typography sx={{ fontSize: 9, fontWeight: 600, color: '#b59661', letterSpacing: 2, textTransform: 'uppercase' }}>Admin Panel</Typography>
+								</Box>
+							</Box>
+						</Box>
 
-							<Stack
-								className="user"
-								direction={'row'}
-								alignItems={'center'}
-								sx={{
-									bgcolor: openMenu ? 'rgba(255, 255, 255, 0.04)' : 'none',
-									borderRadius: '8px',
-									px: '24px',
-									py: '11px',
-								}}
-							>
+						<Divider sx={{ borderColor: 'rgba(255,255,255,0.07)', mx: 2 }} />
+
+						{/* Nav */}
+						<Box sx={{ flex: 1, overflow: 'auto', py: 1 }}>
+							<MenuList />
+						</Box>
+
+						<Divider sx={{ borderColor: 'rgba(255,255,255,0.07)', mx: 2 }} />
+
+						{/* Bottom admin info */}
+						<Box sx={{ px: 2.5, py: 2 }}>
+							<Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5, borderRadius: '10px', background: 'rgba(255,255,255,0.05)' }}>
 								<Avatar
 									src={user?.memberImage ? `${REACT_APP_API_URL}/${user?.memberImage}` : '/img/profile/defaultUser.svg'}
+									sx={{ width: 34, height: 34 }}
 								/>
-								<Typography variant={'body2'} p={1} ml={1}>
-									{user?.memberNick} <br />
-									{user?.memberPhone}
-								</Typography>
-							</Stack>
-						</Toolbar>
-
-						<Divider />
-
-						<MenuList />
+								<Box sx={{ flex: 1, minWidth: 0 }}>
+									<Typography sx={{ fontSize: 13, fontWeight: 600, color: '#fff', lineHeight: 1.2 }}>{user?.memberNick}</Typography>
+									<Typography sx={{ fontSize: 11, color: '#64748b' }}>Super Admin</Typography>
+								</Box>
+							</Box>
+						</Box>
 					</Drawer>
 
 					<Box component={'div'} id="bunker" sx={{ flexGrow: 1 }}>

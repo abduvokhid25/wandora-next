@@ -93,6 +93,7 @@ const FindDestination = () => {
           itinerary={itinerary}
           itinLoading={itinLoading}
           onRegenerate={handleRegenerate}
+          formData={formRef.current}
         />
       ) : destLoading ? (
         <div className={'rec-loading-panel'}>

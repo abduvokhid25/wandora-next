@@ -148,6 +148,62 @@ export const GET_ALL_BOARD_ARTICLES_BY_ADMIN = gql`
 `;
 
 /**************************
+ *        BOOKING         *
+ *************************/
+
+export const GET_ALL_BOOKINGS_BY_ADMIN = gql`
+	query GetAllBookings {
+		getAllBookings {
+			_id
+			bookingStatus
+			paymentStatus
+			totalAmount
+			guestCount
+			travelDate
+			createdAt
+			tourData {
+				tourTitle
+				tourImages
+				tourDestination
+			}
+			memberData {
+				memberNick
+				memberFullName
+				memberImage
+			}
+		}
+	}
+`;
+
+/**************************
+ *         REVIEW         *
+ *************************/
+
+export const GET_ALL_REVIEWS_BY_ADMIN = gql`
+	query GetAllReviewsByAdmin($input: ReviewsInquiry!) {
+		getAllReviewsByAdmin(input: $input) {
+			list {
+				_id
+				reviewContent
+				reviewRating
+				reviewStatus
+				createdAt
+				memberData {
+					memberNick
+					memberFullName
+					memberImage
+				}
+				tourData {
+					tourTitle
+					tourDestination
+				}
+			}
+			metaCounter
+		}
+	}
+`;
+
+/**************************
  *         COMMENT        *
  *************************/
 

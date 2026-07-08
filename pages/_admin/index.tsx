@@ -1,16 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import type { NextPage } from 'next';
 import withAdminLayout from '../../libs/components/layout/LayoutAdmin';
-import { useRouter } from 'next/router';
+import AdminDashboardPage from '../../libs/components/admin/dashboard/AdminDashboardPage';
 
-const AdminHome: NextPage = (props: any) => {
-	const router = useRouter();
-
-	/** LIFECYCLES **/
-	useEffect(() => {
-		router.push('/_admin/users');
-	}, []);
-	return <></>;
-};
+const AdminHome: NextPage = (props: any) => <AdminDashboardPage />;
 
 export default withAdminLayout(AdminHome);

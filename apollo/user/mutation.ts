@@ -50,6 +50,7 @@ export const LOGIN = gql`
 			memberBlocks
 			memberTours
 			memberRank
+			memberArticles
 			memberPoints
 			memberLikes
 			memberViews
@@ -343,6 +344,66 @@ export const CREATE_ITINERARY = gql`
       generatedPlan
       itineraryStatus
       createdAt
+    }
+  }
+`;
+
+/**************************
+ *     NOTIFICATIONS      *
+ *************************/
+
+export const MARK_NOTIFICATION_READ = gql`
+  mutation MarkNotificationRead($input: MarkNotificationInput!) {
+    markNotificationRead(input: $input) {
+      _id
+      notificationStatus
+    }
+  }
+`;
+
+export const MARK_ALL_NOTIFICATIONS_READ = gql`
+  mutation MarkAllNotificationsRead {
+    markAllNotificationsRead
+  }
+`;
+
+/**************************
+ *        REVIEW          *
+ *************************/
+
+export const UPDATE_REVIEW = gql`
+  mutation UpdateReview($input: ReviewUpdateInput!) {
+    updateReview(input: $input) {
+      _id
+      reviewContent
+      reviewRating
+      reviewStatus
+      updatedAt
+    }
+  }
+`;
+
+export const LIKE_TARGET_REVIEW = gql`
+  mutation LikeTargetReview($reviewId: String!) {
+    likeTargetReview(reviewId: $reviewId) {
+      _id
+      reviewLikes
+    }
+  }
+`;
+
+export const DELETE_REVIEW = gql`
+  mutation DeleteReview($reviewId: String!) {
+    deleteReview(reviewId: $reviewId) {
+      _id
+    }
+  }
+`;
+
+export const DELETE_NOTIFICATION = gql`
+  mutation DeleteNotification($input: MarkNotificationInput!) {
+    deleteNotification(input: $input) {
+      _id
     }
   }
 `;

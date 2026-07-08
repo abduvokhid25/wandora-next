@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import { Button, Stack, Typography } from '@mui/material';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { TourDestination, TourType } from '../../enums/tour.enum';
+import { MemberType } from '../../enums/member.enum';
 import { REACT_APP_API_URL, tourDuration } from '../../config';
 import { TourInput } from '../../types/tour/tour.input';
 import axios from 'axios';
@@ -178,7 +179,7 @@ const AddTour = ({ initialValues, ...props }: any) => {
 			sweetErrorHandling(err).then();
 		}
 	}, [insertTourData]);
-	if (user?.memberType !== 'AGENT' && user?.memberType !== 'GUIDE') {
+	if (user?.memberType !== MemberType.GUIDE) {
 		router.back();
 	}
 

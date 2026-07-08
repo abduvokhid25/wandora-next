@@ -145,7 +145,7 @@ const SignupForm = ({ onSubmit, isSubmitting = false, errors = {} }: SignupFormP
 						id="signup-password"
 						className={`auth-text-input${errors.password ? ' has-error' : ''}`}
 						type={showPassword ? 'text' : 'password'}
-						placeholder="At least 8 characters"
+						placeholder="5–12 characters"
 						value={formData.password}
 						onChange={(event) => updateField('password', event.target.value)}
 						autoComplete="new-password"
@@ -200,7 +200,7 @@ const SignupForm = ({ onSubmit, isSubmitting = false, errors = {} }: SignupFormP
 					onChange={(event) => updateField('type', event.target.value as MemberType)}
 				>
 					<option value={MemberType.USER}>Traveler</option>
-					<option value={MemberType.AGENT}>Guide</option>
+					<option value={MemberType.GUIDE}>Guide</option>
 				</select>
 				{errors.type && <div className="auth-field-error">{errors.type}</div>}
 			</div>

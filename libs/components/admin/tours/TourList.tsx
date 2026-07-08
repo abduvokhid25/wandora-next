@@ -1,237 +1,187 @@
 import React from 'react';
 import Link from 'next/link';
-import {
-	TableCell,
-	TableHead,
-	TableBody,
-	TableRow,
-	Table,
-	TableContainer,
-	Button,
-	Menu,
-	Fade,
-	MenuItem,
-} from '@mui/material';
-import Avatar from '@mui/material/Avatar';
-import { Stack } from '@mui/material';
+import { Box, Avatar, Chip, IconButton, Table, TableBody, TableCell, TableHead, TableRow, TableContainer, Menu, MenuItem, Typography } from '@mui/material';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import { Tour } from '../../../types/tour/tour';
 import { REACT_APP_API_URL } from '../../../config';
-import DeleteIcon from '@mui/icons-material/Delete';
-import Typography from '@mui/material/Typography';
 import { TourStatus } from '../../../enums/tour.enum';
 
-interface Data {
-	id: string;
-	title: string;
-	price: string;
-	agent: string;
-	location: string;
-	type: string;
-	status: string;
-}
+const STATUS_STYLE: Record<string, { label: string; bg: string; color: string }> = {
+	[TourStatus.ACTIVE]:  { label: 'Published', bg: '#dcfce7', color: '#16a34a' },
+	[TourStatus.PAUSED]:  { label: 'Draft',     bg: '#f1f5f9', color: '#64748b' },
+	[TourStatus.DELETE]:  { label: 'Inactive',  bg: '#fee2e2', color: '#dc2626' },
+};
 
-type Order = 'asc' | 'desc';
-
-interface HeadCell {
-	disablePadding: boolean;
-	id: keyof Data;
-	label: string;
-	numeric: boolean;
-}
-
-const headCells: readonly HeadCell[] = [
-	{
-		id: 'id',
-		numeric: true,
-		disablePadding: false,
-		label: 'MB ID',
-	},
-	{
-		id: 'title',
-		numeric: true,
-		disablePadding: false,
-		label: 'TITLE',
-	},
-	{
-		id: 'price',
-		numeric: false,
-		disablePadding: false,
-		label: 'PRICE',
-	},
-	{
-		id: 'agent',
-		numeric: false,
-		disablePadding: false,
-		label: 'AGENT',
-	},
-	{
-		id: 'location',
-		numeric: false,
-		disablePadding: false,
-		label: 'LOCATION',
-	},
-	{
-		id: 'type',
-		numeric: false,
-		disablePadding: false,
-		label: 'TYPE',
-	},
-	{
-		id: 'status',
-		numeric: false,
-		disablePadding: false,
-		label: 'STATUS',
-	},
-];
-
-interface EnhancedTableProps {
-	numSelected: number;
-	onRequestSort: (event: React.MouseEvent<unknown>, tour: keyof Data) => void;
-	onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
-	order: Order;
-	orderBy: string;
-	rowCount: number;
-}
-
-function EnhancedTableHead(props: EnhancedTableProps) {
-	const { onSelectAllClick } = props;
-
-	return (
-		<TableHead>
-			<TableRow>
-				{headCells.map((headCell) => (
-					<TableCell
-						key={headCell.id}
-						align={headCell.numeric ? 'left' : 'center'}
-						padding={headCell.disablePadding ? 'none' : 'normal'}
-					>
-						{headCell.label}
-					</TableCell>
-				))}
-			</TableRow>
-		</TableHead>
-	);
-}
-
-interface TourPanelListType {
+interface TourPanelListProps {
 	tours?: Tour[];
 	anchorEl: any;
-	menuIconClickHandler: any;
-	menuIconCloseHandler: any;
-	updateTourHandler?: any;
-	removeTourHandler?: any;
+	menuIconClickHandler: (e: any, index: number) => void;
+	menuIconCloseHandler: () => void;
+	updateTourHandler?: (data: any) => void;
+	removeTourHandler?: (id: string) => void;
 }
 
-export const TourPanelList = (props: TourPanelListType) => {
-	const {
-		tours,
-		anchorEl,
-		menuIconClickHandler,
-		menuIconCloseHandler,
-		updateTourHandler,
-		removeTourHandler,
-	} = props;
-	const tourList = tours ?? [];
-
+export const TourPanelList = ({ tours = [], anchorEl, menuIconClickHandler, menuIconCloseHandler, updateTourHandler, removeTourHandler }: TourPanelListProps) => {
 	return (
-		<Stack>
-			<TableContainer>
-				<Table sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size={'medium'}>
-					{/*@ts-ignore*/}
-					<EnhancedTableHead />
-					<TableBody>
-						{tourList.length === 0 && (
-							<TableRow>
-								<TableCell align="center" colSpan={8}>
-									<span className={'no-data'}>data not found!</span>
+		<TableContainer>
+			<Table>
+				<TableHead>
+					<TableRow sx={{ '& th': { fontSize: 12, fontWeight: 600, color: '#94a3b8', borderBottom: '1px solid #f1f5f9', py: 1.5, whiteSpace: 'nowrap' } }}>
+						<TableCell>Tour</TableCell>
+						<TableCell>Destination</TableCell>
+						<TableCell>Price</TableCell>
+						<TableCell>Duration</TableCell>
+						<TableCell>Bookings</TableCell>
+						<TableCell>Rating</TableCell>
+						<TableCell>Status</TableCell>
+						<TableCell align="right">Actions</TableCell>
+					</TableRow>
+				</TableHead>
+				<TableBody>
+					{tours.length === 0 && (
+						<TableRow>
+							<TableCell colSpan={8} align="center" sx={{ py: 6, color: '#94a3b8', fontSize: 14 }}>
+								No tours found
+							</TableCell>
+						</TableRow>
+					)}
+
+					{tours.map((tour: Tour, index: number) => {
+						const tourImage = tour?.tourImages?.[0] ? `${REACT_APP_API_URL}/${tour.tourImages[0]}` : '/img/banner/header1.svg';
+						const statusStyle = STATUS_STYLE[tour.tourStatus] ?? STATUS_STYLE[TourStatus.PAUSED];
+
+						return (
+							<TableRow
+								key={tour._id}
+								hover
+								sx={{ '& td': { borderBottom: '1px solid #f8fafc', py: 1.5 }, '&:last-child td': { borderBottom: 0 } }}
+							>
+								{/* Tour name + image */}
+								<TableCell sx={{ minWidth: 220 }}>
+									<Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+										<Avatar
+											src={tourImage}
+											variant="rounded"
+											sx={{ width: 40, height: 40, borderRadius: '8px' }}
+										/>
+										<Box>
+											{tour.tourStatus === TourStatus.ACTIVE ? (
+												<Link href={`/tours/detail?id=${tour._id}`} style={{ textDecoration: 'none' }}>
+													<Typography sx={{ fontSize: 13, fontWeight: 600, color: '#1e293b', '&:hover': { color: '#4f46e5' } }}>
+														{tour.tourTitle}
+													</Typography>
+												</Link>
+											) : (
+												<Typography sx={{ fontSize: 13, fontWeight: 600, color: '#1e293b' }}>
+													{tour.tourTitle}
+												</Typography>
+											)}
+											<Typography sx={{ fontSize: 11, color: '#94a3b8', mt: 0.2 }}>
+												by {tour.memberData?.memberNick ?? '—'}
+											</Typography>
+										</Box>
+									</Box>
+								</TableCell>
+
+								{/* Destination */}
+								<TableCell sx={{ fontSize: 13, color: '#475569' }}>
+									{tour.tourDestination ?? '—'}
+								</TableCell>
+
+								{/* Price */}
+								<TableCell sx={{ fontSize: 13, fontWeight: 600, color: '#1e293b' }}>
+									${tour.tourPrice?.toLocaleString() ?? '—'}
+								</TableCell>
+
+								{/* Duration */}
+								<TableCell sx={{ fontSize: 13, color: '#475569', whiteSpace: 'nowrap' }}>
+									{tour.tourDuration ? `${tour.tourDuration} Days` : '—'}
+								</TableCell>
+
+								{/* Bookings (tourViews as proxy) */}
+								<TableCell sx={{ fontSize: 13, color: '#475569' }}>
+									{tour.tourViews ?? 0}
+								</TableCell>
+
+								{/* Rating */}
+								<TableCell>
+									<Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}>
+										<StarRoundedIcon sx={{ fontSize: 14, color: '#f59e0b' }} />
+										<Typography sx={{ fontSize: 13, color: '#475569' }}>
+											{tour.tourRating?.toFixed(1) ?? '—'}
+										</Typography>
+									</Box>
+								</TableCell>
+
+								{/* Status */}
+								<TableCell>
+									<Chip
+										label={statusStyle.label}
+										size="small"
+										sx={{
+											fontSize: 11,
+											height: 22,
+											fontWeight: 600,
+											background: statusStyle.bg,
+											color: statusStyle.color,
+											borderRadius: '6px',
+										}}
+									/>
+								</TableCell>
+
+								{/* Actions */}
+								<TableCell align="right">
+									<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0.5 }}>
+										<Link href={`/tours/detail?id=${tour._id}`}>
+											<IconButton size="small" sx={{ color: '#94a3b8', '&:hover': { color: '#4f46e5', background: '#eef2ff' } }}>
+												<EditOutlinedIcon fontSize="small" />
+											</IconButton>
+										</Link>
+
+										<IconButton
+											size="small"
+											sx={{ color: '#94a3b8', '&:hover': { color: '#dc2626', background: '#fee2e2' } }}
+											onClick={() => removeTourHandler?.(tour._id)}
+										>
+											<DeleteOutlineIcon fontSize="small" />
+										</IconButton>
+
+										<IconButton
+											size="small"
+											sx={{ color: '#94a3b8', '&:hover': { color: '#1e293b', background: '#f1f5f9' } }}
+											onClick={(e) => menuIconClickHandler(e, index)}
+										>
+											<MoreHorizIcon fontSize="small" />
+										</IconButton>
+
+										<Menu
+											anchorEl={anchorEl[index]}
+											open={Boolean(anchorEl[index])}
+											onClose={menuIconCloseHandler}
+											PaperProps={{ sx: { borderRadius: '10px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', minWidth: 140 } }}
+										>
+											{Object.values(TourStatus)
+												.filter((s) => s !== tour.tourStatus)
+												.map((status) => (
+													<MenuItem
+														key={status}
+														onClick={() => updateTourHandler?.({ _id: tour._id, tourStatus: status })}
+														sx={{ fontSize: 13 }}
+													>
+														Change to {STATUS_STYLE[status]?.label ?? status}
+													</MenuItem>
+												))}
+										</Menu>
+									</Box>
 								</TableCell>
 							</TableRow>
-						)}
-
-						{tourList.length !== 0 &&
-							tourList.map((tour: Tour, index: number) => {
-								const tourImage = `${REACT_APP_API_URL}/${tour?.tourImages[0]}`;
-
-								return (
-									<TableRow hover key={tour?._id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-										<TableCell align="left">{tour._id}</TableCell>
-										<TableCell align="left" className={'name'}>
-											{tour.tourStatus === TourStatus.ACTIVE ? (
-											 <Stack direction={'row'}>
-												<Link href={`/tours/detail?id=${tour?._id}`}>
-													<div>
-														<Avatar alt="Remy Sharp" src={tourImage} sx={{ ml: '2px', mr: '10px' }} />
-													</div>
-												</Link>
-												<Link href={`/tours/detail?id=${tour?._id}`}>
-													<div>{tour.tourTitle}</div>
-												</Link>
-											</Stack> ):
-											(<Stack direction={'row'}>
-													<div>
-														<Avatar alt="Remy Sharp" src={tourImage} sx={{ ml: '2px', mr: '10px' }} />
-													</div>
-													<div style={{ marginTop:" 10px"}}>{tour.tourTitle}</div>
-											</Stack>) }
-										</TableCell>
-										<TableCell align="center">{tour.tourPrice}</TableCell>
-										<TableCell align="center">{tour.memberData?.memberNick}</TableCell>
-										<TableCell align="center">{tour.tourDestination}</TableCell>
-										<TableCell align="center">{tour.tourType}</TableCell>
-										<TableCell align="center">
-											{tour.tourStatus === TourStatus.DELETE && (
-												<Button
-													variant="outlined"
-													sx={{ p: '3px', border: 'none', ':hover': { border: '1px solid #000000' } }}
-													onClick={() => removeTourHandler?.(tour._id)}
-												>
-													<DeleteIcon fontSize="small" />
-												</Button>
-											)}
-
-											{tour.tourStatus === TourStatus.PAUSED && (
-												<Button className={'badge warning'}>{tour.tourStatus}</Button>
-											)}
-
-											{tour.tourStatus === TourStatus.ACTIVE && (
-												<>
-													<Button onClick={(e: any) => menuIconClickHandler(e, index)} className={'badge success'}>
-														{tour.tourStatus}
-													</Button>
-
-													<Menu
-														className={'menu-modal'}
-														MenuListProps={{
-															'aria-labelledby': 'fade-button',
-														}}
-														anchorEl={anchorEl[index]}
-														open={Boolean(anchorEl[index])}
-														onClose={menuIconCloseHandler}
-														TransitionComponent={Fade}
-														sx={{ p: 1 }}
-													>
-														{Object.values(TourStatus)
-															.filter((ele) => ele !== tour.tourStatus)
-															.map((status: string) => (
-																<MenuItem
-																	onClick={() => updateTourHandler?.({ _id: tour._id, tourStatus: status })}
-																	key={status}
-																>
-																	<Typography variant={'subtitle1'} component={'span'}>
-																		{status}
-																	</Typography>
-																</MenuItem>
-															))}
-													</Menu>
-												</>
-											)}
-										</TableCell>
-									</TableRow>
-								);
-							})}
-					</TableBody>
-				</Table>
-			</TableContainer>
-		</Stack>
+						);
+					})}
+				</TableBody>
+			</Table>
+		</TableContainer>
 	);
 };

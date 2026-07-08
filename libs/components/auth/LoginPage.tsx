@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { logIn } from '../../auth';
-import { sweetMixinErrorAlert } from '../../sweetAlert';
+import { userVar } from '../../../apollo/store';
 import LoginForm from './LoginForm';
 
 import { AuthFormErrors, AuthImagePanelContent, LoginFormValues } from '../../types/auth/auth';
@@ -41,12 +41,19 @@ const LoginPage = () => {
 		setIsSubmitting(true);
 
 		try {
-			await logIn(data.nick, data.password);
-			await router.push(`${router.query.referrer ?? '/'}`);
+			await logIn(data.nick, data.password, data.rememberMe);
+			const memberType = userVar().memberType;
+			if (memberType === 'ADMIN') {
+				await router.push('/_admin/users');
+			} else if (memberType === 'GUIDE') {
+				await router.push('/agent');
+			} else {
+				const referrer = router.query.referrer as string | undefined;
+				const safePath = referrer && referrer.startsWith('/') && !referrer.startsWith('//') ? referrer : '/';
+				await router.push(safePath);
+			}
 		} catch (error: any) {
-			const generalMessage = error?.message === 'Login Err' ? 'Nickname or password is incorrect.' : error?.message || 'Unable to log in.';
-			setErrors({ general: generalMessage });
-			await sweetMixinErrorAlert(generalMessage);
+			setErrors({ general: error?.message || 'Unable to log in.' });
 		} finally {
 			setIsSubmitting(false);
 		}

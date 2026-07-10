@@ -22,8 +22,10 @@ export const GET_AGENTS = gql`
 				memberBlocks
 				memberTours
 				memberRank
+				memberRating
 				memberPoints
 				memberLikes
+				memberFollowers
 				memberViews
 				deletedAt
 				createdAt

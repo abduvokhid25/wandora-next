@@ -16,6 +16,7 @@ export interface Member {
 	memberDesc?: string;
 	memberTours: number;
 	memberRank: number;
+	memberRating?: number;
 	memberArticles: number;
 	memberPoints: number;
 	memberLikes: number;

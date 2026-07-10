@@ -654,7 +654,7 @@ border-radius: 4px;
 padding: 80px 0;
 
 /* Container */
-max-width: 1200px;
+max-width: 1300px;
 margin: 0 auto;
 padding: 0 48px;
 

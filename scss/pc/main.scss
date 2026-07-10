@@ -167,13 +167,13 @@ body::-webkit-scrollbar {
 
 			&:hover {
 				color: #0a1830;
-				background: #f4eee5;
+				background: #fff4e0;
 				transform: translateY(-1px);
 			}
 
 			&.active {
 				color: #0b1b33;
-				background: #f4eee5;
+				background: #fff4e0;
 
 				&::after {
 					content: '';
@@ -183,9 +183,9 @@ body::-webkit-scrollbar {
 					width: 7px;
 					height: 7px;
 					border-radius: 999px;
-					background: #b59661;
+					background: #c9922a;
 					transform: translateX(-50%);
-					box-shadow: 0 4px 10px rgba(181, 150, 97, 0.35);
+					box-shadow: 0 4px 10px rgba(201, 146, 42, 0.35);
 				}
 			}
 		}
@@ -219,8 +219,8 @@ body::-webkit-scrollbar {
 		}
 
 		&:hover {
-			background: #f4eee5;
-			color: #b59661 !important;
+			background: #fff4e0;
+			color: #c9922a !important;
 		}
 	}
 
@@ -244,7 +244,7 @@ body::-webkit-scrollbar {
 		}
 
 		&:hover {
-			color: #b59661;
+			color: #c9922a;
 			transform: translateY(-1px);
 		}
 	}
@@ -260,7 +260,7 @@ body::-webkit-scrollbar {
 		transition: border-color 0.2s ease;
 
 		&:hover {
-			border-color: #c98d36;
+			border-color: #c9922a;
 		}
 
 		img {
@@ -610,7 +610,7 @@ body::-webkit-scrollbar {
 
 				svg {
 					font-size: 18px !important;
-					color: #c98a3a;
+					color: #c9922a;
 				}
 
 				&:hover {
@@ -747,7 +747,7 @@ body::-webkit-scrollbar {
 			.card-active {
 				width: 185px;
 				height: 255px;
-				border-color: #ff6b35;
+				border-color: #c9922a;
 				cursor: default;
 				// Active card background sahifaga uchishi uchun animatsiya
 				animation: cardExpand 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;

@@ -11,7 +11,7 @@ const iconStyle: React.SVGProps<SVGSVGElement>['style'] = {
   width: 40,
   height: 40,
   fill: 'none',
-  stroke: '#5a5a5a',
+  stroke: 'currentColor',
   strokeWidth: 1.4,
 };
 
@@ -60,7 +60,7 @@ const HoneymoonIcon = () => (
 	<circle cx="20" cy="24" r="6" />
 	<circle cx="20" cy="24" r="3" />
 	<rect x="14" y="10" width="8" height="4" rx="1" />
-	<circle cx="30" cy="18" r="1.5" fill="#5a5a5a" stroke="none" />
+	<circle cx="30" cy="18" r="1.5" fill="currentColor" stroke="none" />
   </svg>
 );
 
@@ -70,8 +70,8 @@ const FamilyIcon = () => (
 	<rect x="14" y="12" width="12" height="4" rx="1" />
 	<line x1="8" y1="22" x2="32" y2="22" />
 	<line x1="20" y1="16" x2="20" y2="34" />
-	<circle cx="12" cy="34" r="1.5" fill="#5a5a5a" stroke="none" />
-	<circle cx="28" cy="34" r="1.5" fill="#5a5a5a" stroke="none" />
+	<circle cx="12" cy="34" r="1.5" fill="currentColor" stroke="none" />
+	<circle cx="28" cy="34" r="1.5" fill="currentColor" stroke="none" />
   </svg>
 );
 

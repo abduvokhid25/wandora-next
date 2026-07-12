@@ -277,64 +277,11 @@ const AddTour = ({ initialValues, ...props }: any) => {
 									<div className={'divider'}></div>
 									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />
 								</Stack>
-								<Stack className="price-year-after-price">
-									<Typography className="title">Address</Typography>
-									<input
-										type="text"
-										className="description-input"
-										placeholder={'Address'}
-										value={insertTourData.tourDestination}
-										onChange={({ target: { value } }) =>
-											setInsertTourData({ ...insertTourData, tourDestination: value as any })
-										}
-									/>
-								</Stack>
 							</Stack>
 
 							<Stack className="config-row">
 								<Stack className="price-year-after-price">
-									<Typography className="title">Barter</Typography>
-									<select
-										className={'select-description'}
-										value={insertTourData.tourBarter ? 'yes' : 'no'}
-										defaultValue={insertTourData.tourBarter ? 'yes' : 'no'}
-										onChange={({ target: { value } }) =>
-											setInsertTourData({ ...insertTourData, tourBarter: value === 'yes' })
-										}
-									>
-										<option disabled={true} selected={true}>
-											Select
-										</option>
-										<option value={'yes'}>Yes</option>
-										<option value={'no'}>No</option>
-									</select>
-									<div className={'divider'}></div>
-									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />
-								</Stack>
-								<Stack className="price-year-after-price">
-									<Typography className="title">Rent</Typography>
-									<select
-										className={'select-description'}
-										value={insertTourData.tourRent ? 'yes' : 'no'}
-										defaultValue={insertTourData.tourRent ? 'yes' : 'no'}
-										onChange={({ target: { value } }) =>
-											setInsertTourData({ ...insertTourData, tourRent: value === 'yes' })
-										}
-									>
-										<option disabled={true} selected={true}>
-											Select
-										</option>
-										<option value={'yes'}>Yes</option>
-										<option value={'no'}>No</option>
-									</select>
-									<div className={'divider'}></div>
-									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />
-								</Stack>
-							</Stack>
-
-							<Stack className="config-row">
-								<Stack className="price-year-after-price">
-									<Typography className="title">Rooms</Typography>
+									<Typography className="title">Duration (days)</Typography>
 									<select
 										className={'select-description'}
 										value={insertTourData.tourDuration || 'select'}
@@ -346,15 +293,15 @@ const AddTour = ({ initialValues, ...props }: any) => {
 										<option disabled={true} selected={true} value={'select'}>
 											Select
 										</option>
-										{[1, 2, 3, 4, 5].map((room: number) => (
-											<option value={`${room}`}>{room}</option>
+										{tourDuration.map((day: number) => (
+											<option value={`${day}`} key={day}>{day} {day === 1 ? 'day' : 'days'}</option>
 										))}
 									</select>
 									<div className={'divider'}></div>
 									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />
 								</Stack>
 								<Stack className="price-year-after-price">
-									<Typography className="title">Bed</Typography>
+									<Typography className="title">Max Guests</Typography>
 									<select
 										className={'select-description'}
 										value={insertTourData.tourMaxGuests || 'select'}
@@ -366,31 +313,9 @@ const AddTour = ({ initialValues, ...props }: any) => {
 										<option disabled={true} selected={true} value={'select'}>
 											Select
 										</option>
-										{[1, 2, 3, 4, 5].map((bed: number) => (
-											<option value={`${bed}`}>{bed}</option>
+										{[1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20].map((n: number) => (
+											<option value={`${n}`} key={n}>{n} {n === 1 ? 'guest' : 'guests'}</option>
 										))}
-									</select>
-									<div className={'divider'}></div>
-									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />
-								</Stack>
-								<Stack className="price-year-after-price">
-									<Typography className="title">Square</Typography>
-									<select
-										className={'select-description'}
-										value={insertTourData.tourDuration || 'select'}
-										defaultValue={insertTourData.tourDuration || 'select'}
-										onChange={({ target: { value } }) =>
-											setInsertTourData({ ...insertTourData, tourDuration: parseInt(value) })
-										}
-									>
-										<option disabled={true} selected={true} value={'select'}>
-											Select
-										</option>
-										{tourDuration.map((square: number) => {
-											if (square !== 0) {
-												return <option value={`${square}`}>{square}</option>;
-											}
-										})}
 									</select>
 									<div className={'divider'}></div>
 									<img src={'/img/icons/Vector.svg'} className={'arrow-down'} />

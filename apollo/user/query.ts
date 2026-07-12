@@ -622,7 +622,7 @@ export const GET_UNREAD_NOTIFICATIONS_COUNT = gql`
 `;
 
 export const GET_RECOMMENDED_DESTINATIONS = gql`
-  query GetRecommendedDestinations($input: ItineraryInput!) {
+  query GetRecommendedDestinations($input: RecommendedDestinationsInput!) {
     getRecommendedDestinations(input: $input) {
       name
       country

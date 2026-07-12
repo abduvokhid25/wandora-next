@@ -22,4 +22,5 @@ export enum TourDestination {
 	FRANCE = 'FRANCE',
 	SWITZERLAND = 'SWITZERLAND',
 	ITALY = 'ITALY',
+	MOROCCO = "MOROCCO"
 }

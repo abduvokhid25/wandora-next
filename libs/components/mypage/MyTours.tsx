@@ -37,8 +37,8 @@ const {
   variables: { input: searchFilter },
   notifyOnNetworkStatusChange: true,
   onCompleted: (data: T) => {
-    setGuideTours(data?.getGuideTours?.list ?? []);
-    setTotal(data?.getGuideTours?.metaCounter[0]?.total ?? 0);
+    setGuideTours(data?.getAgentTours?.list ?? []);
+    setTotal(data?.getAgentTours?.metaCounter[0]?.total ?? 0);
   },
 });
 

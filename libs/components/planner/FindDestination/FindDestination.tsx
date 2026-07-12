@@ -69,7 +69,6 @@ const FindDestination = () => {
     getDestinations({
       variables: {
         input: {
-          destination: formData.travelStyle,
           days,
           budget: formData.budget,
           people: ppl,

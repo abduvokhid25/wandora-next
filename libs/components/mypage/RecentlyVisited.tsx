@@ -48,19 +48,21 @@ const RecentlyVisited: NextPage = () => {
 						<Typography className="sub-title">We are glad to see you again!</Typography>
 					</Stack>
 				</Stack>
-				<Stack className="favorites-list-box">
+				<div className="tours-grid-wrap">
 					{recentlyVisited?.length ? (
-						recentlyVisited?.map((tour: Tour) => {
-							return <TourCard tour={tour} recentlyVisited={true} />;
-						})
+						<div className="tours-grid">
+							{recentlyVisited.map((tour: Tour) => (
+								<TourCard key={tour._id} tour={tour} recentlyVisited={true} />
+							))}
+						</div>
 					) : (
 						<div className={'no-data'}>
 							<img src="/img/icons/icoAlert.svg" alt="" />
-							<p>No Recently Viewed Tours Tours found!</p>
+							<p>No Recently Viewed Tours found!</p>
 						</div>
 					)}
-				</Stack>
-				{recentlyVisited?.length ? (
+				</div>
+				{recentlyVisited?.length && Math.ceil(total / searchVisited.limit) > 1 ? (
 					<Stack className="pagination-config">
 						<Stack className="pagination-box">
 							<Pagination
@@ -73,7 +75,7 @@ const RecentlyVisited: NextPage = () => {
 						</Stack>
 						<Stack className="total-result">
 							<Typography>
-								Total {total} recently visited propert{total > 1 ? 'ies' : 'y'}
+								Total {total} recently visited tour{total > 1 ? 's' : ''}
 							</Typography>
 						</Stack>
 					</Stack>

@@ -76,7 +76,7 @@ const GuideDetail: NextPage = ({ initialInput, initialReview, ...props }: any) =
 		skip: !agentId,
 		onCompleted: (data: T) => {
 			setAgent(data?.getMember);
-			setSearchFilter({ ...searchFilter, search: { memberId: data?.getMember?._id } });
+			setSearchFilter({ ...searchFilter, search: { guidedId: data?.getMember?._id } });
 			setReviewInquiry({ ...reviewInquiry, tourId: data?.getMember?._id });
 		},
 	});
@@ -84,7 +84,7 @@ const GuideDetail: NextPage = ({ initialInput, initialReview, ...props }: any) =
 	const { refetch: getToursRefetch } = useQuery(GET_TOURS, {
 		fetchPolicy: 'network-only',
 		variables: { input: searchFilter },
-		skip: !searchFilter.search.memberId,
+		skip: !searchFilter.search.guidedId,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			setAgentTours(data?.getTours?.list);
@@ -185,7 +185,7 @@ const GuideDetail: NextPage = ({ initialInput, initialReview, ...props }: any) =
 	const avgRating =
 		agentReviews.length > 0
 			? agentReviews.reduce((sum, r) => sum + r.reviewRating, 0) / agentReviews.length
-			: agent?.memberRank ?? 0;
+			: agent?.memberRating ?? 0;
 
 	const ratingBreakdown = [5, 4, 3, 2, 1].map((star) => ({
 		star,
@@ -193,7 +193,7 @@ const GuideDetail: NextPage = ({ initialInput, initialReview, ...props }: any) =
 	}));
 
 	const isFollowing = agent?.meFollowed?.[0]?.myFollowing;
-	const heroImage = agent?.memberImage ? `${REACT_APP_API_URL}/${agent.memberImage}` : '/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png';
+	const heroImage = agent?.memberImage ? `${REACT_APP_API_URL}/${agent.memberImage}` : '/img/hero/hero-1.jpg';
 
 	if (device === 'mobile') {
 		return <div>GUIDE DETAIL PAGE MOBILE</div>;
@@ -452,7 +452,7 @@ GuideDetail.defaultProps = {
 	initialInput: {
 		page: 1,
 		limit: 4,
-		search: { memberId: '' },
+		search: { guidedId: '' },
 	},
 	initialReview: {
 		page: 1,

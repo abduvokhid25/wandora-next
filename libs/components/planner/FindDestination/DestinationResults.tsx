@@ -55,7 +55,7 @@ const DestinationResults = ({ destinations, itinerary, itinLoading, onRegenerate
     const days = parseInt(formData?.days, 10) || itinerary?.days || 5;
     const trip = {
       id:         `trip-${Date.now()}`,
-      title:      `${days}-Day ${top.name} Itinerary`,
+      title:      `${days}-Day ${top.country || top.name} Itinerary`,
       destination: top.name,
       country:     top.country,
       days,
@@ -122,7 +122,7 @@ const DestinationResults = ({ destinations, itinerary, itinLoading, onRegenerate
           <div className={'rec-dest-overlay'}>
             <span className={'rec-best-badge'}>Best Match</span>
             <h2 className={'rec-dest-name'}>
-              {top.name}{top.country ? `, ${top.country}` : ''}
+              {top.country || top.name}
             </h2>
             {top.desc && <p className={'rec-dest-desc'}>{top.desc}</p>}
           </div>

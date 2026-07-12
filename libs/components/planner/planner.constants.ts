@@ -1,3 +1,5 @@
+import { TourType } from '../../enums/tour.enum';
+
 export enum PlannerTravelInterest {
   HISTORY = 'HISTORY',
   FOOD = 'FOOD',
@@ -66,6 +68,17 @@ const CHIP_INTEREST_MAP: Record<string, PlannerTravelInterest> = {
   Shopping:  PlannerTravelInterest.SHOPPING,
   Nightlife: PlannerTravelInterest.NIGHTLIFE,
 };
+
+const TOUR_TYPE_INTEREST_MAP: Record<string, PlannerTravelInterest[]> = {
+  [TourType.ADVENTURE]: [PlannerTravelInterest.ADVENTURE, PlannerTravelInterest.NATURE],
+  [TourType.CULTURAL]:  [PlannerTravelInterest.CULTURE,   PlannerTravelInterest.HISTORY],
+  [TourType.BEACH]:     [PlannerTravelInterest.RELAXATION, PlannerTravelInterest.NATURE],
+  [TourType.HIKING]:    [PlannerTravelInterest.NATURE,    PlannerTravelInterest.ADVENTURE],
+  [TourType.CITY]:      [PlannerTravelInterest.CULTURE,   PlannerTravelInterest.NIGHTLIFE],
+};
+
+export const normalizeTravelStyle = (style: string): PlannerTravelInterest[] =>
+  TOUR_TYPE_INTEREST_MAP[style] ?? [];
 
 export const normalizeChipInterests = (chips: string[]): PlannerTravelInterest[] => {
   return Array.from(

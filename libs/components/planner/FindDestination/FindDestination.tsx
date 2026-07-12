@@ -6,7 +6,7 @@ import { GET_RECOMMENDED_DESTINATIONS } from '../../../../apollo/user/query';
 import { CREATE_ITINERARY } from '../../../../apollo/user/mutation';
 import { T } from '../../../types/common';
 import { sweetMixinErrorAlert } from '../../../sweetAlert';
-import { normalizeChipInterests, normalizeFindTravelerCount } from '../planner.constants';
+import { normalizeChipInterests, normalizeFindTravelerCount, normalizeTravelStyle } from '../planner.constants';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 const FindDestination = () => {
@@ -35,7 +35,7 @@ const FindDestination = () => {
       const top  = dests[0];
       const days = parseInt(fd.days, 10) || 5;
       const ppl  = normalizeFindTravelerCount(fd.travelers);
-      const ints = normalizeChipInterests(fd.interests);
+      const ints = Array.from(new Set([...normalizeChipInterests(fd.interests), ...normalizeTravelStyle(fd.travelStyle)]));
 
       createItinerary({
         variables: {
@@ -64,7 +64,7 @@ const FindDestination = () => {
 
     const days = parseInt(formData.days, 10) || 5;
     const ppl  = normalizeFindTravelerCount(formData.travelers);
-    const ints = normalizeChipInterests(formData.interests);
+    const ints = Array.from(new Set([...normalizeChipInterests(formData.interests), ...normalizeTravelStyle(formData.travelStyle)]));
 
     getDestinations({
       variables: {

@@ -7,10 +7,19 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import ThermostatIcon from '@mui/icons-material/Thermostat';
 import CloseIcon from '@mui/icons-material/Close';
 import { FIND_TRAVELER_OPTIONS } from '../planner.constants';
+import { TourType } from '../../../enums/tour.enum';
+
+const TOUR_TYPE_LABELS: Record<string, string> = {
+  [TourType.ADVENTURE]: 'Adventure',
+  [TourType.CULTURAL]:  'Cultural',
+  [TourType.BEACH]:     'Beach & Relaxation',
+  [TourType.HIKING]:    'Hiking & Nature',
+  [TourType.CITY]:      'City Explorer',
+};
 
 const budgetOptions = ['$500 – $1,000', '$1,000 – $2,000', '$2,000 – $5,000', '$5,000+'];
 const dayOptions = ['3 days', '5 days', '7 days', '10 days', '14 days'];
-const travelStyleOptions = ['Cultural & Relaxed', 'Adventure', 'Luxury', 'Budget', 'Family'];
+const travelStyleOptions = Object.values(TourType);
 const travelerOptions = FIND_TRAVELER_OPTIONS.map((option) => option.label);
 const climateOptions = ['Any', 'Warm & Sunny', 'Cool & Mild', 'Tropical', 'Winter / Snow'];
 const INTEREST_CHIPS = ['Culture', 'Food', 'Nature', 'History', 'Adventure', 'Beach', 'Shopping', 'Nightlife'];
@@ -24,7 +33,7 @@ const FindForm = ({ onSubmit, loading }: FindFormProps) => {
   const [formData, setFormData] = useState({
     budget: '$1,000 – $2,000',
     days: '5 days',
-    travelStyle: 'Cultural & Relaxed',
+    travelStyle: TourType.CULTURAL,
     travelers: '2 Adults',
     climate: 'Warm & Sunny',
   });
@@ -99,7 +108,7 @@ const FindForm = ({ onSubmit, loading }: FindFormProps) => {
           <div className={'form-field'}>
             <label><TuneIcon /> Travel Style</label>
             <select value={formData.travelStyle} onChange={(e) => handleChange('travelStyle', e.target.value)}>
-              {travelStyleOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
+              {travelStyleOptions.map((opt) => <option key={opt} value={opt}>{TOUR_TYPE_LABELS[opt]}</option>)}
             </select>
           </div>
           <div className={'form-field'}>

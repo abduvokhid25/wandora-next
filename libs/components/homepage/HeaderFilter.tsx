@@ -7,9 +7,22 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import PeopleIcon from "@mui/icons-material/People";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import useDeviceDetect from "../../hooks/useDeviceDetect";
 import { TourDestination } from "../../enums/tour.enum";
+
+const DESTINATION_IMAGES: Record<TourDestination, string> = {
+  [TourDestination.TURKEY]:      '/img/destinations/istanbul.jpg',
+  [TourDestination.MALDIVES]:    '/img/destinations/maldiv2.jpg',
+  [TourDestination.JAPAN]:       '/img/destinations/tokyo.jpg',
+  [TourDestination.DUBAI]:       '/img/destinations/dubai.jpg',
+  [TourDestination.SPAIN]:       '/img/destinations/barcelona.jpg',
+  [TourDestination.FRANCE]:      '/img/destinations/paris.jpg',
+  [TourDestination.BALI]:        '/img/hero/herobali.png',
+  [TourDestination.SWITZERLAND]: '/img/hero/hero-3.jpg',
+  [TourDestination.ITALY]:       '/img/hero/venice_festival.jpg',
+  [TourDestination.MOROCCO]:     '/img/hero/hero-4.jpg',
+};
 
 export enum TourDays {
   ONE_TO_THREE = "1-3 days",
@@ -17,6 +30,13 @@ export enum TourDays {
   ONE_TO_TWO_WEEKS = "1-2 weeks",
   MORE_THAN_TWO_WEEKS = "2+ weeks",
 }
+
+const DAYS_TO_RANGE: Record<string, { start: number; end: number }> = {
+  [TourDays.ONE_TO_THREE]:       { start: 1,  end: 3  },
+  [TourDays.FOUR_TO_SEVEN]:      { start: 4,  end: 7  },
+  [TourDays.ONE_TO_TWO_WEEKS]:   { start: 7,  end: 14 },
+  [TourDays.MORE_THAN_TWO_WEEKS]:{ start: 14, end: 30 },
+};
 
 interface SearchFilter {
   destination?: string;
@@ -119,7 +139,8 @@ const HeaderFilter = () => {
         search: {
           ...(searchFilter.destination && { destinationList: [searchFilter.destination] }),
           ...(searchFilter.priceRange && { pricesRange: searchFilter.priceRange }),
-          ...(searchFilter.guests && { guestsRange: { start: 1, end: searchFilter.guests } }),
+          ...(searchFilter.guests && searchFilter.guests > 1 && { guestsRange: { start: searchFilter.guests, end: 100 } }),
+          ...(searchFilter.days && DAYS_TO_RANGE[searchFilter.days] && { durationsRange: DAYS_TO_RANGE[searchFilter.days] }),
         },
       };
 
@@ -173,13 +194,10 @@ const HeaderFilter = () => {
                 onClick={() => destinationSelectHandler(dest)}
               >
                 <img
-                  src={`/img/destinations/${dest
-                    .toLowerCase()
-                    .replace(" ", "-")}.webp`}
+                  src={DESTINATION_IMAGES[dest as TourDestination]}
                   alt={dest}
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src =
-                      "/img/destinations/default.webp";
+                    (e.target as HTMLImageElement).style.display = 'none';
                   }}
                 />
                 <span>{dest}</span>

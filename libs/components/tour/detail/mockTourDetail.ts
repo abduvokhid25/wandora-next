@@ -24,9 +24,9 @@ export interface TrustedTraveler {
 
 export const fallbackGalleryImages = [
 	'/img/destinations/istanbul.jpg',
-	'/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png',
-	'/img/hero/ChatGPT Image Jun 17, 2026, 10_53_06 PM.png',
-	'/img/hero/ChatGPT Image Jun 15, 2026, 01_59_14 AM.png',
+	'/img/hero/hero-1.jpg',
+	'/img/hero/hero-3.jpg',
+	'/img/hero/hero-4.jpg',
 ];
 
 export const fallbackIncludes: IncludedFallback[] = [
@@ -52,7 +52,7 @@ export const fallbackItinerary: ItineraryDay[] = [
 	},
 	{
 		day: 'Day 2',
-		image: '/img/hero/ChatGPT Image Jun 17, 2026, 10_53_06 PM.png',
+		image: '/img/hero/hero-1.jpg',
 		stops: [
 			{ time: '09:30', title: 'Topkapi Palace', description: 'Discover Ottoman history and palace courtyards.' },
 			{ time: '12:30', title: 'Local Lunch', description: 'Taste regional classics near the old city.' },
@@ -61,7 +61,7 @@ export const fallbackItinerary: ItineraryDay[] = [
 	},
 	{
 		day: 'Day 3',
-		image: '/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png',
+		image: '/img/hero/hero-3.jpg',
 		stops: [
 			{ time: '10:00', title: 'Balat Walking Tour', description: 'Colorful streets, coffee stops, and local craft shops.' },
 			{ time: '13:00', title: 'Food Market', description: 'Guided tasting through neighborhood favorites.' },
@@ -70,7 +70,7 @@ export const fallbackItinerary: ItineraryDay[] = [
 	},
 	{
 		day: 'Day 4',
-		image: '/img/hero/ChatGPT Image Jun 15, 2026, 01_59_14 AM.png',
+		image: '/img/hero/hero-4.jpg',
 		stops: [
 			{ time: '09:00', title: 'Princes Islands', description: 'Relaxed island escape with scenic ferry ride.' },
 			{ time: '14:00', title: 'Seaside Lunch', description: 'Fresh local dishes by the water.' },

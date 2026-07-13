@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
+import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
@@ -136,9 +137,13 @@ const BookingSidebar = ({ tour, rating, reviewCount, isLiked, onLike }: BookingS
 				</div>
 				<strong>{rating && rating !== '0.0' ? rating : '–'} average rating</strong>
 				<div className="tour-trusted-card__stars">
-					{[0, 1, 2, 3, 4].map((item) => (
-						<StarRoundedIcon key={item} />
-					))}
+					{[1, 2, 3, 4, 5].map((star) =>
+						parseFloat(rating) >= star - 0.5 ? (
+							<StarRoundedIcon key={star} />
+						) : (
+							<StarBorderRoundedIcon key={star} />
+						),
+					)}
 				</div>
 				<p>based on {reviewCount} verified reviews</p>
 			</aside>

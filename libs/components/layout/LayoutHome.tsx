@@ -3,6 +3,7 @@ import Head from "next/head";
 import { Stack } from "@mui/material";
 import Footer from "../Footer";
 import Chat from "../Chat";
+import ChatbotWidget from "../chatbot/ChatbotWidget";
 import useDeviceDetect from "../../hooks/useDeviceDetect";
 import { useReactiveVar } from "@apollo/client";
 import { userVar } from "../../../apollo/store";
@@ -42,6 +43,7 @@ const withLayoutMain = (Component: any) => {
           <Stack id="pc-wrap">
             <Stack id={"main"}><Component {...props} /></Stack>
             <Chat />
+            <ChatbotWidget />
             <Stack id={"footer"}><Footer /></Stack>
           </Stack>
         </>

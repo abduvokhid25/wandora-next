@@ -407,3 +407,13 @@ export const DELETE_NOTIFICATION = gql`
     }
   }
 `;
+
+
+export const SEND_MESSAGE = gql`
+  mutation SendMessage($input: ChatbotInput!) {
+    sendMessage(input: $input) {
+      message
+      role
+    }
+  }
+`;

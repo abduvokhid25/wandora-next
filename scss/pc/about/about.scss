@@ -1,6 +1,6 @@
 #pc-wrap {
   .about-page-new {
-    background: #fff;
+    background: #F8FAFC;
 
     .about-label {
       font-size: 12px;
@@ -17,7 +17,7 @@
       margin-bottom: 48px;
 
       h2 {
-        font-family: Georgia, serif;
+        font-family: $font;
         font-size: 34px;
         font-weight: 800;
         color: #111a3d;
@@ -45,7 +45,7 @@
 
       .about-story__text {
         h1 {
-          font-family: Georgia, serif;
+          font-family: $font;
           font-size: 38px;
           font-weight: 800;
           color: #111a3d;
@@ -71,7 +71,7 @@
       margin: 0 auto;
 
       .about-mv-card {
-        background: #f8f7f4;
+        background: #F8FAFC;
         border-radius: 20px;
         padding: 32px;
         display: flex;
@@ -103,7 +103,7 @@
             margin-bottom: 8px;
           }
           h3 {
-            font-family: Georgia, serif;
+            font-family: $font;
             font-size: 22px;
             font-weight: 700;
             color: #111a3d;
@@ -122,7 +122,7 @@
 
     // ── Why Ventura ─────────────────────────────────────────
     .about-why {
-      background: #f8f7f4;
+      background: #F8FAFC;
 
       .about-why__inner {
         padding: 72px 40px;
@@ -203,7 +203,7 @@
 
     // ── Values ──────────────────────────────────────────────
     .about-values {
-      background: #f8f7f4;
+      background: #F8FAFC;
 
       .about-values__inner {
         padding: 72px 40px;
@@ -253,7 +253,7 @@
           .about-stat__icon { font-size: 28px; color: #c9922a; margin-bottom: 8px; }
 
           strong {
-            font-family: Georgia, serif;
+            font-family: $font;
             font-size: 42px;
             font-weight: 800;
             color: #111a3d;
@@ -268,7 +268,7 @@
 
     // ── Team ────────────────────────────────────────────────
     .about-team {
-      background: #f8f7f4;
+      background: #F8FAFC;
 
       .about-team__inner {
         padding: 72px 40px;
@@ -306,7 +306,7 @@
                   width: 30px;
                   height: 30px;
                   border-radius: 7px;
-                  background: #f8f7f4;
+                  background: #F8FAFC;
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -348,7 +348,7 @@
         margin: 0 auto;
 
         h2 {
-          font-family: Georgia, serif;
+          font-family: $font;
           font-size: 38px;
           font-weight: 800;
           color: #fff;

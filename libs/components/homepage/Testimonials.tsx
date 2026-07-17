@@ -50,41 +50,25 @@ const Stars = ({ rating }: { rating: number }) => {
 const TestimonialCard = ({ testimonial, featured }: { testimonial: TestimonialView; featured?: boolean }) => {
 	const member = testimonial.memberData;
 	const memberName = member?.memberFullName || member?.memberNick || 'Ventura traveler';
-	const destination = testimonial.tour?.tourDestination?.replace(/_/g, ' ') || member?.memberAddress || 'Ventura journey';
-	const backgroundImage = resolveUploadUrl(testimonial.reviewImages?.[0] || testimonial.tour?.tourImages?.[0]);
+	const memberType = testimonial.tour?.tourDestination?.replace(/_/g, ' ') || 'Luxury Traveler';
 	const avatarImage = resolveUploadUrl(member?.memberImage);
 
 	return (
-		<Stack
-			className={`testimonial-card${featured ? ' testimonial-card--featured' : ''}`}
-			style={{
-				backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
-			}}
-		>
-			<Box component="div" className="testimonial-card__shade" />
-			<Box component="div" className="testimonial-card__content">
-				<Stars rating={testimonial.reviewRating} />
-				<p>“{testimonial.reviewContent}”</p>
-				<Box component="span" className="testimonial-card__line" />
-				<Box component="div" className="testimonial-card__person">
-					<Box
-						component="div"
-						className="testimonial-card__avatar"
-						style={{
-							backgroundImage: avatarImage ? `url(${avatarImage})` : undefined,
-						}}
-					/>
-					<Box component="div">
-						<strong>{memberName}</strong>
-						<span>{testimonial.tour?.tourTitle || testimonial.reviewGroup}</span>
-						<small>
-							<LocationOnIcon />
-							{destination}
-						</small>
-					</Box>
-				</Box>
-			</Box>
-		</Stack>
+		<div className={`testimonial-card${featured ? ' testimonial-card--featured' : ''}`}>
+			<span className="testimonial-card__quote">"</span>
+			<Stars rating={testimonial.reviewRating} />
+			<p className="testimonial-card__text">"{testimonial.reviewContent}"</p>
+			<div className="testimonial-card__person">
+				<div
+					className="testimonial-card__avatar"
+					style={{ backgroundImage: avatarImage ? `url(${avatarImage})` : undefined }}
+				/>
+				<div className="testimonial-card__author">
+					<strong>{memberName}</strong>
+					<span>{memberType}</span>
+				</div>
+			</div>
+		</div>
 	);
 };
 

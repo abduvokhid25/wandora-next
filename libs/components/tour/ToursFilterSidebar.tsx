@@ -164,7 +164,7 @@ const ToursFilterSidebar = ({
 		await pushFilter(initialInput);
 	};
 
-	const priceRange = searchFilter?.search?.pricesRange || { start: 0, end: 2000000 };
+	const priceRange = searchFilter?.search?.pricesRange || { start: 0, end: 5000 };
 
 	const content = (
 		<motion.aside
@@ -233,8 +233,8 @@ const ToursFilterSidebar = ({
 					className="tours-filter__slider"
 					value={[priceRange.start, priceRange.end]}
 					min={0}
-					max={2000000}
-					step={50000}
+					max={5000}
+					step={100}
 					onChangeCommitted={changePriceRange}
 				/>
 				<div className="tours-filter__range">

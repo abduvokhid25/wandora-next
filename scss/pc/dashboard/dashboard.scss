@@ -7,8 +7,8 @@
   display: grid;
   grid-template-columns: 260px 1fr;
   min-height: 100vh;
-  background: #faf9f7;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F8FAFC;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -20,7 +20,7 @@
 // ---------------------------------
 .sidebar {
   background: #fff;
-  border-right: 1px solid #ebe9e4;
+  border-right: 1px solid #F1F5F9;
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
@@ -34,7 +34,7 @@
 }
 
 .sidebarLogo {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 18px;
   font-weight: 700;
   color: #1f2430;
@@ -68,17 +68,18 @@
   }
 
   &:hover {
-    background: #faf9f7;
+    background: #F8FAFC;
     color: #1f2430;
   }
 
   &.active {
-    background: rgba(224, 164, 88, 0.1);
-    color: #c98a3a;
+    background: #0F172A;
+    color: #fff;
     font-weight: 600;
+    border-radius: 999px;
 
     svg {
-      color: #c98a3a;
+      color: #fff;
     }
   }
 }
@@ -99,7 +100,7 @@
 }
 
 .sidebarFooter {
-  border-top: 1px solid #ebe9e4;
+  border-top: 1px solid #F1F5F9;
   padding-top: 16px;
   margin-top: 16px;
 }
@@ -117,7 +118,7 @@
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  background: #ebe9e4;
+  background: #F1F5F9;
 }
 
 .sidebarUserName {
@@ -139,7 +140,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid #ebe9e4;
+  border-bottom: 1px solid #F1F5F9;
   background: #fff;
 
   @media (max-width: 900px) {
@@ -148,7 +149,7 @@
 }
 
 .mobileLogo {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: #1f2430;
@@ -171,7 +172,7 @@
 }
 
 .pageTitle {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 26px;
   font-weight: 700;
   color: #1f2430;
@@ -204,8 +205,9 @@
 
 .statCard {
   background: #fff;
-  border: 1px solid #ebe9e4;
-  border-radius: 12px;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
   padding: 20px;
   display: flex;
   align-items: flex-start;
@@ -216,7 +218,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #faf9f7;
+  background: #F8FAFC;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -225,7 +227,7 @@
 }
 
 .statValue {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: #1f2430;
@@ -298,7 +300,7 @@
 }
 
 .upcomingBannerTitle {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 24px;
   font-weight: 700;
   margin: 0 0 6px;
@@ -337,7 +339,7 @@
 
 .noUpcomingCard {
   background: #fff;
-  border: 1px dashed #ebe9e4;
+  border: 1px dashed #E2E8F0;
   border-radius: 16px;
   padding: 40px 32px;
   text-align: center;
@@ -348,7 +350,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: #faf9f7;
+  background: #F8FAFC;
   color: #8a8f99;
   display: flex;
   align-items: center;
@@ -400,8 +402,9 @@
 
 .sectionCard {
   background: #fff;
-  border: 1px solid #ebe9e4;
-  border-radius: 12px;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
   padding: 22px;
 }
 
@@ -427,7 +430,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 14px;
-  border: 1px solid #ebe9e4;
+  border: 1px solid #F1F5F9;
   border-radius: 10px;
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -442,7 +445,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #faf9f7;
+  background: #F8FAFC;
   color: #c98a3a;
   display: flex;
   align-items: center;
@@ -511,8 +514,8 @@
 
 .bookingCard {
   background: #fff;
-  border: 1px solid #ebe9e4;
-  border-radius: 18px;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 18px 38px rgba(31, 36, 48, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -594,7 +597,7 @@
 }
 
 .bookingCardAmount {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 24px;
   color: #1f2430;
 }
@@ -621,7 +624,7 @@
 
 .dashboardEmptyState {
   background: #fff;
-  border: 1px dashed #ebe9e4;
+  border: 1px dashed #E2E8F0;
   border-radius: 16px;
   padding: 48px 24px;
   text-align: center;
@@ -644,7 +647,7 @@
 // ─────────────────────────────────────────────────────────
 .sidebarDivider {
   height: 1px;
-  background: #ebe9e4;
+  background: #F1F5F9;
   margin: 8px 0;
 }
 
@@ -662,7 +665,7 @@
   font-weight: 500;
   color: #4a4f5a;
 
-  &:hover { background: #faf9f7; color: #e53e3e; svg { color: #e53e3e; } }
+  &:hover { background: #F8FAFC; color: #e53e3e; svg { color: #e53e3e; } }
 }
 
 .sidebarAiCard {
@@ -721,7 +724,7 @@
   align-items: center;
   gap: 8px;
   background: #fff;
-  border: 1px solid #ebe9e4;
+  border: 1px solid #F1F5F9;
   border-radius: 10px;
   padding: 0 14px;
   height: 40px;
@@ -739,7 +742,7 @@
 
 .atFilter {
   height: 40px;
-  border: 1px solid #ebe9e4;
+  border: 1px solid #F1F5F9;
   border-radius: 10px;
   padding: 0 12px;
   font-size: 14px;
@@ -776,7 +779,7 @@
 .atTab {
   padding: 8px 18px;
   border-radius: 50px;
-  border: 1.5px solid #ebe9e4;
+  border: 1.5px solid #E2E8F0;
   background: #fff;
   font-size: 14px;
   font-weight: 500;
@@ -805,7 +808,7 @@
   background: #fff;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #ebe9e4;
+  border: 1px solid #F1F5F9;
   display: flex;
   flex-direction: column;
 
@@ -975,7 +978,7 @@
 
 .rvItem {
   background: #fff;
-  border: 1px solid #ebe9e4;
+  border: 1px solid #F1F5F9;
   border-radius: 16px;
   display: flex;
   gap: 20px;
@@ -1056,7 +1059,7 @@
 }
 
 .rvEmpty {
-  background: #faf9f7;
+  background: #F8FAFC;
   border-radius: 16px;
   padding: 32px 24px;
   display: flex;
@@ -1106,7 +1109,7 @@
   gap: 6px;
   padding: 7px 16px;
   border-radius: 50px;
-  border: 1.5px solid #ebe9e4;
+  border: 1.5px solid #E2E8F0;
   background: #fff;
   font-size: 13px;
   font-weight: 500;
@@ -1142,7 +1145,7 @@
   background: #fff;
   transition: background 0.15s;
 
-  &:hover { background: #faf9f7; }
+  &:hover { background: #F8FAFC; }
 
   &--unread { background: #fffbf4; }
 

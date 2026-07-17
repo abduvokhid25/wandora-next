@@ -2,11 +2,6 @@
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import { useRouter } from 'next/router';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import styles from '../../../scss/pc/explore/ExploreList.module.scss';
@@ -17,7 +12,6 @@ import RecommendedTourCard from './RecommendTourscard';
 import EventCard from './EventCard';
 import {
   DestinationCountry,
-  ExploreHeroStat,
   RecommendedTour,
   TopPlace,
   TravelStyle,
@@ -34,21 +28,7 @@ import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAler
 
 // -------------------------------------------------------------------------
 // MOCK DATA — TODO: replace once backend is connected.
-// See EXPLORE_BACKEND_INTEGRATION_PROMPT.md for what replaces each section:
-// - heroStats -> aggregated platform-wide stats query
-// - mockTopPlaces -> a "featured/trending destinations" query
-// - mockCountries -> a "popular countries" query (same shape as Country Detail uses)
-// - mockTravelStyles -> a "tour categories" query
-// - mockRecommendedTours -> a personalized recommendation query (per logged-in user)
-// - mockEvents -> an "upcoming events" query
 // -------------------------------------------------------------------------
-
-const heroStats: ExploreHeroStat[] = [
-  { icon: 'countries', value: '120+', label: 'Countries' },
-  { icon: 'destinations', value: '2,500+', label: 'Destinations' },
-  { icon: 'rating', value: '4.8', label: 'Average Rating' },
-  { icon: 'experiences', value: '10K+', label: 'Experiences' },
-];
 
 const withSize = (Icon: React.ElementType) => {
   const SizedIcon = ({ size = 16, className }: { size?: number; className?: string }) => (
@@ -57,27 +37,15 @@ const withSize = (Icon: React.ElementType) => {
   return SizedIcon;
 };
 
-const Search = withSize(SearchRoundedIcon);
-const Globe2 = withSize(PublicRoundedIcon);
-const MapPin = withSize(LocationOnOutlinedIcon);
-const Star = withSize(StarRoundedIcon);
-const Camera = withSize(PhotoCameraOutlinedIcon);
 const ChevronRight = withSize(KeyboardArrowRightRoundedIcon);
 const Send = withSize(SendRoundedIcon);
-
-const HERO_STAT_ICON_MAP: Record<ExploreHeroStat['icon'], React.ElementType> = {
-  countries: Globe2,
-  destinations: MapPin,
-  rating: Star,
-  experiences: Camera,
-};
 
 const mockCountries: DestinationCountry[] = [
   {
     id: 'france',
     slug: 'france',
     name: 'France',
-    imageUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=300',
+    imageUrl: '/img/destinations/paris.jpg',
     cityCount: 12,
     tourCount: 125,
     continent: 'Europe',
@@ -87,52 +55,34 @@ const mockCountries: DestinationCountry[] = [
     id: 'japan',
     slug: 'japan',
     name: 'Japan',
-    imageUrl: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=300',
+    imageUrl: '/img/hero/japan1.jpg',
     cityCount: 8,
     tourCount: 98,
     continent: 'Asia',
     priceFrom: 699,
   },
-  {
-    id: 'italy',
-    slug: 'italy',
-    name: 'Italy',
-    imageUrl: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=300',
-    cityCount: 15,
-    tourCount: 112,
-    continent: 'Europe',
-    priceFrom: 649,
-  },
+
   {
     id: 'turkey',
     slug: 'turkey',
     name: 'Turkey',
-    imageUrl: 'https://images.unsplash.com/photo-1604113784303-aba0e4ec4e9d?q=80&w=300',
+    imageUrl: '/img/hero/istanbul.jpeg',
     cityCount: 12,
     tourCount: 86,
     continent: 'Asia',
     priceFrom: 549,
   },
   {
-    id: 'thailand',
-    slug: 'thailand',
-    name: 'Thailand',
-    imageUrl: 'https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=300',
+    id: 'maldives',
+    slug: 'maldives',
+    name: 'Maldives',
+    imageUrl: '/img/hero/maldive3.jpeg',
     cityCount: 9,
     tourCount: 70,
     continent: 'Asia',
     priceFrom: 549,
   },
-  {
-    id: 'usa',
-    slug: 'usa',
-    name: 'USA',
-    imageUrl: 'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?q=80&w=300',
-    cityCount: 20,
-    tourCount: 95,
-    continent: 'Americas',
-    priceFrom: 799,
-  },
+  
 ];
 
 const mockTravelStyles: TravelStyle[] = [
@@ -237,15 +187,24 @@ const formatEnum = (value?: string) =>
 
 const isTourSaved = (tour: Tour) => Boolean(tour.meLiked?.[0]?.myFavorite);
 
-const mapTourToTopPlace = (tour: Tour): TopPlace => ({
-  id: tour._id,
-  tourId: tour._id,
-  name: `${tour.tourTitle}`,
-  imageUrl: resolveTourImage(tour.tourImages?.[0]),
-  rating: tour.tourRating || tour.tourRank || 4.8,
-  priceFrom: tour.tourPrice || 0,
-  isSaved: isTourSaved(tour),
-});
+const topPlaceImageOverride = (tourTitle: string, defaultImage: string): string => {
+  const t = tourTitle.toLowerCase();
+  if (t.includes('antali')) return '/img/hero/Greece.jpeg';
+  return defaultImage;
+};
+
+const mapTourToTopPlace = (tour: Tour): TopPlace => {
+  const defaultImage = resolveTourImage(tour.tourImages?.[0]);
+  return {
+    id: tour._id,
+    tourId: tour._id,
+    name: `${tour.tourTitle}`,
+    imageUrl: topPlaceImageOverride(tour.tourTitle || '', defaultImage),
+    rating: tour.tourRating || tour.tourRank || 4.8,
+    priceFrom: tour.tourPrice || 0,
+    isSaved: isTourSaved(tour),
+  };
+};
 
 const mapTourToRecommended = (tour: Tour): RecommendedTour => ({
   id: tour._id,
@@ -263,11 +222,14 @@ const mapTourToRecommended = (tour: Tour): RecommendedTour => ({
 export default function ExploreListPage() {
   const router = useRouter();
   const user = useReactiveVar(userVar);
-  const [searchQuery, setSearchQuery] = useState('');
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
   const topPlacesInput = useMemo(() => toursInput('tourRank', 4), []);
   const recommendedInput = useMemo(() => toursInput('tourLikes', 4), []);
+  const allToursInput = useMemo(
+    () => ({ page: 1, limit: 999, sort: 'createdAt', direction: Direction.DESC, search: {} }),
+    [],
+  );
 
   const { data: topPlacesData, refetch: refetchTopPlaces } = useQuery(GET_TOURS, {
     fetchPolicy: 'cache-and-network',
@@ -279,24 +241,39 @@ export default function ExploreListPage() {
     variables: { input: recommendedInput },
   });
 
+  const { data: allToursCountData } = useQuery(GET_TOURS, {
+    fetchPolicy: 'cache-and-network',
+    variables: { input: allToursInput },
+  });
+
   const [likeTargetTour] = useMutation(LIKE_TARGET_TOUR);
+
+  const allToursList: Tour[] = allToursCountData?.getTours?.list ?? [];
+
+  const countByDestination = useMemo(() => {
+    const map: Partial<Record<string, number>> = {};
+    allToursList.forEach((t) => { map[t.tourDestination] = (map[t.tourDestination] ?? 0) + 1; });
+    return map;
+  }, [allToursList]);
+
+  const countByType = useMemo(() => {
+    const map: Partial<Record<string, number>> = {};
+    allToursList.forEach((t) => { map[t.tourType] = (map[t.tourType] ?? 0) + 1; });
+    return map;
+  }, [allToursList]);
+
+  const countriesWithCount = mockCountries.map((c) => ({
+    ...c,
+    tourCount: countByDestination[c.slug.toUpperCase()] ?? c.tourCount,
+  }));
+
+  const stylesWithCount = mockTravelStyles.map((s) => ({
+    ...s,
+    tourCount: countByType[s.slug] ?? s.tourCount,
+  }));
 
   const topPlaces = ((topPlacesData?.getTours?.list || []) as Tour[]).map(mapTourToTopPlace);
   const recommendedTours = ((recommendedToursData?.getTours?.list || []) as Tour[]).map(mapTourToRecommended);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const query = searchQuery.trim();
-    const input = {
-      page: 1,
-      limit: 9,
-      sort: 'createdAt',
-      direction: Direction.DESC,
-      search: query ? { text: query } : {},
-    };
-
-    void router.push(`/tours?input=${JSON.stringify(input)}`);
-  };
 
   const toggleSavedTour = async (id: string) => {
     try {
@@ -331,46 +308,13 @@ export default function ExploreListPage() {
         <div
           className={styles.heroBg}
           style={{
-            backgroundImage:
-              "url('/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png')",
+            backgroundImage: "url('/img/hero/Greece.jpeg')",
           }}
         />
+        <div className={styles.heroOverlay} />
 
         <div className={styles.heroContent}>
-          <span className={styles.heroEyebrow}>Explore Destinations</span>
-          <h1 className={styles.heroTitle}>Explore the World</h1>
-          <p className={styles.heroSubtitle}>
-            Discover amazing places, curated experiences and unforgettable journeys.
-          </p>
-
-          <form className={styles.heroSearchRow} onSubmit={handleSearchSubmit}>
-            <Search size={16} />
-            <input
-              className={styles.heroSearchInput}
-              type="text"
-              placeholder="Where do you want to go?"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <button type="submit" className={styles.heroSearchBtn}>
-              Search
-            </button>
-          </form>
-
-          <div className={styles.heroStatsRow}>
-            {heroStats.map((stat) => {
-              const Icon = HERO_STAT_ICON_MAP[stat.icon];
-              return (
-                <div className={styles.heroStatItem} key={stat.label}>
-                  <Icon size={18} className={styles.heroStatIcon} />
-                  <div>
-                    <div className={styles.heroStatValue}>{stat.value}</div>
-                    <div className={styles.heroStatLabel}>{stat.label}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <h2 className={styles.heroTitle}>Where to next?</h2>
         </div>
       </div>
 
@@ -386,9 +330,10 @@ export default function ExploreListPage() {
           </div>
 
           <div className={styles.topPlacesGrid}>
-            {topPlaces.map((place) => (
+            {topPlaces.map((place, i) => (
               <TopPlaceCard
                 place={place}
+                isHero={i === 0}
                 onToggleSave={toggleSavedTour}
                 key={place.id}
               />
@@ -407,7 +352,7 @@ export default function ExploreListPage() {
           </div>
 
           <div className={styles.countryRow}>
-            {mockCountries.map((country) => (
+            {countriesWithCount.map((country) => (
               <CountryCompactCard country={country} key={country.id} />
             ))}
           </div>
@@ -424,7 +369,7 @@ export default function ExploreListPage() {
           </div>
 
           <div className={styles.styleGrid}>
-            {mockTravelStyles.map((style) => (
+            {stylesWithCount.map((style) => (
               <TravelStyleCard style={style} key={style.id} />
             ))}
           </div>
@@ -472,7 +417,7 @@ export default function ExploreListPage() {
         <div className={styles.newsletterStrip}>
           <div className={styles.newsletterTextWrap}>
             <div className={styles.newsletterIconWrap}>
-              <Send size={18} />
+              <Send size={20} />
             </div>
             <h3 className={styles.newsletterTitle}>
               Get travel inspiration delivered to your inbox

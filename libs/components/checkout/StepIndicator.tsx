@@ -11,7 +11,6 @@ interface StepIndicatorProps {
 const STEPS: { id: CheckoutStep; label: string }[] = [
   { id: 'details', label: 'Details' },
   { id: 'payment', label: 'Payment' },
-  { id: 'confirm', label: 'Confirm' },
 ];
 
 export default function StepIndicator({ currentStep }: StepIndicatorProps) {

@@ -114,6 +114,19 @@ const MyPage: NextPage = () => {
 	} else {
 		return (
 			<div id="my-page" style={{ position: 'relative' }}>
+				{/* ── Hero ── */}
+				<section className={'mypage-hero'}>
+					<div className={'mypage-hero__bg'} />
+					<div className={'mypage-hero__overlay'} />
+					<div className={'mypage-hero__inner'}>
+						<div className={'mypage-hero__content'}>
+							<span className={'mypage-hero__eyebrow'}>Your Dashboard</span>
+							<h1>My Page</h1>
+							<p>Manage your saved tours, bookings, and profile.</p>
+						</div>
+					</div>
+				</section>
+
 				<div className="container">
 					<Stack className={'my-page'}>
 						<Stack className={'back-frame'}>

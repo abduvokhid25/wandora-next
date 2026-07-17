@@ -6,29 +6,15 @@
     min-height: 360px;
     padding: 88px 18px 42px;
     overflow: hidden;
-    background-color: #f6ecdf;
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
-    color: #0b1b33;
 
     &::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(255, 250, 243, 0.76) 46%,
-        rgba(255, 246, 235, 0.26) 100%
-      );
-      z-index: 0;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      height: 32%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+      background: rgba(0, 0, 0, 0.48);
       z-index: 0;
     }
 
@@ -45,8 +31,8 @@
 
     strong {
       max-width: 330px;
-      color: #111a3d;
-      font-family: Georgia, 'Times New Roman', serif;
+      color: #fff;
+      font-family: $font;
       font-size: 42px;
       font-weight: 800;
       line-height: 1.04;
@@ -56,7 +42,7 @@
     span {
       max-width: 310px;
       margin-top: 14px;
-      color: #3f4658;
+      color: rgba(255, 255, 255, 0.85);
       font-family: $font;
       font-size: 15px;
       font-weight: 600;

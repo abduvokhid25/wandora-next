@@ -1,6 +1,6 @@
 #pc-wrap {
   .faq-page {
-    background: #f8f7f4;
+    background: #F8FAFC;
     padding: 0 0 80px;
 
     .faq-breadcrumb {
@@ -17,20 +17,7 @@
 
     .faq-hero {
       text-align: center;
-      padding: 48px 40px 36px;
-
-      h1 {
-        font-family: Georgia, serif;
-        font-size: 42px;
-        font-weight: 800;
-        color: #111a3d;
-        margin: 0 0 12px;
-      }
-      p {
-        font-size: 16px;
-        color: #4a5568;
-        margin: 0 0 28px;
-      }
+      padding: 36px 40px 28px;
 
       .faq-search {
         max-width: 520px;
@@ -108,8 +95,8 @@
 
         .faq-item {
           background: #fff;
-          border-radius: 14px;
-          border: 1.5px solid #e5e7eb;
+          border-radius: 16px;
+          border: 1px solid #F1F5F9;
           overflow: hidden;
           transition: border-color 0.2s;
 

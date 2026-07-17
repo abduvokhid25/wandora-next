@@ -7,6 +7,7 @@ import { TopPlace } from '../../types/explore/explore.types';
 
 interface TopPlaceCardProps {
   place: TopPlace;
+  isHero?: boolean;
   onToggleSave?: (id: string) => void;
 }
 
@@ -20,11 +21,15 @@ const withSize = (Icon: React.ElementType) => {
 const Heart = withSize(FavoriteBorderRoundedIcon);
 const Star = withSize(StarRoundedIcon);
 
-export default function TopPlaceCard({ place, onToggleSave }: TopPlaceCardProps) {
+export default function TopPlaceCard({ place, isHero = false, onToggleSave }: TopPlaceCardProps) {
   return (
     <a href={`/tours/detail?id=${place.tourId}`} className={styles.topPlaceCard}>
       <img src={place.imageUrl} alt={place.name} />
       <div className={styles.topPlaceOverlay} />
+
+      {isHero && (
+        <span className={styles.heroCardBadge}>Featured Destination</span>
+      )}
 
       <button
         className={`${styles.topPlaceFavoriteBtn} ${place.isSaved ? styles.saved : ''}`}
@@ -34,17 +39,21 @@ export default function TopPlaceCard({ place, onToggleSave }: TopPlaceCardProps)
         }}
         aria-label={place.isSaved ? 'Remove from saved' : 'Save place'}
       >
-        <Heart size={13} fill={place.isSaved ? 'currentColor' : 'none'} />
+        <Heart size={14} fill={place.isSaved ? 'currentColor' : 'none'} />
       </button>
 
       <div className={styles.topPlaceContent}>
-        <div className={styles.topPlaceHeaderRow}>
-          <span className={styles.topPlaceName}>{place.name}</span>
-          <span className={styles.topPlaceRating}>
-            <Star size={11} className={styles.star} fill="currentColor" />
-            {place.rating}
-          </span>
-        </div>
+        {isHero ? (
+          <h3 className={styles.heroCardTitle}>{place.name}</h3>
+        ) : (
+          <div className={styles.topPlaceHeaderRow}>
+            <span className={styles.topPlaceName}>{place.name}</span>
+            <span className={styles.topPlaceRating}>
+              <Star size={11} className={styles.star} fill="currentColor" />
+              {place.rating}
+            </span>
+          </div>
+        )}
         <div className={styles.topPlacePrice}>From ${place.priceFrom}</div>
       </div>
     </a>

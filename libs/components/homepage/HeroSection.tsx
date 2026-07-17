@@ -9,46 +9,40 @@ import HeroNavbar from "./HeroNavbar";
 import HeaderFilter from "./HeaderFilter";
 
 const destinations = [
-  {
-    id: 1,
-    region: "Japan Alps",
-    name: "Nagano\nPrefecture",
-    desc: "A breathtaking destination surrounded by majestic mountains, ancient temples, and world-class ski resorts.",
-    image: "/img/hero/hero-2.jpg",
-  },{
-      id: 2,
-    region: "Bali · Indonesia",
-    name: "Bali\nIsland",
-    desc: "A tropical paradise known for its stunning beaches, vibrant culture, and lush rice terraces.",
-    image: "/img/hero/herobali.png",
+ {
+      id: 1,
+    name: "Maldives · Islands",
+    region: "Maldive\nIslands",
+    desc: "Unplug from the world and step into pure paradise. Experience private overwater villas, crystal-clear turquoise lagoons, and bespoke coral reef excursions tailored entirely to your pace.",
+    image: "/img/hero/maldiv.jpg",
   },
    {
-    id: 3,
-    region: "Istanbul · Turkey",
-    name: "Istanbul\nCity",
-    desc: "A timeless city where East meets West, blending magnificent Ottoman architecture, vibrant bazaars, and breathtaking Bosphorus views.",
-    image: "/img/hero/hero-1.jpg",
+    id: 2,
+    name: "Tokyo · Japan",
+    region: "Tokyo\nCity",
+    desc: "A breathtaking destination surrounded by majestic mountains, ancient temples, and world-class ski resorts.",
+    image: "/img/hero/tokyo2.jpg",
   },
   {
     id: 3,
-    region: "Switzerland Alps",
-    name: "Saint\nAntonien",
+    name: "Bali — Tropical Sanctuary & Soul",
+    region: "Bali\nIndonesia",
     desc: "Tucked away in the Swiss Alps, offering an idyllic retreat for those seeking tranquility and adventure alike.",
-    image: "/img/hero/hero-3.jpg",
+    image: "/img/hero/Bali1.jpg",
   },
   {
     id: 4,
-    region: "Sahara Desert · Morocco",
-    name: "Marrakech\nMeronda",
+    name: "Morocco — Desert & Culture",
+    region: "Morocco",
     desc: "An enchanting blend of vibrant souks, stunning architecture, and the vast golden dunes of the Sahara.",
-    image: "/img/hero/hero-4.jpg",
+    image: "/img/hero/morocco.jpg",
   },
   {
     id: 5,
-    region: "Sierra Nevada · USA",
-    name: "Yosemite\nNational Park",
-    desc: "Home to towering waterfalls, ancient giant sequoias, and some of the most breathtaking vistas in North America.",
-    image: "/img/hero/hero-5.jpg",
+    name: "Spain — Culture & Coastal Elegance",
+    region: "Spain\nCity & Coast",
+    desc: "Home to stunning architecture, vibrant culture, and beautiful coastlines, Spain offers a diverse range of experiences for every traveler.",
+    image: "/img/hero/Spain.jpg",
   },
 ];
 

@@ -25,14 +25,12 @@ const withLayoutBasic = (Component: any) => {
 		const hasCustomPageHero =
 			router.pathname === '/tours' ||
 			router.pathname === '/explore' ||
+			router.pathname === '/planner' ||
+			router.pathname === '/guides' ||
 			router.pathname === '/guides/detail' ||
-			router.pathname === '/cs' ||
-			router.pathname === '/faq' ||
-			router.pathname === '/terms' ||
-			router.pathname === '/privacy' ||
-			router.pathname === '/about';
+			router.pathname === '/mypage';
 		const hidePageHero = hasCustomPageHero || router.pathname === '/login' || router.pathname === '/signup';
-		const pageHeroImage = '/img/hero/ChatGPT Image Jun 18, 2026, 10_11_04 PM.png';
+		const pageHeroImage = '/img/hero/Greece.jpeg';
 
 		const memoizedValues = useMemo(() => {
 			let title = '',

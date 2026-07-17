@@ -1,6 +1,6 @@
 #pc-wrap {
 	#member-page {
-		background: #f6f6f6;
+		background: #F8FAFC;
 		.container {
 			.member-page {
 				position: relative;
@@ -14,19 +14,17 @@
 					display: flex;
 					flex-direction: row;
 					margin: 100px 0 200px 0;
-					border-radius: 12px;
-					border: 1px solid #c4c4c4;
+					border-radius: 20px;
 					background: #fff;
-					box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+					box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
 					.left-config {
 						position: relative;
 						padding: 0 0 0 0;
 						width: 266px;
 						height: 700px;
-						border-radius: 12px;
+						border-radius: 16px;
 						background: #fff;
-						border: 1px solid rgba(196, 196, 196, 0.79);
-						box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+						box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 						margin: 180px 20px 40px 20px;
 						.profile {
 							margin-top: 5px;
@@ -124,8 +122,8 @@
 									}
 									.focus {
 										height: 50px;
-										background: #000000;
-										border-radius: 10px;
+										background: #0F172A;
+										border-radius: 999px;
 										p {
 											font-size: 14px;
 											color: #ffffff;

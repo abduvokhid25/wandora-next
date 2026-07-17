@@ -768,6 +768,43 @@ $font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 // ---------------------------------
+// Stripe payment step
+// ---------------------------------
+.paymentLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 0;
+  color: $color-text-light;
+  font-size: 14px;
+}
+
+.paymentLoadingSpinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $color-border;
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.paymentError {
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-danger;
+  background: rgba($color-danger, 0.06);
+  border: 1px solid rgba($color-danger, 0.2);
+  border-radius: $radius-sm;
+  padding: 12px 16px;
+  margin: 16px 0 0;
+}
+
+// ---------------------------------
 // Inline checkout auth modal
 // ---------------------------------
 .authModalOverlay {

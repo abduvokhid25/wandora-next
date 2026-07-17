@@ -1,6 +1,7 @@
 #pc-wrap {
 	#community-list-page {
 		position: relative;
+		background: #F8FAFC;
 		.container {
 			padding-top: 100px;
 			flex-direction: column;
@@ -15,10 +16,10 @@
 					padding: 30px 15px 57px 21px;
 					margin-top: 100px;
 					margin-bottom: 50px;
-					border-radius: 12px;
-					border: 1px solid rgba(196, 196, 196, 0.79);
+					border-radius: 16px;
+					border: none;
 					background: #fff;
-					box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+					box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
 					.image-info {
 						width: 100%;
 						flex-direction: row;
@@ -47,10 +48,10 @@
 						padding: 0;
 						justify-content: center;
 						align-items: center;
-						border-radius: 6px;
-						border: 1px solid #181a20;
+						border-radius: 999px;
+						border: 1px solid #E2E8F0;
 						margin-bottom: 10px;
-						color: #181a20;
+						color: #475569;
 						font-family: $font;
 						font-size: 14px;
 						font-style: normal;
@@ -64,9 +65,10 @@
 						padding: 0;
 						justify-content: center;
 						align-items: center;
-						background-color: #000000;
+						background-color: #0F172A;
 						color: #ffffff;
-						border-radius: 6px;
+						border-radius: 999px;
+						border: none;
 						margin-bottom: 10px;
 						font-family: $font;
 						font-size: 14px;
@@ -114,8 +116,8 @@
 							.right {
 								width: 91px;
 								height: 32px;
-								border-radius: 4px;
-								background: #eb6753;
+								border-radius: 8px;
+								background: #0F172A;
 								color: #fff;
 								font-family: $font;
 								font-size: 13px;
@@ -140,8 +142,9 @@
 				height: auto;
 				gap: 75px;
 				padding: 30px 9px 28px 9px;
-				border-radius: 10px;
-				border: 1px solid #c4c4c4;
+				border-radius: 16px;
+				border: 1px solid #F1F5F9;
+				box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
 				.similar-articles-title {
 					padding-left: 56px;
 					color: #000;

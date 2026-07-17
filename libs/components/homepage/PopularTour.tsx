@@ -120,8 +120,9 @@ const PopularTours = (props: PopularToursProps) => {
 						) : (
 							<Swiper
 								className={'trend-tour-swiper'}
+								direction={'horizontal'}
 								slidesPerView={'auto'}
-								spaceBetween={15}
+								spaceBetween={24}
 								modules={[Autoplay, Navigation, Pagination]}
 								navigation={{
 									nextEl: '.swiper-trend-next',

@@ -27,6 +27,7 @@ const ToursHero = ({ searchText = '', onSearch }: ToursHeroProps) => {
 	return (
 		<section className="tours-hero">
 			<div className="tours-hero__bg" />
+			<div className="tours-hero__overlay" />
 			<Stack className="container tours-hero__inner">
 				<motion.div
 					className="tours-hero__content"

@@ -417,3 +417,26 @@ export const SEND_MESSAGE = gql`
     }
   }
 `;
+
+/**************************
+ *        PAYMENT         *
+ *************************/
+
+export const CREATE_PAYMENT_INTENT = gql`
+  mutation CreatePaymentIntent($input: CreatePaymentInput!) {
+    createPaymentIntent(input: $input) {
+      clientSecret
+      paymentIntentId
+      amount
+      currency
+    }
+  }
+`;
+
+export const CONFIRM_PAYMENT = gql`
+  mutation ConfirmPayment($paymentIntentId: String!) {
+    confirmPayment(paymentIntentId: $paymentIntentId) {
+      status
+    }
+  }
+`;

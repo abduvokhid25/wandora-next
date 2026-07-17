@@ -28,30 +28,19 @@ const TopDestinationCard = ({ destination, isHero = false }: TopDestinationCardP
   };
 
   return (
-	    <div
-	      className={`destination-card${isHero ? ' destination-card--hero' : ''}`}
-	      style={{ backgroundImage: `url(${destination.image})` }}
-	      onClick={handleClick}
-	    >
-	      <div className={'card-overlay'} />
-	      <span className={'card-country-pill'}>{destination.country}</span>
-	      <div className={'card-info'}>
-	        <div className={'card-text'}>
-	          <span className={'card-name'}>{destination.name}</span>
-	          {isHero && destination.description && (
-	            <span className={'card-description'}>{destination.description}</span>
-	          )}
-	          <span className={'card-stats'}>
-	            <span><LocationOnIcon /> {destination.tours} Tours</span>
-	            <span><StarIcon /> {destination.rating?.toFixed(1) || '4.8'}</span>
-	            <span>From <b>${destination.price || 499}</b></span>
-	          </span>
-	        </div>
-	        <div className={'card-arrow'}>
-	          <NorthEastIcon />
-	        </div>
-	      </div>
-	    </div>
+    <div
+      className={`destination-card${isHero ? ' destination-card--hero' : ''}`}
+      style={{ backgroundImage: `url(${destination.image})` }}
+      onClick={handleClick}
+    >
+      <div className={'card-overlay'} />
+      <div className={'card-info'}>
+        <div className={'card-text'}>
+          <span className={'card-country-label'}>{destination.country.toUpperCase()}</span>
+          <span className={'card-name'}>{destination.name}</span>
+        </div>
+      </div>
+    </div>
   );
 };
 

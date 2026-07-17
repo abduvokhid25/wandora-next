@@ -22,32 +22,29 @@ const Planner: NextPage = () => {
   return (
     <div className={'planner-page'}>
       {/* ── Hero ── */}
-      <div className={'planner-hero'}>
-        <div className={'planner-hero__left'}>
-          <h1 className={'planner-hero__title'}>
-            AI Travel Planner&nbsp;
-            <AutoAwesomeRoundedIcon className={'planner-hero__spark'} />
-          </h1>
-          <p className={'planner-hero__sub'}>
-            Tell us your preferences and let AI create<br />the perfect trip just for you.
-          </p>
-        </div>
-        <div className={'planner-hero__right'}>
-          <div
-            className={'planner-hero__img'}
-            style={{ backgroundImage: `url('/img/hero/ChatGPT Image Jun 15, 2026, 01_59_14 AM.png')` }}
-          />
+      <section className={'planner-hero'}>
+        <div className={'planner-hero__bg'} />
+        <div className={'planner-hero__overlay'} />
+        <div className={'planner-hero__inner'}>
+          <div className={'planner-hero__content'}>
+            <span className={'planner-hero__eyebrow'}>
+              <AutoAwesomeRoundedIcon />
+              AI-Powered Planning
+            </span>
+            <h1>Plan Your Perfect Trip</h1>
+            <p>Tell us your preferences and let AI craft a personalised itinerary — from hidden gems to iconic landmarks.</p>
+          </div>
           <div className={'planner-powered-card'}>
             <div className={'planner-powered-card__icon'}>
               <SmartToyOutlinedIcon />
             </div>
             <div className={'planner-powered-card__text'}>
               <strong>Powered by AI</strong>
-              <span>Our AI analyzes thousands of travel experiences to build your perfect trip.</span>
+              <span>Thousands of travel experiences analysed for you.</span>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── Mode Selector ── */}
       <ModeSelector mode={mode} setMode={setMode} />

@@ -11,7 +11,7 @@ const destinations = [
 		tours: 32,
 		rating: 4.8,
 		price: 499,
-		image: '/img/destinations/istanbul.jpg',
+		image: '/img/hero/instanbul.jpg',
 	},
 	{
 		_id: '2',
@@ -39,24 +39,6 @@ const destinations = [
 		rating: 4.8,
 		price: 899,
 		image: '/img/destinations/maldiv2.jpg',
-	},
-	{
-		_id: '5',
-		name: 'Dubai',
-		country: 'UAE',
-		tours: 41,
-		rating: 4.9,
-		price: 649,
-		image: '/img/destinations/dubai.jpg',
-	},
-	{
-		_id: '6',
-		name: 'Barcelona',
-		country: 'Spain',
-		tours: 22,
-		rating: 4.6,
-		price: 529,
-		image: '/img/destinations/barcelona.jpg',
 	},
 ];
 
@@ -88,49 +70,40 @@ const TopDestinations = () => {
 	}
 
 	return (
-    <Stack className={'top-destinations'}>
-        <Stack className={'container'}>
-	            <div className={'section-title'}>
-	                <span>Explore The World</span>
-	                <h2>Explore Top Destinations</h2>
-	                <p>Handpicked places for your next adventure</p>
-	                <div className={'title-divider'}><i /></div>
-	            </div>
-	            
-	            <div className={'destination-grid'}>
-	                {/* 1-Ustun: Chapdagi Katta Karta */}
-	                <div className={'dest-card-hero card-1'}>
-	                    <TopDestinationCard destination={destinations[0]} isHero />
-	                </div>
+		<Stack className={'top-destinations'}>
+			<Stack className={'container'}>
+				<div className={'section-title'}>
+					<span>Explore The World</span>
+					<h2>Explore Top Destinations</h2>
+					<p>Handpicked places for your next adventure</p>
+					<div className={'title-divider'}><i /></div>
+				</div>
 
-	                {/* 2-Ustun: Ikkita kichik karta */}
-	                <div className={'dest-card-sm card-2'}>
-	                    <TopDestinationCard destination={destinations[1]} />
-	                </div>
-	                <div className={'dest-card-sm card-3'}>
-	                    <TopDestinationCard destination={destinations[2]} />
-	                </div>
+				<div className={'destination-grid'}>
+					{/* Left: Big hero card spanning 2 rows */}
+					<div className={'dest-slot card-1'}>
+						<TopDestinationCard destination={destinations[0]} isHero />
+					</div>
+					{/* Top right: 2 equal small cards */}
+					<div className={'dest-slot card-2'}>
+						<TopDestinationCard destination={destinations[1]} />
+					</div>
+					<div className={'dest-slot card-3'}>
+						<TopDestinationCard destination={destinations[2]} />
+					</div>
+					{/* Bottom right: 1 wide card spanning 2 columns */}
+					<div className={'dest-slot card-4'}>
+						<TopDestinationCard destination={destinations[3]} isHero />
+					</div>
+				</div>
 
-	                {/* 3-Ustun: O'ngdagi Katta Karta */}
-	                <div className={'dest-card-hero card-4'}>
-	                    <TopDestinationCard destination={destinations[3]} isHero />
-	                </div>
-
-	                {/* 4-Ustun: Oxirgi ikkita kichik karta */}
-	                <div className={'dest-card-sm card-5'}>
-	                    <TopDestinationCard destination={destinations[4]} />
-	                </div>
-	                <div className={'dest-card-sm card-6'}>
-	                    <TopDestinationCard destination={destinations[5]} />
-	                </div>
-	            </div>
-	            <button className={'view-all-destinations'} type={'button'}>
-	                <span>View All Destinations</span>
-	                <span>→</span>
-	            </button>
-        </Stack>
-    </Stack>
-);
+				<button className={'view-all-destinations'} type={'button'}>
+					<span>View All Destinations</span>
+					<span>→</span>
+				</button>
+			</Stack>
+		</Stack>
+	);
 };
 
 export default TopDestinations;

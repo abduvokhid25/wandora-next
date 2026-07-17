@@ -2,7 +2,7 @@
   .contact-page {
     padding: 0;
     width: 100%;
-    background: #f8f7f4;
+    background: #F8FAFC;
 
     .contact-breadcrumb {
       max-width: 1280px;
@@ -32,7 +32,7 @@
 
       .contact-left {
         h1 {
-          font-family: Georgia, serif;
+          font-family: $font;
           font-size: 38px;
           font-weight: 800;
           color: #111a3d;
@@ -135,9 +135,9 @@
 
         .contact-form-card {
           background: #fff;
-          border-radius: 20px;
+          border-radius: 16px;
           padding: 36px;
-          box-shadow: 0 2px 24px rgba(13, 20, 37, 0.07);
+          box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
 
           .form-row {
             display: grid;
@@ -159,7 +159,7 @@
 
             input,
             textarea {
-              border: 1.5px solid #e5e7eb;
+              border: 1.5px solid #E2E8F0;
               border-radius: 10px;
               padding: 12px 16px;
               font-size: 14px;
@@ -181,7 +181,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: #111a3d;
+            background: #0F172A;
             color: #fff;
             border: none;
             border-radius: 12px;

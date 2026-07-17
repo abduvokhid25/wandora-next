@@ -2,10 +2,9 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
+import { useQuery, useReactiveVar } from '@apollo/client';
 import { useRouter } from 'next/router';
 import { userVar } from '../../../apollo/store';
-import { CREATE_BOOKING } from '../../../apollo/user/mutation';
 import { GET_TOUR } from '../../../apollo/user/query';
 import { getJwtToken, updateUserInfo } from '../../auth';
 import { REACT_APP_API_URL } from '../../config';
@@ -16,27 +15,17 @@ import StepIndicator from './StepIndicator';
 import OrderSummary from './OrderSummary';
 import DetailsStep from './steps/DetailsStep';
 import PaymentStep from './steps/PaymentStep';
-import ConfirmStep from './steps/ConfirmStep';
 import SuccessState from './SuccessState';
 import { formatDateRange, parseDateInput } from './DateUtils';
 import {
-  BookingMutationResponse,
   BookingConfirmation,
   BookingSummaryTour,
-  CardDetails,
   CheckoutStep,
   ContactDetails,
   GuestCounts,
-  PaymentMethodId,
-  PaymentMethodOption,
   PriceBreakdown,
 } from '../../types/checkout/checkout.types';
 
-const paymentMethods: PaymentMethodOption[] = [
-  { id: 'card', label: 'Credit / Debit Card', description: 'Visa, Mastercard, Amex' },
-  { id: 'payme', label: 'Payme', description: 'Pay with your Payme wallet' },
-  { id: 'click', label: 'Click', description: 'Pay with your Click account' },
-];
 
 function calculatePriceBreakdown(
   pricePerPerson: number,
@@ -80,12 +69,6 @@ const INITIAL_CONTACT: ContactDetails = {
   specialRequests: '',
 };
 
-const INITIAL_CARD: CardDetails = {
-  cardNumber: '',
-  expiry: '',
-  cvc: '',
-  nameOnCard: '',
-};
 
 const INITIAL_GUESTS: GuestCounts = {
   adults: 2,
@@ -103,19 +86,14 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
   const router = useRouter();
   const user = useReactiveVar(userVar);
   const [step, setStep] = useState<CheckoutStep>('details');
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
-  const [submitError, setSubmitError] = useState('');
 
   const [contactDetails, setContactDetails] = useState<ContactDetails>(INITIAL_CONTACT);
   const [guestCounts, setGuestCounts] = useState<GuestCounts>(INITIAL_GUESTS);
   const [startDate, setStartDate] = useState('');
-  const [selectedMethod, setSelectedMethod] = useState<PaymentMethodId>('card');
-  const [cardDetails, setCardDetails] = useState<CardDetails>(INITIAL_CARD);
 
   const checkoutTourId =
     tourId || (router.query.tourId as string | undefined) || (router.query.id as string | undefined);
-  const [createBooking] = useMutation(CREATE_BOOKING);
   const { data, loading: tourLoading, error: tourError } = useQuery(GET_TOUR, {
     fetchPolicy: 'network-only',
     variables: { input: checkoutTourId },
@@ -154,47 +132,12 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
     }
   }, [router.isReady, router.query.date, router.query.guests]);
 
-  const handleConfirm = async () => {
-    if (!checkoutTourId || !startDate) {
-      setSubmitError('Please select your travel date before confirming.');
-      return;
-    }
-
-    const isAuthenticated = Boolean(user?._id || getJwtToken());
-    if (!isAuthenticated) {
-      await router.push(`/login?redirect=${encodeURIComponent(router.asPath)}`);
-      return;
-    }
-
-    try {
-      setSubmitError('');
-      setIsSubmitting(true);
-      const result = await createBooking({
-        variables: {
-          input: {
-            tourId: checkoutTourId,
-            travelDate: new Date(`${startDate}T00:00:00`).toISOString(),
-            guestCount: totalGuests,
-          },
-        },
-      });
-
-      const booking = result?.data?.createBooking as BookingMutationResponse | undefined;
-      if (!booking?._id) {
-        throw new Error('Booking could not be created. Please try again.');
-      }
-
-      setConfirmation({
-        bookingId: booking._id,
-        confirmedAt: booking.createdAt || new Date().toISOString(),
-        contactEmail: contactDetails.email,
-      });
-    } catch (error: any) {
-      const graphQLError = error?.graphQLErrors?.[0]?.message;
-      setSubmitError(graphQLError || error?.message || 'Booking failed. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handlePaymentSuccess = (bookingId: string) => {
+    setConfirmation({
+      bookingId,
+      confirmedAt: new Date().toISOString(),
+      contactEmail: contactDetails.email,
+    });
   };
 
   if (confirmation) {
@@ -251,31 +194,14 @@ export default function CheckoutPage({ tourId }: CheckoutPageProps) {
             />
           )}
 
-          {step === 'payment' && (
+          {step === 'payment' && checkoutTourId && (
             <PaymentStep
-              paymentMethods={paymentMethods}
-              selectedMethod={selectedMethod}
-              onSelectMethod={setSelectedMethod}
-              cardDetails={cardDetails}
-              onCardDetailsChange={setCardDetails}
-              onBack={() => setStep('details')}
-              onContinue={() => setStep('confirm')}
-            />
-          )}
-
-          {step === 'confirm' && (
-            <ConfirmStep
-              contactDetails={contactDetails}
-              guestCounts={guestCounts}
-              dateRangeLabel={dateRangeLabel}
-              selectedMethod={selectedMethod}
+              tourId={checkoutTourId}
+              travelDate={startDate}
+              totalGuests={totalGuests}
               priceBreakdown={priceBreakdown}
-              onEditDetails={() => setStep('details')}
-              onEditPayment={() => setStep('payment')}
-              onBack={() => setStep('payment')}
-              onConfirm={handleConfirm}
-              isSubmitting={isSubmitting}
-              errorMessage={submitError}
+              onBack={() => setStep('details')}
+              onSuccess={handlePaymentSuccess}
             />
           )}
         </div>

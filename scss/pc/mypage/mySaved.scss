@@ -37,9 +37,9 @@
 				width: 100%;
 				height: auto;
 				padding: 30px;
-				border-radius: 12px;
-				border: 1px solid rgba(196, 196, 196, 0.79);
-				box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+				border-radius: 16px;
+				border: 1px solid #F1F5F9;
+				box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
 				.list-title-box {
 					width: 100%;
 					height: 60px;
@@ -47,7 +47,7 @@
 					align-items: center;
 					padding: 0px 30px;
 					border-radius: 12px;
-					background: #f6f6f6;
+					background: #F8FAFC;
 					p {
 						color: #181a20;
 						font-family: $font;
@@ -70,7 +70,7 @@
 					align-items: center;
 					justify-content: space-between;
 					padding: 0px 20px;
-					border-bottom: 1px solid #dddddd;
+					border-bottom: 1px solid #F1F5F9;
 					.title {
 						width: 410px;
 						margin-right: 20px;
@@ -102,7 +102,7 @@
 							height: 40px;
 							border-radius: 4px;
 							:hover {
-								background: #f6f6f6;
+								background: #F8FAFC;
 							}
 							.buttons {
 								color: #181a20;

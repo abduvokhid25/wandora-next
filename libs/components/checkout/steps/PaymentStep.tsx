@@ -1,170 +1,175 @@
-import React from 'react';
-import { CreditCard, Wallet, Lock, ArrowRight, ArrowLeft } from '../CheckoutIcons';
+import React, { useEffect, useState } from 'react';
+import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { loadStripe } from '@stripe/stripe-js';
+import { useMutation } from '@apollo/client';
+import { useRouter } from 'next/router';
+import { CREATE_BOOKING, CREATE_PAYMENT_INTENT, CONFIRM_PAYMENT } from '../../../../apollo/user/mutation';
+import { ArrowLeft, Lock } from '../CheckoutIcons';
 import styles from '../styles/Checkout.module.scss';
-import {
-  CardDetails,
-  PaymentMethodId,
-  PaymentMethodOption,
-} from '../../../types/checkout/checkout.types';
+import { PriceBreakdown } from '../../../types/checkout/checkout.types';
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 interface PaymentStepProps {
-  paymentMethods: PaymentMethodOption[];
-  selectedMethod: PaymentMethodId;
-  onSelectMethod: (id: PaymentMethodId) => void;
-  cardDetails: CardDetails;
-  onCardDetailsChange: (details: CardDetails) => void;
-  onBack: () => void;
-  onContinue: () => void;
+	tourId: string;
+	travelDate: string;
+	totalGuests: number;
+	priceBreakdown: PriceBreakdown;
+	onBack: () => void;
+	onSuccess: (bookingId: string) => void;
 }
 
-const METHOD_ICON_MAP: Record<PaymentMethodId, React.ElementType> = {
-  card: CreditCard,
-  payme: Wallet,
-  click: Wallet,
-};
+interface StripeFormProps {
+	bookingId: string;
+	total: number;
+	onSuccess: (bookingId: string) => void;
+	confirmPaymentMutation: (opts: { variables: { paymentIntentId: string } }) => Promise<any>;
+}
 
-export default function PaymentStep({
-  paymentMethods,
-  selectedMethod,
-  onSelectMethod,
-  cardDetails,
-  onCardDetailsChange,
-  onBack,
-  onContinue,
-}: PaymentStepProps) {
-  const updateCardField = (field: keyof CardDetails, value: string) => {
-    onCardDetailsChange({ ...cardDetails, [field]: value });
-  };
+function StripeForm({ bookingId, total, onSuccess, confirmPaymentMutation }: StripeFormProps) {
+	const stripe = useStripe();
+	const elements = useElements();
+	const router = useRouter();
+	const [loading, setLoading] = useState(false);
+	const [errorMsg, setErrorMsg] = useState('');
 
-  const canContinue =
-    selectedMethod !== 'card' ||
-    (cardDetails.cardNumber.trim() !== '' &&
-      cardDetails.expiry.trim() !== '' &&
-      cardDetails.cvc.trim() !== '' &&
-      cardDetails.nameOnCard.trim() !== '');
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+		if (!stripe || !elements) return;
+		setLoading(true);
+		setErrorMsg('');
 
-  return (
-    <div className={styles.stepCard}>
-      <h2 className={styles.stepTitle}>Payment method</h2>
-      <p className={styles.stepSubtitle}>Choose how you&apos;d like to pay.</p>
+		// 1. Stripe to'lov
+		const { error, paymentIntent } = await stripe.confirmPayment({
+			elements,
+			confirmParams: { return_url: `${window.location.origin}/dashboard/bookings` },
+			redirect: 'if_required',
+		});
 
-      <div className={styles.paymentMethodList}>
-        {paymentMethods.map((method) => {
-          const Icon = METHOD_ICON_MAP[method.id];
-          const isSelected = selectedMethod === method.id;
-          return (
-            <div
-              key={method.id}
-              className={`${styles.paymentMethodOption} ${
-                isSelected ? styles.selected : ''
-              }`}
-              onClick={() => onSelectMethod(method.id)}
-              role="radio"
-              aria-checked={isSelected}
-              tabIndex={0}
-            >
-              <span className={`${styles.radioCircle} ${isSelected ? styles.checked : ''}`} />
-              <span className={styles.paymentMethodIcon}>
-                <Icon size={18} />
-              </span>
-              <div className={styles.paymentMethodText}>
-                <div className={styles.paymentMethodLabel}>{method.label}</div>
-                <div className={styles.paymentMethodDescription}>
-                  {method.description}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+		if (error) {
+			setErrorMsg(error.message ?? 'Payment failed. Please try again.');
+			setLoading(false);
+			return;
+		}
 
-      {selectedMethod === 'card' && (
-        <div className={styles.cardFormWrap}>
-          <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="nameOnCard">
-              Name on card
-            </label>
-            <input
-              id="nameOnCard"
-              className={styles.textInput}
-              type="text"
-              placeholder="Full name as shown on card"
-              value={cardDetails.nameOnCard}
-              onChange={(e) => updateCardField('nameOnCard', e.target.value)}
-            />
-          </div>
+		// 2. Backend ga tasdiqlash
+		try {
+			await confirmPaymentMutation({
+				variables: { paymentIntentId: paymentIntent!.id },
+			});
+		} catch (_) {
+			// to'lov muvaffaqiyatli — backend xatosi foydalanuvchini to'xtatmasin
+		}
 
-          <div className={styles.fieldGroup}>
-            <label className={styles.fieldLabel} htmlFor="cardNumber">
-              Card number
-            </label>
-            <input
-              id="cardNumber"
-              className={styles.textInput}
-              type="text"
-              placeholder="1234 5678 9012 3456"
-              value={cardDetails.cardNumber}
-              onChange={(e) => updateCardField('cardNumber', e.target.value)}
-            />
-          </div>
+		// 3. Redirect
+		onSuccess(bookingId);
+		router.push('/dashboard/bookings');
+	};
 
-          <div className={styles.fieldRow}>
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel} htmlFor="expiry">
-                Expiry date
-              </label>
-              <input
-                id="expiry"
-                className={styles.textInput}
-                type="text"
-                placeholder="MM/YY"
-                value={cardDetails.expiry}
-                onChange={(e) => updateCardField('expiry', e.target.value)}
-              />
-            </div>
-            <div className={styles.fieldGroup}>
-              <label className={styles.fieldLabel} htmlFor="cvc">
-                CVC
-              </label>
-              <input
-                id="cvc"
-                className={styles.textInput}
-                type="text"
-                placeholder="123"
-                value={cardDetails.cvc}
-                onChange={(e) => updateCardField('cvc', e.target.value)}
-              />
-            </div>
-          </div>
+	return (
+		<form onSubmit={handleSubmit}>
+			<PaymentElement />
+			{errorMsg && <p className={styles.paymentError}>{errorMsg}</p>}
+			<button
+				className={styles.btnPrimary}
+				type="submit"
+				disabled={!stripe || loading}
+				style={{ width: '100%', marginTop: 24, justifyContent: 'center' }}
+			>
+				<Lock size={16} />
+				{loading ? 'Processing...' : `Pay $${total.toLocaleString()}`}
+			</button>
+		</form>
+	);
+}
 
-          <div className={styles.secureNote}>
-            <Lock size={13} />
-            Your payment info is encrypted and secure.
-          </div>
-        </div>
-      )}
+export default function PaymentStep({ tourId, travelDate, totalGuests, priceBreakdown, onBack, onSuccess }: PaymentStepProps) {
+	const [clientSecret, setClientSecret] = useState('');
+	const [bookingId, setBookingId] = useState('');
+	const [initError, setInitError] = useState('');
+	const [loading, setLoading] = useState(true);
 
-      {selectedMethod !== 'card' && (
-        <div className={styles.secureNote}>
-          <Lock size={13} />
-          You&apos;ll be redirected to complete payment securely.
-        </div>
-      )}
+	const [createBooking] = useMutation(CREATE_BOOKING);
+	const [createPaymentIntent] = useMutation(CREATE_PAYMENT_INTENT);
+	const [confirmPayment] = useMutation(CONFIRM_PAYMENT);
 
-      <div className={styles.stepFooter}>
-        <button className={styles.btnSecondary} onClick={onBack}>
-          <ArrowLeft size={16} />
-          Back
-        </button>
-        <button
-          className={styles.btnPrimary}
-          onClick={onContinue}
-          disabled={!canContinue}
-        >
-          Review booking
-          <ArrowRight size={16} />
-        </button>
-      </div>
-    </div>
-  );
+	useEffect(() => {
+		const init = async () => {
+			try {
+				const { data: bookingData } = await createBooking({
+					variables: {
+						input: {
+							tourId,
+							travelDate: new Date(`${travelDate}T00:00:00`).toISOString(),
+							guestCount: totalGuests,
+							totalAmount: priceBreakdown.total,
+						},
+					},
+				});
+
+				const booking = bookingData?.createBooking;
+				if (!booking?._id) throw new Error('Could not create booking.');
+				setBookingId(booking._id);
+
+				const { data: intentData } = await createPaymentIntent({
+					variables: {
+						input: { tourId, bookingId: booking._id, amount: priceBreakdown.total },
+					},
+				});
+
+				const secret = intentData?.createPaymentIntent?.clientSecret;
+				if (!secret) throw new Error('Could not initialize payment.');
+				setClientSecret(secret);
+			} catch (err: any) {
+				setInitError(
+					err?.graphQLErrors?.[0]?.message ?? err?.message ?? 'Failed to initialize payment.',
+				);
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		init();
+	}, []);
+
+	const appearance = {
+		theme: 'stripe' as const,
+		variables: { colorPrimary: '#c9922a', fontFamily: 'Plus Jakarta Sans, sans-serif' },
+	};
+
+	return (
+		<div className={styles.stepCard}>
+			<h2 className={styles.stepTitle}>Secure Payment</h2>
+			<p className={styles.stepSubtitle}>Your payment is encrypted and secure.</p>
+
+			{loading && (
+				<div className={styles.paymentLoading}>
+					<div className={styles.paymentLoadingSpinner} />
+					<span>Preparing secure payment...</span>
+				</div>
+			)}
+
+			{initError && <p className={styles.paymentError}>{initError}</p>}
+
+			{clientSecret && (
+				<Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
+					<StripeForm
+						bookingId={bookingId}
+						total={priceBreakdown.total}
+						onSuccess={onSuccess}
+						confirmPaymentMutation={confirmPayment}
+					/>
+				</Elements>
+			)}
+
+			{!loading && (
+				<div className={styles.stepFooter} style={{ marginTop: 20 }}>
+					<button className={styles.btnSecondary} onClick={onBack}>
+						<ArrowLeft size={16} />
+						Back
+					</button>
+				</div>
+			)}
+		</div>
+	);
 }

@@ -28,6 +28,7 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 			memberNick: user.memberNick,
 			memberPhone: user.memberPhone,
 			memberAddress: user.memberAddress,
+			memberDesc: user.memberDesc,
 			memberImage: user.memberImage,
 		});
 	}, [user]);
@@ -180,6 +181,15 @@ const MyProfile: NextPage = ({ initialValues, ...props }: any) => {
 							onChange={({ target: { value } }) => setUpdateData({ ...updateData, memberAddress: value })}
 						/>
 					</Stack>
+					<Stack className="desc-box">
+						<Typography className="title">Description</Typography>
+						<textarea
+							placeholder="Tell us about yourself — your expertise, travel style, and what makes you unique..."
+							value={updateData.memberDesc ?? ''}
+							onChange={({ target: { value } }) => setUpdateData({ ...updateData, memberDesc: value })}
+							rows={4}
+						/>
+					</Stack>
 					<Stack className="about-me-box">
 						<Button className="update-button" onClick={updateTourHandler} disabled={doDisabledCheck()}>
 							<Typography>Update Profile</Typography>
@@ -210,6 +220,7 @@ MyProfile.defaultProps = {
 		memberNick: '',
 		memberPhone: '',
 		memberAddress: '',
+		memberDesc: '',
 	},
 };
 

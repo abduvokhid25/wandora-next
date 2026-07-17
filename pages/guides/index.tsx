@@ -132,7 +132,21 @@ const GuideList: NextPage = ({ initialInput, ...props }: any) => {
 		return <h1>GUIDES PAGE MOBILE</h1>;
 	} else {
 		return (
-			<Stack className={'agent-list-page'}>
+			<>
+				{/* ── Hero ── */}
+				<section className={'guides-hero'}>
+					<div className={'guides-hero__bg'} />
+					<div className={'guides-hero__overlay'} />
+					<div className={'guides-hero__inner'}>
+						<div className={'guides-hero__content'}>
+							<span className={'guides-hero__eyebrow'}>Trusted Local Experts</span>
+							<h1>Find Your Perfect Guide</h1>
+							<p>Connect with certified travel guides who know every hidden gem of your destination.</p>
+						</div>
+					</div>
+				</section>
+
+				<Stack className={'agent-list-page'}>
 				<Stack className={'container'}>
 					<Stack className={'filter'}>
 						<Box component={'div'} className={'left'}>
@@ -209,6 +223,7 @@ const GuideList: NextPage = ({ initialInput, ...props }: any) => {
 					</Stack>
 				</Stack>
 			</Stack>
+			</>
 		);
 	}
 };

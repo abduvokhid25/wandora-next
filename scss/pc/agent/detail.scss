@@ -1,38 +1,44 @@
+// detail.scss — Guide Detail Page, Horizon Elite premium redesign
+
 #pc-wrap {
 	.guide-detail-page {
 		width: 100%;
-		padding-bottom: 100px;
+		background: #F8FAFC;
+		padding-bottom: 112px;
 
-		// ─── HERO ─────────────────────────────────────────────────────
+		// ─── Hero ─────────────────────────────────────────────────
 		.gdp-hero {
 			position: relative;
 			width: 100%;
-			height: 260px;
+			height: 300px;
 			background-size: cover;
 			background-position: center 30%;
 			background-repeat: no-repeat;
-			margin-top: 0;
 
 			&__overlay {
 				position: absolute;
 				inset: 0;
-				background: linear-gradient(to bottom, rgba(20, 20, 30, 0.45) 0%, rgba(20, 20, 30, 0.72) 100%);
+				background: linear-gradient(
+					to bottom,
+					rgba(15, 23, 42, 0.3) 0%,
+					rgba(15, 23, 42, 0.75) 100%
+				);
 			}
 		}
 
-		// ─── CONTAINER ────────────────────────────────────────────────
+		// ─── Container ────────────────────────────────────────────
 		.gdp-container {
-			max-width: 1160px;
-			margin: -60px auto 0;
-			padding: 0 28px;
+			max-width: 1240px;
+			margin: -72px auto 0;
+			padding: 0 40px;
 			position: relative;
 			z-index: 1;
 			display: flex;
 			flex-direction: column;
-			gap: 40px;
+			gap: 32px;
 		}
 
-		// ─── PROFILE CARD ─────────────────────────────────────────────
+		// ─── Profile Card ─────────────────────────────────────────
 		.gdp-profile {
 			display: flex;
 			flex-direction: row;
@@ -40,9 +46,8 @@
 			justify-content: space-between;
 			background: #fff;
 			border-radius: 20px;
-			border: 1px solid #ebe9e4;
-			box-shadow: 0 8px 32px rgba(31, 36, 48, 0.1);
-			padding: 28px 32px;
+			box-shadow: 0 4px 30px rgba(15, 23, 42, 0.08);
+			padding: 32px 36px;
 			gap: 24px;
 
 			&__left {
@@ -57,16 +62,22 @@
 				height: 120px;
 				border-radius: 16px;
 				object-fit: cover;
-				border: 3px solid #e0a458;
-				box-shadow: 0 4px 16px rgba(224, 164, 88, 0.2);
+				border: 3px solid #c9922a;
+				box-shadow: 0 4px 20px rgba(201, 146, 42, 0.22);
 				cursor: pointer;
 				flex-shrink: 0;
+				transition: box-shadow 0.3s;
+
+				&:hover {
+					box-shadow: 0 6px 28px rgba(201, 146, 42, 0.34);
+				}
 			}
 
 			&__info {
 				display: flex;
 				flex-direction: column;
 				gap: 6px;
+				padding-top: 4px;
 			}
 
 			&__name-row {
@@ -76,21 +87,23 @@
 			}
 
 			&__name {
-				font-family: $serif;
+				font-family: $font;
 				font-size: 28px;
-				font-weight: 400;
-				color: #1f2430;
+				font-weight: 800;
+				color: #0F172A;
 				margin: 0;
-				line-height: 1.2;
+				line-height: 1.15;
+				letter-spacing: -0.02em;
 			}
 
 			&__subtitle {
-				color: #c98a3a;
+				color: #c9922a;
 				font-family: $font;
-				font-size: 13px;
+				font-size: 11px;
 				font-weight: 700;
 				text-transform: uppercase;
-				letter-spacing: 0.07em;
+				letter-spacing: 0.08em;
+				margin-top: 2px;
 			}
 
 			&__meta {
@@ -98,27 +111,27 @@
 				flex-direction: row;
 				flex-wrap: wrap;
 				align-items: center;
-				gap: 16px;
-				margin-top: 4px;
+				gap: 18px;
+				margin-top: 6px;
 			}
 
 			&__meta-item {
 				display: flex;
 				align-items: center;
 				gap: 5px;
-				color: #4a4f5a;
+				color: #475569;
 				font-family: $font;
 				font-size: 13px;
 				font-weight: 500;
 
 				strong {
-					color: #1f2430;
+					color: #0F172A;
 					font-weight: 700;
 				}
 			}
 
 			&__meta-sub {
-				color: #8a8f99;
+				color: #94a3b8;
 				font-size: 12px;
 			}
 
@@ -126,7 +139,7 @@
 				display: flex;
 				flex-direction: column;
 				align-items: flex-end;
-				gap: 12px;
+				gap: 14px;
 				flex-shrink: 0;
 			}
 
@@ -134,7 +147,7 @@
 				display: flex;
 				align-items: center;
 				gap: 5px;
-				color: #8a8f99;
+				color: #64748b;
 				font-family: $font;
 				font-size: 13px;
 				font-weight: 500;
@@ -146,37 +159,48 @@
 			display: flex;
 			align-items: center;
 			gap: 8px;
-			padding: 11px 24px;
+			padding: 12px 28px;
 			border-radius: 12px;
 			border: none;
-			background: #1f2430;
+			background: #0F172A;
 			color: #fff;
 			font-family: $font;
 			font-size: 14px;
 			font-weight: 700;
 			cursor: pointer;
-			transition: background 0.2s;
+			transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 			white-space: nowrap;
 
 			&:hover {
-				background: #2e3545;
+				background: #c9922a;
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(201, 146, 42, 0.3);
 			}
 
 			&.following {
-				background: #f0ede8;
-				color: #1f2430;
+				background: #F1F5F9;
+				color: #0F172A;
+				border: 1.5px solid #CBD5E1;
 
 				&:hover {
-					background: #e8e4de;
+					border-color: #c9922a;
+					color: #c9922a;
+					background: #fffbf4;
+					box-shadow: none;
+					transform: none;
 				}
 			}
 		}
 
-		// ─── SECTION ──────────────────────────────────────────────────
+		// ─── Section ──────────────────────────────────────────────
 		.gdp-section {
+			background: #fff;
+			border-radius: 16px;
+			padding: 32px;
+			box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 			display: flex;
 			flex-direction: column;
-			gap: 20px;
+			gap: 24px;
 
 			&__header {
 				display: flex;
@@ -185,55 +209,56 @@
 			}
 
 			&__title {
-				font-family: $serif;
+				font-family: $font;
 				font-size: 22px;
-				font-weight: 400;
-				color: #1f2430;
+				font-weight: 800;
+				color: #0F172A;
 				margin: 0;
+				letter-spacing: -0.02em;
 			}
 
 			&__link {
 				background: none;
 				border: none;
-				color: #c98a3a;
+				color: #c9922a;
 				font-family: $font;
 				font-size: 14px;
 				font-weight: 600;
 				cursor: pointer;
+				transition: color 0.2s;
 
 				&:hover {
-					color: #e0a458;
+					color: #0F172A;
 				}
 			}
 		}
 
 		.gdp-empty {
-			color: #8a8f99;
+			color: #94a3b8;
 			font-family: $font;
 			font-size: 14px;
-			padding: 40px 0;
+			padding: 48px 0;
 			text-align: center;
 		}
 
-		// ─── TOUR CARDS ───────────────────────────────────────────────
+		// ─── Tour Cards Grid ──────────────────────────────────────
 		.gdp-tours-grid {
 			display: grid;
 			grid-template-columns: repeat(4, 1fr);
-			gap: 16px;
+			gap: 20px;
 		}
 
 		.gdp-tour-card {
-			border-radius: 14px;
+			border-radius: 16px;
 			overflow: hidden;
 			background: #fff;
-			border: 1px solid #ebe9e4;
-			box-shadow: 0 4px 12px rgba(31, 36, 48, 0.06);
+			box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
 			cursor: pointer;
-			transition: box-shadow 0.2s, transform 0.2s;
+			transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
 			&:hover {
-				box-shadow: 0 8px 24px rgba(31, 36, 48, 0.12);
-				transform: translateY(-2px);
+				box-shadow: 0 10px 40px rgba(15, 23, 42, 0.1);
+				transform: translateY(-4px);
 			}
 
 			&__img {
@@ -249,37 +274,40 @@
 				position: absolute;
 				top: 10px;
 				right: 10px;
-				width: 32px;
-				height: 32px;
+				width: 34px;
+				height: 34px;
 				border-radius: 50%;
 				background: rgba(255, 255, 255, 0.92);
+				backdrop-filter: blur(4px);
 				border: none;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				cursor: pointer;
-				color: #8a8f99;
-				transition: background 0.15s;
+				color: #94a3b8;
+				transition: all 0.2s ease;
 
 				&:hover {
 					background: #fff;
+					color: #e82d2d;
+					transform: scale(1.1);
 				}
 			}
 
 			&__body {
-				padding: 12px 14px 14px;
+				padding: 14px 16px 16px;
 				display: flex;
 				flex-direction: column;
-				gap: 4px;
+				gap: 5px;
 			}
 
 			&__title {
 				font-family: $font;
 				font-size: 13px;
 				font-weight: 700;
-				color: #1f2430;
+				color: #0F172A;
 				margin: 0;
-				line-height: 1.3;
+				line-height: 1.35;
 				white-space: nowrap;
 				overflow: hidden;
 				text-overflow: ellipsis;
@@ -288,7 +316,7 @@
 			&__sub {
 				font-family: $font;
 				font-size: 11px;
-				color: #8a8f99;
+				color: #64748b;
 				margin: 0;
 				text-transform: capitalize;
 			}
@@ -307,29 +335,36 @@
 				font-family: $font;
 				font-size: 12px;
 				font-weight: 600;
-				color: #1f2430;
+				color: #0F172A;
 			}
 
 			&__price {
 				font-family: $font;
 				font-size: 13px;
-				font-weight: 700;
-				color: #c98a3a;
+				font-weight: 800;
+				color: #c9922a;
 			}
 		}
 
-		// ─── REVIEWS ──────────────────────────────────────────────────
+		// ─── Reviews ──────────────────────────────────────────────
 		.gdp-reviews-wrap {
 			flex-direction: row !important;
 			align-items: flex-start;
-			gap: 40px;
+			gap: 28px;
+			background: transparent !important;
+			box-shadow: none !important;
+			padding: 0 !important;
 		}
 
 		.gdp-reviews-left {
 			flex: 1;
+			background: #fff;
+			border-radius: 16px;
+			padding: 32px;
+			box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 			display: flex;
 			flex-direction: column;
-			gap: 20px;
+			gap: 24px;
 		}
 
 		.gdp-reviews-right {
@@ -343,9 +378,8 @@
 			flex-direction: row;
 			gap: 32px;
 			align-items: flex-start;
-			background: #fdf8f2;
-			border: 1px solid #f0ede8;
-			border-radius: 16px;
+			background: #F8FAFC;
+			border-radius: 14px;
 			padding: 24px;
 		}
 
@@ -358,11 +392,12 @@
 		}
 
 		.gdp-rating-number {
-			font-family: $serif;
+			font-family: $font;
 			font-size: 48px;
-			font-weight: 400;
-			color: #1f2430;
+			font-weight: 800;
+			color: #0F172A;
 			line-height: 1;
+			letter-spacing: -0.02em;
 		}
 
 		.star-display {
@@ -373,7 +408,7 @@
 		.gdp-rating-sub {
 			font-family: $font;
 			font-size: 11px;
-			color: #8a8f99;
+			color: #94a3b8;
 			text-align: center;
 		}
 
@@ -390,18 +425,18 @@
 			gap: 10px;
 			font-family: $font;
 			font-size: 12px;
-			color: #8a8f99;
+			color: #64748b;
 
 			span:first-child {
 				width: 24px;
 				text-align: right;
-				color: #4a4f5a;
+				color: #475569;
 				font-weight: 600;
 			}
 
 			span:last-child {
 				width: 24px;
-				color: #8a8f99;
+				color: #94a3b8;
 			}
 		}
 
@@ -409,15 +444,15 @@
 			flex: 1;
 			height: 8px;
 			border-radius: 999px;
-			background: #ebe9e4;
+			background: #E2E8F0;
 			overflow: hidden;
 		}
 
 		.gdp-rating-bar-fill {
 			height: 100%;
 			border-radius: 999px;
-			background: #e0a458;
-			transition: width 0.4s ease;
+			background: #c9922a;
+			transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 		}
 
 		// Review list
@@ -428,13 +463,17 @@
 		}
 
 		.gdp-review-card {
-			background: #fff;
-			border: 1px solid #ebe9e4;
+			background: #F8FAFC;
 			border-radius: 14px;
-			padding: 18px 20px;
+			padding: 20px 22px;
 			display: flex;
 			flex-direction: column;
-			gap: 10px;
+			gap: 12px;
+			transition: box-shadow 0.3s;
+
+			&:hover {
+				box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+			}
 
 			&__top {
 				display: flex;
@@ -454,13 +493,13 @@
 				flex: 1;
 				display: flex;
 				flex-direction: column;
-				gap: 2px;
+				gap: 3px;
 
 				strong {
 					font-family: $font;
 					font-size: 14px;
 					font-weight: 700;
-					color: #1f2430;
+					color: #0F172A;
 				}
 			}
 
@@ -472,7 +511,7 @@
 				span {
 					font-family: $font;
 					font-size: 11px;
-					color: #8a8f99;
+					color: #94a3b8;
 					margin-left: 4px;
 				}
 			}
@@ -480,45 +519,46 @@
 			&__date {
 				font-family: $font;
 				font-size: 12px;
-				color: #a0a6b2;
+				color: #94a3b8;
 				white-space: nowrap;
 			}
 
 			&__text {
 				font-family: $font;
 				font-size: 13px;
-				color: #4a4f5a;
+				color: #475569;
 				line-height: 1.65;
 				margin: 0;
 			}
 		}
 
-		// ─── LEAVE A REVIEW ───────────────────────────────────────────
+		// ─── Leave a Review ───────────────────────────────────────
 		.gdp-leave-review {
 			background: #fff;
-			border: 1px solid #ebe9e4;
 			border-radius: 16px;
-			padding: 24px;
+			padding: 28px;
+			box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 			display: flex;
 			flex-direction: column;
-			gap: 16px;
+			gap: 20px;
 			position: sticky;
 			top: 120px;
 
 			&__title {
-				font-family: $serif;
+				font-family: $font;
 				font-size: 18px;
-				font-weight: 400;
-				color: #1f2430;
+				font-weight: 800;
+				color: #0F172A;
 				margin: 0;
+				letter-spacing: -0.01em;
 			}
 
 			&__sub {
 				font-family: $font;
 				font-size: 13px;
-				color: #8a8f99;
-				margin: 0;
-				line-height: 1.5;
+				color: #64748b;
+				margin: -8px 0 0;
+				line-height: 1.6;
 			}
 
 			&__section {
@@ -528,53 +568,61 @@
 
 				label {
 					font-family: $font;
-					font-size: 13px;
-					font-weight: 600;
-					color: #1f2430;
+					font-size: 12px;
+					font-weight: 700;
+					color: #0F172A;
+					text-transform: uppercase;
+					letter-spacing: 0.05em;
 				}
 			}
 
 			&__textarea {
 				width: 100%;
-				border: 1px solid #e8e4de;
-				border-radius: 10px;
-				padding: 12px 14px;
+				border: 1.5px solid #E2E8F0;
+				border-radius: 12px;
+				padding: 14px 16px;
 				font-family: $font;
 				font-size: 13px;
-				color: #1f2430;
+				color: #0F172A;
 				resize: vertical;
 				outline: none;
-				transition: border-color 0.2s;
+				background: #F8FAFC;
+				transition: border-color 0.2s, box-shadow 0.2s;
 				box-sizing: border-box;
 
 				&:focus {
-					border-color: #e0a458;
+					border-color: #c9922a;
+					background: #fff;
+					box-shadow: 0 0 0 3px rgba(201, 146, 42, 0.1);
 				}
 
 				&::placeholder {
-					color: #a0a6b2;
+					color: #94a3b8;
 				}
 			}
 
 			&__submit {
 				width: 100%;
-				padding: 13px;
+				padding: 14px;
 				border-radius: 12px;
 				border: none;
-				background: #1f2430;
+				background: #0F172A;
 				color: #fff;
 				font-family: $font;
 				font-size: 14px;
 				font-weight: 700;
 				cursor: pointer;
-				transition: background 0.2s;
+				transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 				&:hover:not(:disabled) {
-					background: #2e3545;
+					background: #c9922a;
+					transform: translateY(-2px);
+					box-shadow: 0 6px 20px rgba(201, 146, 42, 0.3);
 				}
 
 				&:disabled {
-					background: #c4c4c4;
+					background: #CBD5E1;
+					color: #94a3b8;
 					cursor: not-allowed;
 				}
 			}
@@ -584,20 +632,20 @@
 		.gdp-star-input {
 			display: flex;
 			align-items: center;
-			gap: 4px;
+			gap: 6px;
 		}
 
 		.gdp-star {
-			font-size: 28px;
-			color: #ddd;
+			font-size: 30px;
+			color: #CBD5E1;
 			cursor: pointer;
-			transition: color 0.15s, transform 0.1s;
+			transition: color 0.15s, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
 			line-height: 1;
 
 			&:hover,
 			&.active {
-				color: #e0a458;
-				transform: scale(1.15);
+				color: #c9922a;
+				transform: scale(1.2);
 			}
 		}
 

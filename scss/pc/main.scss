@@ -428,21 +428,27 @@ body::-webkit-scrollbar {
 
 	.header-basic {
 		position: relative;
-		min-height: 460px;
+		min-height: 580px;
 		padding-top: 0;
 		overflow: hidden;
-		background: #f7ecdb;
-		background-repeat: no-repeat;
+		background-size: cover;
 		background-position: center 43%;
-		color: #0b1b33;
-		background-color: transparent;
+		background-repeat: no-repeat;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.48);
+			z-index: 0;
+		}
 
 		.container {
 			position: relative;
-			z-index: 0;
+			z-index: 1;
 			width: 100%;
 			max-width: 1440px;
-			min-height: 460px;
+			min-height: 580px;
 			display: flex;
 			flex-direction: column;
 			align-items: flex-start;
@@ -455,8 +461,8 @@ body::-webkit-scrollbar {
 		strong {
 			max-width: 600px;
 			margin: 0;
-			color: #111a3d;
-			font-family: Georgia, 'Times New Roman', serif;
+			color: #fff;
+			font-family: $font;
 			font-size: 44px;
 			font-weight: 800;
 			line-height: 1.04;
@@ -466,7 +472,7 @@ body::-webkit-scrollbar {
 		span {
 			max-width: 480px;
 			margin-top: 0;
-			color: #3e4659;
+			color: rgba(255, 255, 255, 0.85);
 			font-family: $font;
 			font-size: 15px;
 			font-weight: 500;
@@ -1382,8 +1388,8 @@ body::-webkit-scrollbar {
 		.chat-button {
 			border: none;
 			position: fixed;
-			bottom: 24px;
-			left: 24px;
+			bottom: 88px;
+			left: 44px;
 			height: 56px;
 			width: 56px;
 			display: flex;
@@ -1418,9 +1424,9 @@ body::-webkit-scrollbar {
 			border-radius: 16px;
 			box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.14);
 			z-index: 9998;
-			bottom: 92px;
+			bottom: 156px;
 			&.open {
-				left: 24px;
+				left: 44px;
 			}
 			.chat-top {
 				width: 100%;

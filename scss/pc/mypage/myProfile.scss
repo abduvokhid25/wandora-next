@@ -1,359 +1,375 @@
+// myProfile.scss — Horizon Elite premium redesign
+
 #pc-wrap {
 	#my-page {
 		#my-profile-page {
 			width: 100%;
-			height: auto;
 			display: flex;
 			flex-direction: column;
 			gap: 24px;
+
+			// ── Page header ──
 			.main-title-box {
-				width: auto;
-				height: auto;
 				flex-direction: row;
 				justify-content: space-between;
+				margin-bottom: 4px;
+
 				.right-box {
-					width: 360px;
 					.main-title {
-						color: #1f2430;
-						font-family: 'Playfair Display', Georgia, serif;
-						font-size: 34px;
-						font-style: normal;
-						font-weight: 700;
-						line-height: 1.1;
-						letter-spacing: 0;
-						text-transform: none;
+						color: #0F172A;
+						font-family: $font;
+						font-size: 30px;
+						font-weight: 800;
+						line-height: 1.15;
+						letter-spacing: -0.02em;
 					}
 					.sub-title {
-						color: #8a8f99;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+						color: #94a3b8;
+						font-family: $font;
 						font-size: 14px;
-						font-style: normal;
 						font-weight: 400;
 						line-height: 1.6;
+						margin-top: 4px;
 					}
 				}
 			}
-			.top-box {
+
+			// ── Shared card mixin ──
+			%profile-card {
 				width: 100%;
 				padding: 32px;
-				margin-top: 18px;
-				gap: 28px;
-				border-radius: 12px;
-				border: 1px solid #ebe9e4;
+				border-radius: 16px;
 				background: #fff;
-				box-shadow: 0 18px 42px rgba(31, 36, 48, 0.06);
+				box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+				gap: 28px;
+			}
+
+			// ── Shared input label ──
+			%field-label {
+				color: #64748b;
+				font-family: $font;
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.07em;
+				text-transform: uppercase;
+				line-height: normal;
+			}
+
+			// ── Shared input ──
+			%field-input {
+				height: 52px;
+				outline: none;
+				padding: 0 16px;
+				border-radius: 12px;
+				border: 1.5px solid #E2E8F0;
+				background: #F8FAFC;
+				font-family: $font;
+				font-size: 14px;
+				color: #0F172A;
+				transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+				width: 100%;
+
+				&::placeholder {
+					color: #94a3b8;
+					font-family: $font;
+					font-size: 14px;
+					font-weight: 400;
+				}
+
+				&:focus {
+					border-color: #c9922a;
+					background: #fff;
+					box-shadow: 0 0 0 3px rgba(201, 146, 42, 0.12);
+				}
+			}
+
+			// ─── TOP BOX (profile + inputs) ───────────────────────────────
+			.top-box {
+				@extend %profile-card;
+
+				// ── Photo section ──
 				.photo-box {
 					gap: 20px;
+
 					.title {
-						color: #1f2430;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 13px;
-						font-style: normal;
-						font-weight: 700;
-						letter-spacing: 0.02em;
-						text-transform: uppercase;
-						line-height: normal;
+						@extend %field-label;
 					}
+
 					.image-big-box {
 						flex-direction: row;
-						align-items: flex-end;
-						gap: 34px;
+						align-items: center;
+						gap: 32px;
+
 						.image-box {
 							position: relative;
-							width: 172px;
-							height: 172px;
+							width: 100px;
+							height: 100px;
+
 							img {
 								width: 100%;
 								height: 100%;
-								border-radius: 999px;
+								border-radius: 50%;
 								object-fit: cover;
-								border: 6px solid #f6f1e8;
+								border: 3px solid #c9922a;
+								box-shadow: 0 0 0 4px rgba(201, 146, 42, 0.12),
+									0 4px 16px rgba(15, 23, 42, 0.1);
 							}
+
 							.delete-box {
 								position: absolute;
-								top: 10px;
-								left: 10px;
-								width: 36px;
+								top: 4px;
+								left: 4px;
+								width: 32px;
 								height: 32px;
-								background-color: #ffffff;
+								background: rgba(255, 255, 255, 0.92);
+								backdrop-filter: blur(4px);
 								align-items: center;
 								justify-content: center;
-								border-radius: 12px;
+								border-radius: 50%;
+								box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
 							}
 						}
+
 						.upload-big-box {
-							align-self: flex-end;
-							gap: 12px;
+							align-self: center;
+							gap: 10px;
+
 							.labeler {
 								display: flex;
-								width: 220px;
-								height: 44px;
+								width: 200px;
+								height: 46px;
 								justify-content: center;
 								align-items: center;
 								cursor: pointer;
-								border-radius: 8px;
-								border: 1px solid #e0a458;
+								border-radius: 12px;
+								border: 1.5px solid #c9922a;
 								background: #fff;
-								transition: background 0.2s ease, border-color 0.2s ease;
+								transition: all 0.25s ease;
+
 								p {
-									color: #c98a3a;
-									font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+									color: #c9922a;
+									font-family: $font;
 									font-size: 13px;
-									font-style: normal;
 									font-weight: 700;
-									line-height: normal;
 								}
 
 								&:hover {
-									background: rgba(224, 164, 88, 0.08);
-									border-color: #c98a3a;
+									background: #c9922a;
+									p {
+										color: #fff;
+									}
 								}
 							}
+
 							.upload-text {
-								color: #8a8f99;
-								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+								color: #94a3b8;
+								font-family: $font;
 								font-size: 12px;
-								font-style: normal;
 								font-weight: 400;
-								line-height: 1.6;
+								line-height: 1.5;
 							}
 						}
 					}
 				}
+
+				// ── Two-col inputs ──
 				.small-input-box {
 					width: 100%;
-					height: auto;
 					flex-direction: row;
 					flex-wrap: wrap;
-					gap: 24px;
-					.input-box {
-						width: 48%;
-						gap: 8px;
-						.title {
-							color: #1f2430;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 12px;
-							font-style: normal;
-							font-weight: 700;
-							letter-spacing: 0.02em;
-							text-transform: uppercase;
-							line-height: normal;
-						}
-						input {
-							height: 55px;
-							outline: none;
-							padding: 0px 15px;
-							border-radius: 8px;
-							border: 1px solid #ebe9e4;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 14px;
-							color: #1f2430;
-							transition: border-color 0.2s ease, box-shadow 0.2s ease;
-							::placeholder {
-								color: #8a8f99;
-								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-								font-size: 13px;
-								font-style: normal;
-								font-weight: 400;
-								line-height: normal;
-							}
+					gap: 20px;
 
-							&:focus {
-								border-color: #e0a458;
-								box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.14);
-							}
+					.input-box {
+						width: calc(50% - 10px);
+						gap: 8px;
+						flex-shrink: 0;
+
+						.title {
+							@extend %field-label;
+						}
+
+						input {
+							@extend %field-input;
 						}
 					}
 				}
+
+				// ── Address full-width ──
 				.address-box {
 					gap: 8px;
+
 					.title {
-						color: #1f2430;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 12px;
-						font-style: normal;
-						font-weight: 700;
-						letter-spacing: 0.02em;
-						text-transform: uppercase;
-						line-height: normal;
+						@extend %field-label;
 					}
+
 					input {
-						height: 55px;
-						outline: none;
-						padding: 0px 15px;
-						border-radius: 8px;
-						border: 1px solid #ebe9e4;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+						@extend %field-input;
+					}
+				}
+
+				// ── Description textarea ──
+				.desc-box {
+					gap: 8px;
+
+					.title {
+						@extend %field-label;
+					}
+
+					textarea {
+						width: 100%;
+						min-height: 120px;
+						padding: 14px 16px;
+						border-radius: 12px;
+						border: 1.5px solid #E2E8F0;
+						background: #F8FAFC;
+						font-family: $font;
 						font-size: 14px;
-						color: #1f2430;
-						transition: border-color 0.2s ease, box-shadow 0.2s ease;
-						::placeholder {
-							color: #8a8f99;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 13px;
-							font-style: normal;
-							font-weight: 400;
-							line-height: normal;
+						color: #0F172A;
+						line-height: 1.65;
+						resize: vertical;
+						outline: none;
+						transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+						box-sizing: border-box;
+
+						&::placeholder {
+							color: #94a3b8;
 						}
 
 						&:focus {
-							border-color: #e0a458;
-							box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.14);
+							border-color: #c9922a;
+							background: #fff;
+							box-shadow: 0 0 0 3px rgba(201, 146, 42, 0.12);
 						}
 					}
 				}
+
+				// ── Update button row ──
 				.about-me-box {
-					gap: 10px;
-					.title {
-						color: #1f2430;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 12px;
-						font-style: normal;
-						font-weight: 700;
-						line-height: normal;
-					}
-					.about-textarea {
-						height: 170px;
-						padding: 20px 15px;
-						border-radius: 8px;
-						border: 1px solid #ebe9e4;
-						color: #8a8f99;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 12px;
-						font-style: normal;
-						font-weight: 400;
-						line-height: 26px;
-					}
+					gap: 0;
+					align-items: flex-end;
+
 					.update-button {
 						display: flex;
-						width: 170px;
-						height: 42px;
-						justify-content: center;
 						align-items: center;
-						gap: 10px;
-						align-self: flex-end;
-						margin-top: 22px;
-						border-radius: 8px;
-						background-color: #e0a458;
+						gap: 8px;
+						padding: 14px 28px;
+						border-radius: 12px;
+						background: #0F172A;
+						color: #fff;
+						font-family: $font;
+						font-size: 14px;
+						font-weight: 700;
+						text-transform: none;
 						box-shadow: none;
+						transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+						min-width: 180px;
+
 						p {
 							color: #fff;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 13px;
-							font-style: normal;
+							font-family: $font;
+							font-size: 14px;
 							font-weight: 700;
-							line-height: normal;
+							line-height: 1;
 						}
 
 						svg path {
-							fill: white;
+							fill: #fff;
 						}
 
 						&:hover {
-							background: #c98a3a;
+							background: #c9922a;
+							transform: translateY(-2px);
+							box-shadow: 0 6px 20px rgba(201, 146, 42, 0.3);
 						}
-					}
-					button:disabled {
-						background: rgba(224, 164, 88, 0.42);
+
+						&:disabled {
+							background: #CBD5E1;
+							color: #94a3b8;
+							transform: none;
+							box-shadow: none;
+							cursor: not-allowed;
+
+							p {
+								color: #94a3b8;
+							}
+						}
 					}
 				}
 			}
+
+			// ─── BOTTOM BOX (change password) ─────────────────────────────
 			.bottom-box {
-				width: 100%;
-				padding: 30px;
-				gap: 25px;
-				border-radius: 12px;
-				border: 1px solid #ebe9e4;
-				background: #fff;
-				box-shadow: 0 18px 42px rgba(31, 36, 48, 0.06);
+				@extend %profile-card;
+				gap: 24px;
+
 				.top-inner-box {
 					gap: 20px;
+
 					.title {
-						color: #1f2430;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 15px;
-						font-style: normal;
-						font-weight: 700;
-						line-height: normal;
+						color: #0F172A;
+						font-family: $font;
+						font-size: 16px;
+						font-weight: 800;
+						letter-spacing: -0.01em;
 					}
+
 					.old-password-box {
-						gap: 10px;
+						gap: 8px;
+
 						.title {
-							color: #1f2430;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 12px;
-							font-style: normal;
-							font-weight: 700;
-							line-height: normal;
+							@extend %field-label;
 						}
+
 						input {
+							@extend %field-input;
 							width: 50%;
-							height: 55px;
-							outline: none;
-							padding: 0px 15px;
-							border-radius: 8px;
-							border: 1px solid #ebe9e4;
-							::placeholder {
-								color: #8a8f99;
-								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-								font-size: 12px;
-								font-style: normal;
-								font-weight: 400;
-								line-height: 26px;
-							}
 						}
 					}
 				}
+
 				.bottom-inner-box {
 					width: 100%;
 					flex-direction: row;
-					gap: 45px;
+					gap: 20px;
+
 					.new-password-box {
 						width: 100%;
-						gap: 10px;
+						gap: 8px;
+
 						.title {
-							color: #1f2430;
-							font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-							font-size: 12px;
-							font-style: normal;
-							font-weight: 700;
-							line-height: normal;
+							@extend %field-label;
 						}
+
 						input {
-							height: 55px;
-							outline: none;
-							padding: 0px 15px;
-							border-radius: 8px;
-							border: 1px solid #ebe9e4;
-							::placeholder {
-								color: #8a8f99;
-								font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-								font-size: 12px;
-								font-style: normal;
-								font-weight: 400;
-								line-height: 26px;
-							}
+							@extend %field-input;
 						}
 					}
 				}
+
 				.change-password {
 					display: flex;
-					width: 170px;
-					height: 42px;
-					justify-content: center;
 					align-items: center;
-					gap: 10px;
+					gap: 8px;
+					padding: 14px 28px;
+					border-radius: 12px;
+					background: #0F172A;
+					color: #fff;
 					align-self: flex-end;
-					margin-top: 18px;
-					border-radius: 8px;
-					background-color: #e0a458;
+					cursor: pointer;
+					border: none;
+					transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
 					p {
 						color: #fff;
-						font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-						font-size: 13px;
-						font-style: normal;
+						font-family: $font;
+						font-size: 14px;
 						font-weight: 700;
-						line-height: normal;
+					}
+
+					&:hover {
+						background: #c9922a;
+						transform: translateY(-2px);
+						box-shadow: 0 6px 20px rgba(201, 146, 42, 0.3);
 					}
 				}
 			}

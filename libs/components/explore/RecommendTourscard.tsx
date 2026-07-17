@@ -22,7 +22,7 @@ const Star = withSize(StarRoundedIcon);
 
 export default function RecommendedTourCard({ tour, onToggleSave }: RecommendedTourCardProps) {
   return (
-    <a href={`/tours/detail?id=${tour.id}`} className={styles.recommendedCard}>
+    <div className={styles.recommendedCard}>
       <div className={styles.recommendedImageWrap}>
         <img src={tour.imageUrl} alt={tour.title} />
         {tour.badge && <span className={styles.recommendedBadge}>{tour.badge}</span>}
@@ -38,20 +38,28 @@ export default function RecommendedTourCard({ tour, onToggleSave }: RecommendedT
         </button>
       </div>
       <div className={styles.recommendedBody}>
+        <div className={styles.recommendedRating}>
+          <Star size={13} className={styles.star} fill="currentColor" />
+          <span>{tour.rating}</span>
+          <span className={styles.count}>({tour.reviewCount})</span>
+        </div>
         <p className={styles.recommendedTitle}>{tour.title}</p>
         <div className={styles.recommendedMetaRow}>
           {tour.location} · {tour.durationDays} Days
         </div>
         <div className={styles.recommendedFooterRow}>
-          <span className={styles.recommendedRating}>
-            <Star size={12} className={styles.star} fill="currentColor" />
-            {tour.rating} <span className={styles.count}>({tour.reviewCount})</span>
-          </span>
           <span className={styles.recommendedPrice}>
-            From ${tour.priceFrom}
+            ${tour.priceFrom} <span>/person</span>
           </span>
+          <a
+            href={`/tours/detail?id=${tour.id}`}
+            className={styles.recommendedViewDealBtn}
+            onClick={(e) => e.stopPropagation()}
+          >
+            View Deal
+          </a>
         </div>
       </div>
-    </a>
+    </div>
   );
 }

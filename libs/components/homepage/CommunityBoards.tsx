@@ -70,7 +70,7 @@ const CommunityBoards = () => {
 							</Stack>
 							<Stack className={'card-wrap'}>
 								{newsArticles?.map((article, index) => {
-									return <CommunityCard vertical={true} article={article} index={index} key={article?._id} />;
+									return <CommunityCard vertical={false} article={article} index={index} key={article?._id} />;
 								})}
 							</Stack>
 						</Stack>
@@ -81,7 +81,7 @@ const CommunityBoards = () => {
 								</Link>
 								<img src="/img/icons/arrowBig.svg" alt="" />
 							</Stack>
-							<Stack className={'card-wrap vertical'}>
+							<Stack className={'card-wrap'}>
 								{freeArticles?.map((article, index) => {
 									return <CommunityCard vertical={false} article={article} index={index} key={article?._id} />;
 								})}

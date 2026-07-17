@@ -7,8 +7,8 @@
   display: grid;
   grid-template-columns: 240px 1fr;
   min-height: 100vh;
-  background: #f8f7f4;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F8FAFC;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .apMain {
@@ -99,6 +99,7 @@
       background: rgba(201,146,42,0.18);
       color: #c9922a;
       font-weight: 600;
+      border-radius: 999px;
     }
   }
 
@@ -292,8 +293,9 @@
 
 .apStatCard {
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
   padding: 18px 20px;
   display: flex;
   gap: 14px;
@@ -374,8 +376,9 @@
   flex: 1;
   min-width: 140px;
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
   padding: 16px 18px;
   display: flex;
   align-items: center;
@@ -453,8 +456,9 @@
 // ─── Card ────────────────────────────────────────────────────
 .apCard {
   background: #fff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #F1F5F9;
   border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(15, 23, 42, 0.04);
   overflow: hidden;
   margin-bottom: 20px;
 
@@ -516,7 +520,7 @@
 
   tbody {
     tr {
-      border-top: 1px solid #f3f4f6;
+      border-top: 1px solid #F1F5F9;
       transition: background 0.1s ease;
 
       &:hover { background: #fafafa; }
@@ -1221,7 +1225,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: #faf9f7;
+    background: #F8FAFC;
   }
 
   &__input {

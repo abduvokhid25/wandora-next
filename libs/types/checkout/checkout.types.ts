@@ -1,6 +1,6 @@
 // types/checkout.types.ts
 
-export type CheckoutStep = 'details' | 'payment' | 'confirm';
+export type CheckoutStep = 'details' | 'payment';
 
 export interface BookingSummaryTour {
   id: string;

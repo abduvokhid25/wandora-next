@@ -59,6 +59,7 @@ const DayCard = ({ day }: DayCardProps) => {
       {/* Activities */}
       <Stack className={'activities'}>
         {day.activities.map((activity, i) => (
+          // @ts-ignore
           <Box key={i} className={'activity'}>
             {/* Timeline dot */}
             <Box className={'timeline'}>
@@ -78,13 +79,19 @@ const DayCard = ({ day }: DayCardProps) => {
                 onClick={() => toggleActivity(i)}
               >
                 <Stack direction="row" gap="16px" alignItems="flex-start">
-                  {/* Image placeholder */}
-                  <Box
-                    className={'activity-img'}
+                  <img
+                    src={`https://picsum.photos/seed/${encodeURIComponent(activity.title)}/200/150`}
+                    alt={activity.title}
                     style={{
-                      background: `linear-gradient(135deg, 
-                        ${categoryColors[activity.category] || categoryColors.default}33, 
-                        ${categoryColors[activity.category] || categoryColors.default}66)`,
+                      width: '80px',
+                      height: '64px',
+                      borderRadius: '10px',
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                    }}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/img/hero/Greece.jpeg';
                     }}
                   />
                   <Stack>

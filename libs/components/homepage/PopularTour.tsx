@@ -59,7 +59,6 @@ const PopularTours = (props: PopularToursProps) => {
 		}
 	};
 
-	if (popularTours) console.log('trendTours:', popularTours);
 	if (!popularTours) return null;
 
 	if (device === 'mobile') {

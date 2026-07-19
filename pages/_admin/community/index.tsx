@@ -151,8 +151,6 @@ const removeArticleHandler = async (id: string) => {
   }
 };
 
-	console.log('+communityInquiry', communityInquiry);
-	console.log('+articles', articles);
 
 	return (
 		<Box component={'div'} className={'content'}>

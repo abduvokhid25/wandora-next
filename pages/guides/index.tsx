@@ -102,8 +102,9 @@ const GuideList: NextPage = ({ initialInput, ...props }: any) => {
 	};
 
 	const paginationChangeHandler = async (event: ChangeEvent<unknown>, value: number) => {
-		searchFilter.page = value;
-		await router.push(`/guides?input=${JSON.stringify(searchFilter)}`, `/guides?input=${JSON.stringify(searchFilter)}`, {
+		const nextFilter = { ...searchFilter, page: value };
+		setSearchFilter(nextFilter);
+		await router.push(`/guides?input=${JSON.stringify(nextFilter)}`, `/guides?input=${JSON.stringify(nextFilter)}`, {
 			scroll: false,
 		});
 		setCurrentPage(value);

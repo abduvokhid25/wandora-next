@@ -145,6 +145,7 @@ const withAdminLayout = (Component: ComponentType) => {
 						className="aside"
 					>
 						{/* Logo */}
+						{/* @ts-ignore */}
 						<Box sx={{ px: 3, pt: 3, pb: 2 }}>
 							<Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
 								<Box sx={{ width: 36, height: 36, background: '#b59661', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

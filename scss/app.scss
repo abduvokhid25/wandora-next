@@ -359,7 +359,7 @@ body #mobile-wrap .ventura-hero__title {
 	max-width: 720px;
 	margin: 0;
 	color: #0b1b33;
-	font-family: Georgia, 'Times New Roman', serif;
+	font-family: $font;
 	font-size: clamp(58px, 4.55vw, 76px);
 	font-weight: 700;
 	line-height: 1;
@@ -508,7 +508,7 @@ body #mobile-wrap .hero-destination-card h2 {
 	padding-bottom: 20px;
 	border-bottom: 1px solid rgba(11, 27, 51, 0.08);
 	color: #0b1b33;
-	font-family: Georgia, 'Times New Roman', serif;
+	font-family: $font;
 	font-size: 34px;
 	font-weight: 700;
 	line-height: 1.08;

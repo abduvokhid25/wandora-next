@@ -5,7 +5,6 @@ import { WebSocketLink } from '@apollo/client/link/ws';
 import { getMainDefinition } from '@apollo/client/utilities';
 import { onError } from '@apollo/client/link/error';
 import { getJwtToken } from '../libs/auth';
-import { TokenRefreshLink } from 'apollo-link-token-refresh';
 import { sweetErrorAlert } from '../libs/sweetAlert';
 import { socketVar } from './store';
 let apolloClient: ApolloClient<NormalizedCacheObject>;
@@ -14,20 +13,9 @@ function getHeaders() {
   const headers = {} as HeadersInit;
   const token = getJwtToken();
   // @ts-ignore
-  if (token) headers['Authorization'] =` Bearer ${token}`;
+  if (token) headers['Authorization'] = `Bearer ${token}`;
   return headers;
 }
-
-const tokenRefreshLink = new TokenRefreshLink({
-  accessTokenField: 'accessToken',
-  isTokenValidOrUndefined: () => {
- return true;
-  }, // @ts-ignore
-  fetchAccessToken: () => {
- // execute refresh token
- return null;
-  },
-});
 
 // Custom Wbsocket client
 class LoggingWebSocket {
@@ -42,7 +30,7 @@ class LoggingWebSocket {
  };
 
  this.socket.onmessage = (msg) => {
-   console.log("WebSocket message:", msg.data);
+   // Xabarlar Chat komponenti tomonidan qayta ishlanadi
  };
  
  this.socket.onerror = (error) => {
@@ -68,7 +56,6 @@ function createIsomorphicLink() {
     ...getHeaders(),
   },
    }));
-   console.warn('requesting.. ', operation);
    return forward(operation);
  });
 
@@ -98,8 +85,6 @@ function createIsomorphicLink() {
   });
    }
    if (networkError) console.log(`[Network error]: ${networkError}`);
-   // @ts-ignore
-   if (networkError?.statusCode === 401) {}
  });
 
  const splitLink = split(
@@ -111,7 +96,7 @@ function createIsomorphicLink() {
    authLink.concat(link),
  );
 
-    return from([errorLink, tokenRefreshLink, splitLink]);
+    return from([errorLink, splitLink]);
   }
 }
 
@@ -136,19 +121,3 @@ export function initializeApollo(initialState = null) {
 export function useApollo(initialState: any) {
   return useMemo(() => initializeApollo(initialState), [initialState]);
 }
-
-/**
-import { ApolloClient, InMemoryCache, createHttpLink } from "@apollo/client";
-
-// No Subscription required for develop process
-
-const httpLink = createHttpLink({
-  uri: "http://localhost:3007/graphql",
-});
-const client = new ApolloClient({
-  link: httpLink,
-  cache: new InMemoryCache(),
-});
-
-export default client;
-*/

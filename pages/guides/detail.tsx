@@ -174,8 +174,7 @@ const GuideDetail: NextPage = ({ initialInput, initialReview, ...props }: any) =
 	};
 
 	const tourPaginationHandler = async (event: ChangeEvent<unknown>, value: number) => {
-		searchFilter.page = value;
-		setSearchFilter({ ...searchFilter });
+		setSearchFilter({ ...searchFilter, page: value });
 	};
 
 	const reviewPaginationHandler = async (event: ChangeEvent<unknown>, value: number) => {

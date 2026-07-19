@@ -14,7 +14,7 @@ const destinations = [
     name: "Maldives · Islands",
     region: "Maldive\nIslands",
     desc: "Unplug from the world and step into pure paradise. Experience private overwater villas, crystal-clear turquoise lagoons, and bespoke coral reef excursions tailored entirely to your pace.",
-    image: "/img/hero/maldiv.jpg",
+    image: "/img/hero/maldive6.jpg",
   },
    {
     id: 2,
@@ -28,7 +28,7 @@ const destinations = [
     name: "Bali — Tropical Sanctuary & Soul",
     region: "Bali\nIndonesia",
     desc: "Tucked away in the Swiss Alps, offering an idyllic retreat for those seeking tranquility and adventure alike.",
-    image: "/img/hero/Bali1.jpg",
+    image: "/img/hero/bali2.jpg",
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const destinations = [
     name: "Spain — Culture & Coastal Elegance",
     region: "Spain\nCity & Coast",
     desc: "Home to stunning architecture, vibrant culture, and beautiful coastlines, Spain offers a diverse range of experiences for every traveler.",
-    image: "/img/hero/Spain.jpg",
+    image: "/img/hero/Spain1.jpg",
   },
 ];
 

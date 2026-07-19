@@ -37,7 +37,6 @@ const TrendTourCard = (props: TrendTourCardProps) => {
 	/** HANDLERS **/
 
 	const pushDetailHandler = async (tourId: string) =>{
-		console.log("tourId", tourId)
 		await router.push({pathname: '/tours/detail', query: { id: tourId }})
 	}
 

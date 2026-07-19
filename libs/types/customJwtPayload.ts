@@ -5,18 +5,18 @@ export interface CustomJwtPayload extends JwtPayload {
 	memberType: string;
 	memberStatus: string;
 	memberAuthType: string;
-	memberPhone: string;
+	memberPhone?: string;
 	memberNick: string;
 	memberFullName?: string;
 	memberImage?: string;
 	memberAddress?: string;
 	memberDesc?: string;
-	memberTours: number;
-	memberRank: number;
-	memberArticles: number;
-	memberPoints: number;
-	memberLikes: number;
-	memberViews: number;
-	memberWarnings: number;
-	memberBlocks: number;
+	memberTours?: number;
+	memberRank?: number;
+	memberArticles?: number;
+	memberPoints?: number;
+	memberLikes?: number;
+	memberViews?: number;
+	memberWarnings?: number;
+	memberBlocks?: number;
 }
